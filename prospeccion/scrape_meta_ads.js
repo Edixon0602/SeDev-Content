@@ -3,7 +3,6 @@
 
 const fs = require('fs');
 const path = require('path');
-const puppeteer = require('puppeteer-core');
 const { loadLedger, findDuplicate } = require('./ledger');
 
 const CHROME_CANDIDATES = [
@@ -113,6 +112,7 @@ async function main() {
     process.exit(1);
   }
 
+  const { default: puppeteer } = await import('puppeteer-core');
   const executablePath = findBrowser();
   const browser = await puppeteer.launch({
     executablePath,

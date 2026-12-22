@@ -199,6 +199,7 @@ async function main() {
         existing.sent_at = nowIso;
         existing.sender_email = chosenSender.email;
         existing.email = toEmail;
+        existing.channel = 'email';
       } else {
         ledger.leads.push({
           id: `email:${toEmail}`,

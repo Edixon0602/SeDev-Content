@@ -42,7 +42,7 @@ function saveLedger(ledger) {
 
 function findDuplicate(ledger, candidate) {
   const ig = normalizeIg(candidate.ig_handle);
-  const email = normalizeEmail(candidate.email);
+  const email = normalizeEmail(candidate.email || candidate.to);
   const domain = normalizeDomain(candidate.website || candidate.domain);
 
   for (const lead of ledger.leads) {
@@ -71,7 +71,7 @@ function addLeads(newLeads) {
       continue;
     }
     const ig = normalizeIg(item.ig_handle);
-    const email = normalizeEmail(item.email);
+    const email = normalizeEmail(item.email || item.to);
     const domain = normalizeDomain(item.website);
     const id = item.id || (email ? `email:${email}` : ig ? `ig:${ig}` : `web:${domain || Date.now()}`);
 
