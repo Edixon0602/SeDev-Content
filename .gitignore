@@ -6,28 +6,8 @@ node_modules/
 .env.*
 !.env.example
 
-# Generated video renders & temporary frames
-animaciones/output_clips/*.mov
-animaciones/output_clips/*.mp4
-animaciones/output_clips/*.webm
-animaciones/output_clips/cache/*.mp4
-animaciones/output_clips/cache/concat_list.txt
-animaciones/output_clips/_temp*
-animaciones/debug_frames/
-*.mov
-*.mp4
-*.webm
-
 # OS & Temp
 .DS_Store
 Thumbs.db
 desktop.ini
 *.log
-
-# Automated editor: isolated Python env, models, caches and per-video runs
-animaciones/editor/.venv/
-animaciones/editor/.models/
-animaciones/editor/.cache/
-animaciones/editor/.state/
-animaciones/editor_runs/
-animaciones/output_clips/cache/editor/
