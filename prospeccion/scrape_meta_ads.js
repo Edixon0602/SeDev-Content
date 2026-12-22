@@ -128,11 +128,23 @@ async function main() {
     if (opts.pageInfo) {
       const pageUrl = `https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&view_all_page_id=${encodeURIComponent(opts.pageInfo)}&media_type=all`;
       await page.goto(pageUrl, { waitUntil: 'networkidle2', timeout: 35000 }).catch(() => {});
-      await sleep(3000);
+      await sleep(2500);
+      await page.evaluate(() => {
+        const buttons = Array.from(document.querySelectorAll('button, div[role="button"]'));
+        const cookieBtn = buttons.find((b) => /Decline optional cookies|Allow all cookies|Rechazar cookies|Permitir todas/i.test(b.innerText || ''));
+        if (cookieBtn) cookieBtn.click();
+      }).catch(() => {});
+      await sleep(1500);
+      await page.evaluate(() => {
+        const tabs = Array.from(document.querySelectorAll('a, div[role="tab"], div[role="button"]'));
+        const aboutTab = tabs.find((t) => /^(About|Información)$/i.test((t.innerText || '').trim()));
+        if (aboutTab) aboutTab.click();
+      }).catch(() => {});
+      await sleep(1500);
       const info = await page.evaluate(() => {
         const text = document.body?.innerText || '';
-        const header = text.slice(0, 2500);
-        const igMatch = header.match(/@([a-zA-Z0-9._]{2,30})\s*\n?\s*([\d.,]+\s*(?:K|M|mil)?)\s*(?:followers|seguidores)/i)
+        const header = text.slice(0, 4000);
+        const igMatch = header.match(/@([a-zA-Z0-9._]{2,30})[\s\S]{0,40}?([\d.,]+\s*(?:K|M|mil)?)\s*(?:followers|seguidores)/i)
           || header.match(/@([a-zA-Z0-9._]{2,30})/);
         const resultsMatch = header.match(/~?([\d.,]+)\s+(?:results|resultados)/i);
         return {
@@ -147,7 +159,7 @@ async function main() {
         ig_followers: parseFollowerCount(info.ig_followers_raw),
         ig_followers_raw: info.ig_followers_raw,
         total_active_results: parseFollowerCount(info.total_active_results_raw),
-        passes_ig_500: parseFollowerCount(info.ig_followers_raw) >= 500
+        passes_ig_500: (parseFollowerCount(info.ig_followers_raw) || 0) >= 500
       };
       console.log(JSON.stringify(out, null, 2));
       return;
