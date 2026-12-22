@@ -1,0 +1,87 @@
+{
+  "timezone": "America/Caracas",
+  "daily_targets": {
+    "ig_dms": 10,
+    "ig_dms_es": 5,
+    "ig_dms_en": 5,
+    "emails": 30,
+    "emails_es": 15,
+    "emails_en": 15,
+    "max_emails_per_sender": 10
+  },
+  "ig_qualification": {
+    "min_followers": 500,
+    "min_active_ads": 3,
+    "min_months_running_single_ad": 3
+  },
+  "schedule_tracks": {
+    "1": "track_a_agencies",
+    "2": "track_b_businesses",
+    "3": "track_a_agencies",
+    "4": "track_b_businesses",
+    "5": "track_a_agencies"
+  },
+  "followup_days_min": 3,
+  "followup_days_max": 5,
+  "stack": [
+    "n8n",
+    "APIs",
+    "WhatsApp/CRM",
+    "Next.js/Node",
+    "Supabase/Python"
+  ],
+  "track_a_keywords": {
+    "es": [
+      "agencia automatizacion IA",
+      "agentes de IA negocio",
+      "agencia marketing digital clientes",
+      "agencia meta ads leads",
+      "desarrollo software a medida agencia",
+      "agencia captacion pacientes clinicas"
+    ],
+    "en": [
+      "AI automation agency",
+      "AI agents for businesses agency",
+      "paid media agency leads",
+      "custom software development agency",
+      "B2B lead generation agency",
+      "marketing automation agency"
+    ]
+  },
+  "track_b_niches": {
+    "es": [
+      "clinica dental",
+      "clinica estetica",
+      "inmobiliaria",
+      "instalacion paneles solares",
+      "construccion piscinas",
+      "alquiler de maquinaria",
+      "alquiler furgonetas eventos",
+      "correduria de seguros",
+      "gestoria administrativa",
+      "administracion de fincas",
+      "clinica veterinaria",
+      "centro de fisioterapia",
+      "autoescuela",
+      "reformas integrales"
+    ],
+    "en": [
+      "dental clinic",
+      "med spa",
+      "real estate brokerage",
+      "solar installation company",
+      "pool builder",
+      "equipment rental company",
+      "HVAC contractor",
+      "roofing company",
+      "insurance brokerage",
+      "veterinary clinic",
+      "physical therapy clinic",
+      "moving company"
+    ]
+  },
+  "markets": {
+    "es": ["ES", "US"],
+    "en": ["US", "GB"]
+  }
+}
