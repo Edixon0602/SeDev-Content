@@ -29,7 +29,8 @@ function getSenders() {
   const emails = [
     process.env.SENDER_1_EMAIL,
     process.env.SENDER_2_EMAIL,
-    process.env.SENDER_3_EMAIL
+    process.env.SENDER_3_EMAIL,
+    process.env.SENDER_4_EMAIL
   ].filter((e) => e && e.includes('@') && !e.includes('dominio'));
 
   return emails.map((email) => ({ name, email }));
