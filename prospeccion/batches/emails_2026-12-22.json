@@ -1,306 +1,332 @@
-{
-  "date": "2026-12-22",
-  "track": "track_b_businesses",
-  "emails": [
-    {
-      "name": "SgpHöme Sigueplac",
-      "to": "sigueplac@sigueplac.com",
-      "website": "https://sigueplac.com/",
-      "lang": "es",
-      "track": "track_b_businesses",
-      "status": "drafted",
-      "subject": "una automatizacion gratis para Sigueplac",
-      "body": "Hola equipo de Sigueplac,\n\nVi sus anuncios de reformas integrales en Madrid y Alcorcon.\n\nSoy programador y construyo automatizaciones con IA (WhatsApp, seguimiento de presupuestos y conexion con CRM usando n8n y APIs). Este mes estoy documentando casos reales en empresas de reformas: identifico 1 proceso repetitivo que les quite horas a la semana y lo automatizo gratis. Si les ahorra tiempo real, solo les pido un testimonio corto.\n\nLes sirve que revisemos 10 minutos que proceso podria automatizarse en su flujo de presupuestos?\n\nUn saludo,\nEdixon"
-    },
-    {
-      "name": "Rennova reformas",
-      "to": "info@rennovabarcelona.com",
-      "website": "https://rennovabarcelona.com/",
-      "lang": "es",
-      "track": "track_b_businesses",
-      "status": "drafted",
-      "subject": "idea rapida para sus solicitudes de reforma",
-      "body": "Hola equipo de Rennova,\n\nMe salio su anuncio de reformas integrales en Barcelona y entre a ver su web.\n\nSoy dev enfocado en automatizacion con IA y CRM. Estoy armando casos reales con empresas de reformas este mes: elijo 1 tarea repetitiva que hoy hagan a mano (como filtrar solicitudes nuevas o hacer seguimiento a presupuestos que quedan en pausa) y la automatizo gratis a cambio de un testimonio si les funciona bien.\n\nTienen 10 minutos esta semana para ver si hay algo que les podamos quitar de encima?\n\nUn saludo,\nEdixon"
-    },
-    {
-      "name": "Confort Del Baño HOME",
-      "to": "pedidos@confortdelbano.com",
-      "website": "https://xn--confortdelbao-tkb.com/",
-      "lang": "es",
-      "track": "track_b_businesses",
-      "status": "drafted",
-      "subject": "automatizar 1 proceso gratis en Confort Del Baño",
-      "body": "Hola equipo,\n\nVi sus anuncios de reformas integrales de baños y estuve viendo su pagina.\n\nSoy programador y monto automatizaciones con IA (WhatsApp, formularios conectados a Excel o CRM y recordatorios). Estoy documentando casos reales en el sector de reformas: tomo 1 proceso repetitivo de su dia a dia y lo dejo automatizado gratis, pidiendo solo un testimonio si les ahorra horas reales.\n\nLes interesa que revisemos si hay alguna tarea administrativa o de seguimiento que valga la pena automatizar?\n\nUn saludo,\nEdixon"
-    },
-    {
-      "name": "Aceroinnova",
-      "to": "info@aceroinnova.com",
-      "website": "https://www.aceroinnova.com/",
-      "lang": "es",
-      "track": "track_b_businesses",
-      "status": "drafted",
-      "subject": "pregunta sobre su seguimiento de proyectos",
-      "body": "Hola equipo de Aceroinnova,\n\nVi su anuncio de diseño e instalacion de cocinas a medida en acero inoxidable.\n\nSoy dev y construyo automatizaciones con IA e integraciones a medida (n8n, correo, PDFs y CRM). Este mes estoy documentando casos reales con empresas de instalaciones: identifico 1 proceso repetitivo que les quite horas (por ejemplo clasificar solicitudes de presupuesto o pasar datos entre correo y hojas de calculo) y lo automatizo gratis a cambio de un testimonio si les ahorra tiempo.\n\nLes cuadra verlo en una llamada corta de 10 minutos?\n\nUn saludo,\nEdixon"
-    },
-    {
-      "name": "Electricidad Moya",
-      "to": "info@electricidadmoya.com",
-      "website": "http://electricidadmoya.com/",
-      "lang": "es",
-      "track": "track_b_businesses",
-      "status": "drafted",
-      "subject": "automatizacion gratis para sus estudios solares",
-      "body": "Hola equipo de Electricidad Moya,\n\nVi su anuncio ofreciendo estudios gratuitos de ahorro con placas solares.\n\nSoy programador especializado en automatizacion con IA (WhatsApp, CRM y flujos a medida). Estoy buscando documentar casos reales en instaladores solares este mes: tomo 1 proceso repetitivo (como calificar leads nuevos o hacer seguimiento automatico a estudios enviados) y lo automatizo gratis. Si les ahorra horas de verdad, solo les pido un testimonio.\n\nLes interesaria que miremos que flujo les podria liberar mas tiempo?\n\nUn saludo,\nEdixon"
-    },
-    {
-      "name": "Quantica Renovables",
-      "to": "info@quanticarenovables.com",
-      "website": "https://www.quanticarenovables.com/",
-      "lang": "es",
-      "track": "track_b_businesses",
-      "status": "drafted",
-      "subject": "caso real de automatizacion en solar",
-      "body": "Hola equipo de Quantica,\n\nMe salieron sus anuncios de instalacion de placas solares y baterias con deduccion fiscal.\n\nSoy dev y hago automatizaciones con IA e integraciones con CRM y WhatsApp. Estoy documentando casos reales en empresas de energia solar: identifico 1 cuello de botella repetitivo en ventas u operaciones y lo automatizo gratis a cambio de un testimonio corto si les ahorra horas reales.\n\nA quien de su equipo le podria interesar revisar esto en 10 minutos?\n\nUn saludo,\nEdixon"
-    },
-    {
-      "name": "GreenExperts",
-      "to": "hola@greenexperts.es",
-      "website": "https://greenexperts.es/",
-      "lang": "es",
-      "track": "track_b_businesses",
-      "status": "drafted",
-      "subject": "automatizar 1 proceso gratis en GreenExperts",
-      "body": "Hola equipo de GreenExperts,\n\nVi sus anuncios de instalacion fotovoltaica para viviendas y pase por su web.\n\nSoy programador enfocado en automatizaciones con IA (n8n, WhatsApp, CRM y APIs). Este mes estoy armando casos reales en solar: elijo 1 tarea manual que hoy les quite horas (seguimiento de presupuestos, cualificacion inicial de leads o paso de datos al CRM) y la automatizo completamente gratis, solo a cambio de un testimonio si les resulta util.\n\nLes interesa que lo revisemos en una charla breve?\n\nUn saludo,\nEdixon"
-    },
-    {
-      "name": "Poliéster Hidrosur",
-      "to": "info@poliesterhidrosur.com",
-      "website": "https://poliesterhidrosur.com/",
-      "lang": "es",
-      "track": "track_b_businesses",
-      "status": "drafted",
-      "subject": "pregunta rapida sobre presupuestos de piscinas",
-      "body": "Hola equipo de Poliester Hidrosur,\n\nVi su anuncio de fabricacion e instalacion de piscinas prefabricadas.\n\nSoy dev y armo automatizaciones con IA para negocios (respuesta rapida por WhatsApp, seguimiento de presupuestos y sincronizacion con CRM o Excel). Estoy documentando casos reales en empresas de piscinas este mes: automatizo 1 proceso repetitivo gratis a cambio de un testimonio si les ahorra horas reales.\n\nLes vendria bien revisar si podemos quitarles carga manual en la gestion de solicitudes?\n\nUn saludo,\nEdixon"
-    },
-    {
-      "name": "Clínica Azorín",
-      "to": "contacto@clinicazorin.es",
-      "website": "https://clinicazorin.es/",
-      "lang": "es",
-      "track": "track_b_businesses",
-      "status": "drafted",
-      "subject": "automatizar 1 tarea en recepcion gratis",
-      "body": "Hola equipo de Clinica Azorin,\n\nVi su anuncio de fisioterapia especializada en Albacete.\n\nSoy programador y hago automatizaciones con IA para clinicas (respuestas rapidas por WhatsApp, agendamiento y recordatorios de cita). Este mes estoy documentando casos reales en centros de fisioterapia: identifico 1 proceso repetitivo de recepcion y lo automatizo gratis. Si les ahorra horas de verdad, solo les pido un testimonio corto.\n\nLes interesaria que veamos que tarea les quita mas tiempo hoy?\n\nUn saludo,\nEdixon"
-    },
-    {
-      "name": "IMSKE",
-      "to": "info@imske.com",
-      "website": "https://www.imske.com/",
-      "lang": "es",
-      "track": "track_b_businesses",
-      "status": "drafted",
-      "subject": "automatizacion de 1 flujo de pacientes gratis",
-      "body": "Hola equipo de IMSKE,\n\nVi sus anuncios de fisioterapia deportiva y recuperacion en Valencia.\n\nSoy dev especializado en automatizacion con IA e integraciones (WhatsApp, formularios y CRM). Estoy documentando casos reales en clinicas este mes: tomo 1 proceso repetitivo (como el primer filtro de consultas o recordatorios de citas) y lo automatizo gratis a cambio de un testimonio si les ahorra horas reales.\n\nCon quien de su equipo tendria sentido revisarlo?\n\nUn saludo,\nEdixon"
-    },
-    {
-      "name": "Gesyou",
-      "to": "info@gesyou.com",
-      "website": "https://gesyou.es/",
-      "lang": "es",
-      "track": "track_b_businesses",
-      "status": "drafted",
-      "subject": "automatizar 1 proceso repetitivo en Gesyou",
-      "body": "Hola equipo de Gesyou,\n\nVi su anuncio de gestoria online para autonomos y entre a revisar su web.\n\nSoy programador y construyo automatizaciones con IA (extraccion de datos de PDFs y facturas, flujos de onboarding y conexion con CRM usando n8n y Python). Este mes estoy armando casos reales en gestorias: elijo 1 tarea repetitiva que les quite horas a la semana y la automatizo gratis a cambio de un testimonio si les sirve.\n\nLes cuadra verlo en 10 minutos?\n\nUn saludo,\nEdixon"
-    },
-    {
-      "name": "Iberfurgo",
-      "to": "info@iberfurgo.com",
-      "website": "https://www.iberfurgo.com/",
-      "lang": "es",
-      "track": "track_b_businesses",
-      "status": "drafted",
-      "subject": "automatizar 1 proceso de reservas gratis",
-      "body": "Hola equipo de Iberfurgo,\n\nVi su anuncio de alquiler de furgonetas por dias y meses.\n\nSoy dev y monto automatizaciones con IA (WhatsApp, presupuestos rapidos y sincronizacion de reservas con CRM o correo). Estoy documentando casos reales en empresas de alquiler de vehiculos este mes: identifico 1 proceso repetitivo y lo automatizo gratis, pidiendo solo un testimonio si les ahorra horas reales.\n\nLes interesaria explorar que tarea manual podriamos automatizar?\n\nUn saludo,\nEdixon"
-    },
-    {
-      "name": "Oscar Alquiler",
-      "to": "hola@oscar.es",
-      "website": "https://oscar.es/",
-      "lang": "es",
-      "track": "track_b_businesses",
-      "status": "drafted",
-      "subject": "idea de automatizacion gratis para Oscar",
-      "body": "Hola equipo de Oscar,\n\nMe salio su anuncio de alquiler local de coches y furgonetas.\n\nSoy programador enfocado en automatizaciones con IA e integraciones con APIs y WhatsApp. Este mes estoy documentando casos reales en alquiler de vehiculos: tomo 1 proceso repetitivo en atencion o gestion de solicitudes y lo automatizo gratis a cambio de un testimonio si les ahorra horas reales.\n\nA quien de su equipo le podria interesar comentarlo 10 minutos?\n\nUn saludo,\nEdixon"
-    },
-    {
-      "name": "Zuhaldi Reformas",
-      "to": "estudio@reformaszuhaldi.com",
-      "website": "https://reformaszuhaldi.com/",
-      "lang": "es",
-      "track": "track_b_businesses",
-      "status": "drafted",
-      "subject": "automatizar 1 proceso de presupuestos gratis",
-      "body": "Hola equipo de Zuhaldi,\n\nVi sus anuncios de reformas integrales y decoracion.\n\nSoy dev y construyo automatizaciones con IA (WhatsApp, seguimiento de presupuestos y CRM). Estoy documentando casos reales en estudios de reformas este mes: identifico 1 proceso repetitivo que hoy hagan a mano y lo dejo automatizado gratis, solo a cambio de un testimonio si les ahorra tiempo de verdad.\n\nLes interesa que lo miremos en una llamada corta?\n\nUn saludo,\nEdixon"
-    },
-    {
-      "name": "Nautilus Solar Energy",
-      "to": "info@nautilussolar.com",
-      "website": "https://learn.nautilussolar.com/",
-      "lang": "en",
-      "track": "track_b_businesses",
-      "status": "drafted",
-      "subject": "free workflow automation for Nautilus Solar",
-      "body": "Hi Nautilus Solar team,\n\nSaw your community solar ads running in Illinois.\n\nI'm a developer who builds AI workflow automations (n8n, APIs, CRM sync, and automated lead follow-ups). I'm documenting a few real case studies in solar this month, so I'm picking 1 repetitive workflow in a company and automating it for free. If it saves your team real hours, all I ask for is a short testimonial.\n\nWho on your team would be the right person to look at this for 10 minutes?\n\nBest,\nEdixon"
-    },
-    {
-      "name": "Educated Energy",
-      "to": "solar@educatedenergy.com",
-      "website": "https://educatedenergy.com/",
-      "lang": "en",
-      "track": "track_b_businesses",
-      "status": "drafted",
-      "subject": "quick idea for your solar quote follow-ups",
-      "body": "Hi Educated Energy team,\n\nSaw your ads for solar, battery storage, and EV charger installations.\n\nI'm a developer focused on AI automations and CRM integrations. I'm putting together real case studies with solar installers this month: I pick 1 repetitive process (like instant lead qualification or quote follow-ups) and build the automation for free in exchange for a short testimonial if it saves real hours.\n\nWorth a quick 10-minute chat to see what we could take off your plate?\n\nBest,\nEdixon"
-    },
-    {
-      "name": "Old Park Dental Hitchin",
-      "to": "info@oldparkdental.co.uk",
-      "website": "https://www.oldparkdental.co.uk/",
-      "lang": "en",
-      "track": "track_b_businesses",
-      "status": "drafted",
-      "subject": "automating 1 front-desk workflow for free",
-      "body": "Hi Old Park Dental team,\n\nSaw your dental implant consultation ads in Hitchin.\n\nI'm a developer building AI automations for clinics (fast inquiry replies, booking flows, and appointment reminders). I'm documenting a few real case studies with dental practices this month: I take 1 repetitive admin workflow and automate it completely free, asking only for a testimonial if it genuinely saves your team hours.\n\nOpen to a quick look at one task we could automate for reception?\n\nBest,\nEdixon"
-    },
-    {
-      "name": "Five Aces Pool & Spa",
-      "to": "info@flpoolbuilder.com",
-      "website": "https://flpoolbuilder.com/",
-      "lang": "en",
-      "track": "track_b_businesses",
-      "status": "drafted",
-      "subject": "free automation for your pool quote leads",
-      "body": "Hi Five Aces team,\n\nSaw your Fort Myers custom pool ads with the 60-second online quote flow.\n\nI'm a developer who builds AI and CRM automations (n8n, SMS/WhatsApp follow-ups, and API integrations). I'm documenting real case studies with pool builders this month: I pick 1 repetitive workflow (like following up on quotes that go quiet or routing lead data automatically) and build it for free in exchange for a testimonial if it saves real time.\n\nWould it make sense to chat for 10 minutes this week?\n\nBest,\nEdixon"
-    },
-    {
-      "name": "Carolina Pool Consultants",
-      "to": "sales@mycpcpools.com",
-      "website": "https://mycpcpools.com/",
-      "lang": "en",
-      "track": "track_b_businesses",
-      "status": "drafted",
-      "subject": "automating 1 repetitive workflow for free",
-      "body": "Hi Carolina Pool Consultants team,\n\nSaw your ads for custom concrete pools and free estimates.\n\nI'm a developer focused on AI workflow automations and CRM setups. I'm building a few real case studies with pool contractors this month: I take 1 repetitive process (like lead qualification or estimate follow-ups) and automate it for free, asking only for a short testimonial if it saves your team real hours.\n\nOpen to seeing if there's one bottleneck we can take off your hands?\n\nBest,\nEdixon"
-    },
-    {
-      "name": "PDX Pools",
-      "to": "info@pdxpools.com",
-      "website": "https://www.pdxpools.com/",
-      "lang": "en",
-      "track": "track_b_businesses",
-      "status": "drafted",
-      "subject": "quick question on your estimate workflow",
-      "body": "Hi PDX Pools team,\n\nSaw your ads for custom pool builds and renovations in Portland.\n\nI'm a developer who builds AI automations and CRM integrations. I'm documenting a few real case studies in the pool industry this month: I identify 1 repetitive manual task (such as inquiry follow-ups or syncing forms into your CRM) and automate it for free in exchange for a testimonial if it saves you real time.\n\nWorth a brief chat to see if anything fits?\n\nBest,\nEdixon"
-    },
-    {
-      "name": "Little's Vehicle Hire",
-      "to": "enquiry@littlesvehiclehire.co.uk",
-      "website": "https://www.littlesvehiclehire.co.uk/",
-      "lang": "en",
-      "track": "track_b_businesses",
-      "status": "drafted",
-      "subject": "free workflow automation for Little's Vehicle Hire",
-      "body": "Hi Little's Vehicle Hire team,\n\nSaw your local van hire ads running on Meta.\n\nI'm a developer building AI automations (inquiry handling, booking reminders, and CRM/spreadsheet sync using n8n and APIs). I'm documenting real case studies in vehicle hire this month: I take 1 repetitive admin workflow and automate it for free, asking only for a short testimonial if it saves your team real hours.\n\nWould you be open to a quick 10-minute look at what we could automate?\n\nBest,\nEdixon"
-    },
-    {
-      "name": "Absolute Vans",
-      "to": "mail@absolutevans.co.uk",
-      "website": "https://absolutevans.co.uk/",
-      "lang": "en",
-      "track": "track_b_businesses",
-      "status": "drafted",
-      "subject": "automating 1 lead workflow for Absolute Vans",
-      "body": "Hi Absolute Vans team,\n\nSaw your commercial van leasing ads for the e-Transporter and Ranger PHEV.\n\nI'm a developer focused on AI automations and CRM integrations. I'm putting together real case studies with vehicle leasing companies this month: I pick 1 repetitive process (like quote follow-ups or qualifying incoming inquiries) and automate it completely free in exchange for a testimonial if it saves real hours.\n\nOpen to a quick chat to see if there's a workflow worth automating?\n\nBest,\nEdixon"
-    },
-    {
-      "name": "JM Service Pros",
-      "to": "service@jmmech.com",
-      "website": "http://www.JMMech.com/",
-      "lang": "en",
-      "track": "track_b_businesses",
-      "status": "drafted",
-      "subject": "free automation for your HVAC inquiries",
-      "body": "Hi JM Service Pros team,\n\nSaw your HVAC and plumbing ads in northern Utah.\n\nI'm a developer who builds AI workflow automations for home service companies (missed-call text-back, instant lead follow-ups, and CRM sync). I'm documenting a few real case studies in HVAC this month, so I'm automating 1 repetitive workflow for free in exchange for a short testimonial if it saves your team real hours.\n\nWorth a quick look to see what we could automate for you?\n\nBest,\nEdixon"
-    },
-    {
-      "name": "Hyde's Air Conditioning",
-      "to": "judy@hydesac.com",
-      "website": "http://www.hydesac.com/",
-      "lang": "en",
-      "track": "track_b_businesses",
-      "status": "drafted",
-      "subject": "free workflow automation for Hyde's AC",
-      "body": "Hi Judy,\n\nSaw Hyde's Air Conditioning ads running for AC repair and HVAC in Indio.\n\nI'm a developer building AI and CRM automations for HVAC teams (things like fast lead follow-ups, review requests, or syncing job inquiries automatically). I'm documenting a few real case studies this month: I take 1 repetitive admin process and automate it for free, asking only for a testimonial if it genuinely saves hours.\n\nWould you be open to a quick 10-minute chat?\n\nBest,\nEdixon"
-    },
-    {
-      "name": "Brooks' Comfort Zone",
-      "to": "brooks@brookscomfortzone.com",
-      "website": "https://brookscomfortzone.com/",
-      "lang": "en",
-      "track": "track_b_businesses",
-      "status": "drafted",
-      "subject": "automating 1 repetitive task for Brooks' Comfort Zone",
-      "body": "Hi Brooks,\n\nSaw your ads for HVAC and heat pump installs in Kitsap and Jefferson Counties.\n\nI'm a developer who builds AI workflow automations (missed-call follow-ups, quote reminders, and CRM integrations). I'm putting together real case studies with HVAC contractors this month: I pick 1 repetitive process and automate it for free, asking only for a short testimonial if it saves your team real hours.\n\nOpen to seeing if there's a workflow we can take off your plate?\n\nBest,\nEdixon"
-    },
-    {
-      "name": "ILUM SOLAR",
-      "to": "contact@ilumsolar.com",
-      "website": "https://ilumsolar.com/",
-      "lang": "en",
-      "track": "track_b_businesses",
-      "status": "drafted",
-      "subject": "free workflow automation for ILUM Solar",
-      "body": "Hi ILUM Solar team,\n\nSaw your residential and commercial solar ads in Bakersfield.\n\nI'm a developer building AI automations and CRM workflows (n8n, APIs, SMS/WhatsApp follow-ups). I'm documenting real case studies in solar this month: I identify 1 repetitive workflow (like lead qualification or quote follow-ups) and automate it for free in exchange for a short testimonial if it saves your team real hours.\n\nWho on your team would be best to chat with for 10 minutes?\n\nBest,\nEdixon"
-    },
-    {
-      "name": "Banning Dental & Skin Clinique",
-      "to": "info@banningdental.co.uk",
-      "website": "https://banningdental.co.uk/",
-      "lang": "en",
-      "track": "track_b_businesses",
-      "status": "drafted",
-      "subject": "automating 1 patient workflow for free",
-      "body": "Hi Banning Dental team,\n\nSaw your dental implant and skin clinic consultation ads on Meta.\n\nI'm a developer who builds AI automations for clinics (fast inquiry follow-ups, booking flows, and reminder systems). I'm documenting a few real case studies with dental clinics this month: I take 1 repetitive front-desk workflow and automate it for free, asking only for a testimonial if it saves real hours.\n\nOpen to a quick chat to see what we could automate?\n\nBest,\nEdixon"
-    },
-    {
-      "name": "Cameron Commercials",
-      "to": "sean@cameroncommercials.com",
-      "website": "https://cameroncommercials.com/",
-      "lang": "en",
-      "track": "track_b_businesses",
-      "status": "drafted",
-      "subject": "free workflow automation for Cameron Commercials",
-      "body": "Hi Sean,\n\nSaw Cameron Commercials' ads for commercial van sales, hire, and fleet leasing across Scotland.\n\nI'm a developer building AI workflow automations (inquiry routing, quote follow-ups, and CRM sync). I'm documenting a few real case studies in vehicle hire this month: I pick 1 repetitive admin task and automate it completely free, asking only for a short testimonial if it saves your team real hours.\n\nWorth a quick 10-minute look?\n\nBest,\nEdixon"
-    },
-    {
-      "name": "Cobex Construction Group",
-      "to": "info@cobexcg.com",
-      "website": "https://cobexcg.com/",
-      "lang": "en",
-      "track": "track_b_businesses",
-      "status": "drafted",
-      "subject": "free automation for your roofing estimate leads",
-      "body": "Hi Cobex team,\n\nSaw your Sacramento roofing estimate ads (and the 300+ five-star reviews).\n\nI'm a developer focused on AI automations and CRM integrations. I'm putting together real case studies with roofing contractors this month: I take 1 repetitive workflow (like estimate follow-ups or syncing lead forms into your CRM) and automate it for free in exchange for a short testimonial if it saves real hours.\n\nOpen to a quick 10-minute chat this week?\n\nBest,\nEdixon"
-    },
-    {
-      "name": "Equipment Rentals UK",
-      "to": "sales@equipmentrentals.co.uk",
-      "website": "https://www.equipmentrentals.co.uk/",
-      "lang": "en",
-      "track": "track_b_businesses",
-      "status": "drafted",
-      "subject": "automating 1 repetitive workflow for free",
-      "body": "Hi Equipment Rentals team,\n\nCame across your site while looking at UK equipment hire companies.\n\nI'm a developer who builds AI workflow automations (inquiry routing, quote follow-ups, and spreadsheet/CRM sync using n8n and APIs). I'm documenting a few real case studies in equipment rental this month: I pick 1 repetitive admin task and automate it for free, asking only for a short testimonial if it saves your team real hours.\n\nWorth a quick 10-minute chat to see if anything fits?\n\nBest,\nEdixon"
-    }
-  ]
-}
+[
+  {
+    "name": "Aloha Vet",
+    "to": "info@alohavet.es",
+    "website": "https://alohavet.es",
+    "lang": "es",
+    "track": "track_b_businesses",
+    "sender_slot": "sender_1",
+    "subject": "automatizar 1 tarea gratis en aloha vet",
+    "body": "Hola equipo de Aloha Vet,\n\nEstuve viendo su servicio de veterinaria a domicilio en Madrid.\n\nSoy programador y hago automatizaciones con IA (WhatsApp, agendamiento y seguimiento en CRM usando n8n y APIs). Este mes estoy armando casos reales con clinicas veterinarias: tomo 1 proceso repetitivo de agenda o atencion inicial y lo dejo automatizado gratis a cambio de un testimonio si les ahorra horas a la semana.\n\nLes sirve que lo miremos 10 minutos esta semana?\n\nUn saludo,\nEdixon",
+    "status": "drafted"
+  },
+  {
+    "name": "Clínica Veterinaria Huesos",
+    "to": "clinicaveterinariahuesos@gmail.com",
+    "website": "https://clinicaveterinariahuesos.es",
+    "lang": "es",
+    "track": "track_b_businesses",
+    "sender_slot": "sender_2",
+    "subject": "recordatorios de citas gratis para su clinica",
+    "body": "Hola equipo de Clinica Veterinaria Huesos,\n\nPase por su web mientras revisaba clinicas veterinarias independientes en España.\n\nSoy dev y construyo automatizaciones con IA (recordatorios de vacunas o citas por WhatsApp, filtro de consultas y conexion con CRM o Excel). Estoy documentando casos reales este mes: elijo 1 proceso manual que les quite tiempo en recepcion y lo automatizo gratis, pidiendo solo un testimonio si les funciona bien.\n\nTienen 10 minutos para ver si hay algo que les podamos simplificar?\n\nUn saludo,\nEdixon",
+    "status": "drafted"
+  },
+  {
+    "name": "Motoescuela",
+    "to": "info@motoescuela.com",
+    "website": "https://motoescuela.com",
+    "lang": "es",
+    "track": "track_b_businesses",
+    "sender_slot": "sender_3",
+    "subject": "automatizar 1 proceso gratis en motoescuela",
+    "body": "Hola equipo de Motoescuela,\n\nEstuve viendo su web y las sedes que tienen en Madrid, Barcelona y Zaragoza.\n\nSoy programador y monto automatizaciones con IA para negocios (respuestas rapidas por WhatsApp, seguimiento de alumnos interesados y paso de datos a CRM o planillas). Este mes busco documentar casos reales en autoescuelas: automatizo 1 tarea repetitiva gratis a cambio de un testimonio corto si les ahorra tiempo.\n\nLes interesa que revisemos en 10 minutos que flujo les quita mas horas?\n\nUn saludo,\nEdixon",
+    "status": "drafted"
+  },
+  {
+    "name": "Autoescuela Velasco",
+    "to": "info@autoescuelavelasco.com",
+    "website": "https://www.autoescuelavelasco.com",
+    "lang": "es",
+    "track": "track_b_businesses",
+    "sender_slot": "sender_1",
+    "subject": "idea rapida para solicitudes de alumnos",
+    "body": "Hola equipo de Autoescuela Velasco,\n\nVi su pagina y su trayectoria formando conductores en Sevilla.\n\nSoy dev especializado en automatizaciones con IA (n8n, WhatsApp, formularios y CRM). Estoy documentando casos reales en autoescuelas este mes: identifico 1 tarea repetitiva como responder dudas frecuentes sobre permisos o hacer seguimiento a matriculas pendientes y la automatizo gratis a cambio de un testimonio si les ahorra horas reales.\n\nLes cuadra conversarlo 10 minutos esta semana?\n\nUn saludo,\nEdixon",
+    "status": "drafted"
+  },
+  {
+    "name": "Red de Autoescuelas",
+    "to": "info@reddeautoescuelas.com",
+    "website": "https://reddeautoescuelas.com",
+    "lang": "es",
+    "track": "track_b_businesses",
+    "sender_slot": "sender_2",
+    "subject": "automatizacion gratuita para red de autoescuelas",
+    "body": "Hola equipo,\n\nEstuve viendo su centro en Nervion y los cursos de teorica online que ofrecen en Sevilla.\n\nSoy programador y construyo automatizaciones con IA (WhatsApp, gestion de leads y recordatorios automaticos). Este mes estoy armando casos de estudio en autoescuelas: tomo 1 proceso manual que hoy hagan a mano y lo dejo automatizado sin costo, pidiendo solo un testimonio si les ahorra tiempo real.\n\nLes vendria bien revisarlo en una charla corta?\n\nUn saludo,\nEdixon",
+    "status": "drafted"
+  },
+  {
+    "name": "García Sánchez Correduría de Seguros",
+    "to": "seguros@segurosgarciasanchez.com",
+    "website": "https://segurosgarciasanchez.com",
+    "lang": "es",
+    "track": "track_b_businesses",
+    "sender_slot": "sender_3",
+    "subject": "automatizar 1 tarea en su correduria gratis",
+    "body": "Hola equipo de Garcia Sanchez,\n\nEstuve viendo su web y el trabajo que hacen como correduria de seguros en Galicia.\n\nSoy dev y armo automatizaciones con IA (clasificacion de correos y polizas en PDF, seguimiento de presupuestos y sincronizacion con CRM). Este mes estoy documentando casos reales en corredurias: elijo 1 proceso repetitivo y lo automatizo gratis a cambio de un testimonio corto si les ahorra horas.\n\nA quien de su equipo le podria interesar verlo en 10 minutos?\n\nUn saludo,\nEdixon",
+    "status": "drafted"
+  },
+  {
+    "name": "Rentaire",
+    "to": "info@rentaire.es",
+    "website": "https://www.rentaire.es",
+    "lang": "es",
+    "track": "track_b_businesses",
+    "sender_slot": "sender_1",
+    "subject": "automatizar 1 flujo de alquiler en rentaire",
+    "body": "Hola equipo de Rentaire,\n\nEstuve revisando su catalogo de alquiler de maquinaria y sus delegaciones en Madrid y Valencia.\n\nSoy programador enfocado en automatizaciones con IA (enrutamiento de solicitudes por zona, seguimiento de presupuestos y conexion con CRM o ERP via API). Estoy documentando casos reales en alquiler de maquinaria este mes y automatizo 1 proceso repetitivo gratis a cambio de un testimonio si les ahorra tiempo.\n\nCon quien podria comentarlo 10 minutos?\n\nUn saludo,\nEdixon",
+    "status": "drafted"
+  },
+  {
+    "name": "Moicano Rent",
+    "to": "info@moicano.com",
+    "website": "https://www.moicano.com",
+    "lang": "es",
+    "track": "track_b_businesses",
+    "sender_slot": "sender_2",
+    "subject": "automatizar 1 proceso gratis en moicano rent",
+    "body": "Hola equipo de Moicano Rent,\n\nVi su web y su servicio de alquiler de maquinaria en Cataluña.\n\nSoy dev y construyo automatizaciones con IA (WhatsApp, presupuestos rapidos y paso de datos entre formularios y CRM o Excel). Este mes estoy armando casos reales con empresas de alquiler: tomo 1 tarea administrativa repetitiva y la dejo automatizada gratis a cambio de un testimonio si les ahorra horas a la semana.\n\nLes interesa revisar que proceso podria encajar?\n\nUn saludo,\nEdixon",
+    "status": "drafted"
+  },
+  {
+    "name": "Grupo Maqop",
+    "to": "info@maqop.com",
+    "website": "https://www.maqop.com",
+    "lang": "es",
+    "track": "track_b_businesses",
+    "sender_slot": "sender_3",
+    "subject": "caso real de automatizacion para grupo maqop",
+    "body": "Hola equipo de Maqop,\n\nEstuve viendo su pagina sobre alquiler, venta y reparacion de maquinaria en Madrid.\n\nSoy programador y hago automatizaciones con IA e integraciones (seguimiento de presupuestos, avisos de mantenimiento y conexion de correo con CRM o planillas). Este mes documento casos reales en el sector: automatizo 1 proceso repetitivo gratis, solo a cambio de un testimonio si les ahorra horas reales.\n\nTienen 10 minutos esta semana para mirarlo?\n\nUn saludo,\nEdixon",
+    "status": "drafted"
+  },
+  {
+    "name": "Kinesioclinic",
+    "to": "kinesioclinic@kinesioclinic.com",
+    "website": "https://kinesioclinic.com",
+    "lang": "es",
+    "track": "track_b_businesses",
+    "sender_slot": "sender_1",
+    "subject": "automatizar 1 tarea en recepcion gratis",
+    "body": "Hola equipo de Kinesioclinic,\n\nEstuve viendo sus centros de fisioterapia y osteopatia en Sants y Sagrada Familia.\n\nSoy dev y armo automatizaciones con IA para clinicas (confirmaciones por WhatsApp, recordatorios para bajar inasistencias y gestion de solicitudes). Este mes estoy documentando casos reales en fisioterapia: elijo 1 tarea repetitiva de recepcion y la automatizo gratis a cambio de un testimonio si les ahorra tiempo.\n\nLes sirve verlo en 10 minutos?\n\nUn saludo,\nEdixon",
+    "status": "drafted"
+  },
+  {
+    "name": "Clínica Enric Gallofré",
+    "to": "hola@enricgallofre.com",
+    "website": "https://enricgallofre.com",
+    "lang": "es",
+    "track": "track_b_businesses",
+    "sender_slot": "sender_2",
+    "subject": "automatizacion gratuita para sus citas",
+    "body": "Hola equipo de Enric Gallofre,\n\nVi su web y las sedes que tienen en Barcelona y Madrid para fisioterapia y osteopatia.\n\nSoy programador y construyo automatizaciones con IA (respuesta rapida a consultas nuevas, recordatorios por WhatsApp y conexion con agenda o CRM). Este mes estoy armando casos reales en clinicas: automatizo 1 proceso repetitivo gratis a cambio de un testimonio corto si les quita carga manual.\n\nLes interesa que revisemos si algo encaja en su recepcion?\n\nUn saludo,\nEdixon",
+    "status": "drafted"
+  },
+  {
+    "name": "Clínicas Sospedra",
+    "to": "info@clinicasospedra.es",
+    "website": "https://clinicasospedra.com",
+    "lang": "es",
+    "track": "track_b_businesses",
+    "sender_slot": "sender_3",
+    "subject": "automatizar 1 flujo en clinicas sospedra",
+    "body": "Hola equipo de Clinicas Sospedra,\n\nEstuve viendo su web de fisioterapia, osteopatia y readaptacion deportiva en Valencia.\n\nSoy dev y monto automatizaciones con IA (filtro inicial de pacientes por WhatsApp, recordatorios de cita y sincronizacion con CRM). Este mes documento casos reales en centros de fisioterapia: tomo 1 tarea repetitiva y la dejo automatizada gratis a cambio de un testimonio si les ahorra horas.\n\nLes vendria bien conversarlo 10 minutos?\n\nUn saludo,\nEdixon",
+    "status": "drafted"
+  },
+  {
+    "name": "Piscinas España",
+    "to": "info@piscinasespana.es",
+    "website": "https://www.piscinasespana.es",
+    "lang": "es",
+    "track": "track_b_businesses",
+    "sender_slot": "sender_1",
+    "subject": "seguimiento de presupuestos gratis en piscinas espana",
+    "body": "Hola equipo de Piscinas España,\n\nVi su web sobre instalacion y renovacion de piscinas con lamina armada.\n\nSoy programador y hago automatizaciones con IA (cualificacion automatica de solicitudes por WhatsApp, seguimiento de presupuestos enviados y conexion con CRM). Este mes busco documentar casos reales en empresas de piscinas: automatizo 1 proceso repetitivo gratis a cambio de un testimonio si les ahorra horas.\n\nLes cuadra verlo en una llamada breve?\n\nUn saludo,\nEdixon",
+    "status": "drafted"
+  },
+  {
+    "name": "BC Carpas",
+    "to": "info@bc-carpas.com",
+    "website": "https://bc-carpas.com",
+    "lang": "es",
+    "track": "track_b_businesses",
+    "sender_slot": "sender_2",
+    "subject": "automatizar 1 proceso gratis en bc carpas",
+    "body": "Hola equipo de BC Carpas,\n\nEstuve viendo su web de alquiler de carpas para bodas y eventos corporativos.\n\nSoy dev y construyo automatizaciones con IA (clasificacion de solicitudes por fecha y ubicacion, seguimiento automatico de presupuestos y conexion con CRM o Excel). Este mes documento casos reales en empresas de eventos: automatizo 1 proceso repetitivo gratis a cambio de un testimonio si les ahorra tiempo.\n\nTienen 10 minutos esta semana para revisarlo?\n\nUn saludo,\nEdixon",
+    "status": "drafted"
+  },
+  {
+    "name": "Tents & Events",
+    "to": "hola@tentsandevents.es",
+    "website": "https://tentsandevents.es",
+    "lang": "es",
+    "track": "track_b_businesses",
+    "sender_slot": "sender_3",
+    "subject": "idea de automatizacion gratis para tents and events",
+    "body": "Hola equipo de Tents & Events,\n\nEstuve viendo su web de carpas beduinas, iluminacion y mobiliario en la Comunidad Valenciana.\n\nSoy programador y armo automatizaciones con IA (WhatsApp, presupuestos rapidos y seguimiento de consultas de eventos). Este mes estoy armando casos reales en el sector: elijo 1 proceso repetitivo que hagan a mano y lo automatizo gratis a cambio de un testimonio si les ahorra horas reales.\n\nLes interesa que lo miremos 10 minutos?\n\nUn saludo,\nEdixon",
+    "status": "drafted"
+  },
+  {
+    "name": "Seneca Animal Hospital",
+    "to": "info@senecaanimalhospital.com",
+    "website": "https://senecaanimalhospital.com",
+    "lang": "en",
+    "track": "track_b_businesses",
+    "sender_slot": "sender_1",
+    "subject": "free workflow automation for seneca animal hospital",
+    "body": "Hi Seneca Animal Hospital team,\n\nCame across your clinic while looking at independent veterinary practices in Kentucky.\n\nI'm a developer building AI workflow automations (appointment reminders, intake routing, and CRM/spreadsheet sync using n8n and APIs). I'm documenting real case studies with veterinary clinics this month, so I'm automating 1 repetitive front-desk task for free in exchange for a short testimonial if it saves real hours.\n\nOpen to a 10-minute chat to see what we could automate?\n\nBest,\nEdixon",
+    "status": "drafted"
+  },
+  {
+    "name": "Amazing Small Animal Practice",
+    "to": "appointments@amazingsmallanimalpractice.com",
+    "website": "https://amazingsmallanimalpractice.com",
+    "lang": "en",
+    "track": "track_b_businesses",
+    "sender_slot": "sender_2",
+    "subject": "automating 1 front-desk task for free",
+    "body": "Hi Amazing Small Animal Practice team,\n\nFound your clinic site while looking at independent veterinary hospitals in California.\n\nI'm a developer focused on AI automations for clinics (fast inquiry replies, vaccine or checkup reminders, and intake workflows). I'm putting together real case studies this month: I pick 1 repetitive admin process and automate it for free, asking only for a short testimonial if it saves your staff real time.\n\nWorth a brief look this week?\n\nBest,\nEdixon",
+    "status": "drafted"
+  },
+  {
+    "name": "Frank & Sons Moving and Storage",
+    "to": "info@frankandsonsmovingandstorage.com",
+    "website": "https://frankandsonsmovingandstorage.com",
+    "lang": "en",
+    "track": "track_b_businesses",
+    "sender_slot": "sender_3",
+    "subject": "free quote follow-up automation for frank & sons",
+    "body": "Hi Frank & Sons team,\n\nCame across your website for local and long-distance moving in Southwest Florida.\n\nI'm a developer building AI and CRM automations (missed-call text-back, estimate follow-ups, and syncing web forms into your dispatch sheet). I'm documenting real case studies with moving companies this month, automating 1 repetitive workflow for free in exchange for a testimonial if it saves hours.\n\nWould you be open to a quick 10-minute chat?\n\nBest,\nEdixon",
+    "status": "drafted"
+  },
+  {
+    "name": "Fox Moving & Storage",
+    "to": "info@fox-moving.com",
+    "website": "https://www.fox-moving.com",
+    "lang": "en",
+    "track": "track_b_businesses",
+    "sender_slot": "sender_1",
+    "subject": "automating 1 inquiry workflow for fox moving",
+    "body": "Hi Fox Moving team,\n\nSaw your website covering house removals, storage, and international shipping across your UK branches.\n\nI'm a developer who builds AI workflow automations (branch inquiry routing, quote follow-ups, and CRM sync with n8n and APIs). I'm documenting case studies in removals this month: I take 1 repetitive admin task and automate it for free in exchange for a short testimonial if it saves real hours.\n\nWho on your team would be best to chat with for 10 minutes?\n\nBest,\nEdixon",
+    "status": "drafted"
+  },
+  {
+    "name": "Its In Transit",
+    "to": "info@its-in-transit.co.uk",
+    "website": "https://www.its-in-transit.co.uk",
+    "lang": "en",
+    "track": "track_b_businesses",
+    "sender_slot": "sender_2",
+    "subject": "free workflow automation for its in transit",
+    "body": "Hi Its In Transit team,\n\nCame across your site for home and business removals and crate hire in the UK.\n\nI'm a developer building AI workflow automations (quick quote intake, follow-up reminders, and syncing bookings to spreadsheets or CRM). I'm documenting real case studies with removal companies this month: I automate 1 repetitive task for free, asking only for a testimonial if it saves real time.\n\nOpen to exploring one bottleneck we could take off your plate?\n\nBest,\nEdixon",
+    "status": "drafted"
+  },
+  {
+    "name": "Monaco MedSpa",
+    "to": "officemanager@monacomedspa.com",
+    "website": "https://www.monacomedspa.com",
+    "lang": "en",
+    "track": "track_b_businesses",
+    "sender_slot": "sender_3",
+    "subject": "automating 1 booking workflow for monaco medspa",
+    "body": "Hi Monaco MedSpa team,\n\nSaw your clinic in Midtown Miami and the skin and injectable treatments you offer.\n\nI'm a developer building AI automations for med spas (instant DM/SMS inquiry replies, consultation reminders, and CRM sync). I'm documenting a few real case studies this month: I pick 1 repetitive front-desk task and automate it for free in exchange for a short testimonial if it saves your team real hours.\n\nWorth a 10-minute look this week?\n\nBest,\nEdixon",
+    "status": "drafted"
+  },
+  {
+    "name": "Intak Rental Solutions",
+    "to": "kermittx@intakrental.com",
+    "website": "https://intakrental.com",
+    "lang": "en",
+    "track": "track_b_businesses",
+    "sender_slot": "sender_1",
+    "subject": "free workflow automation for intak rental",
+    "body": "Hi Intak Rental team,\n\nCame across your site for heavy equipment and power generation rentals in West Texas.\n\nI'm a developer building AI workflow automations (dispatch/yard inquiry routing, quote follow-ups, and CRM or spreadsheet sync via APIs). I'm documenting real case studies in equipment rental this month and automating 1 repetitive workflow for free in exchange for a short testimonial if it saves real hours.\n\nOpen to a quick 10-minute call?\n\nBest,\nEdixon",
+    "status": "drafted"
+  },
+  {
+    "name": "Rentalex Equipment Rentals",
+    "to": "bob@rentalex.com",
+    "website": "https://www.rentalex.com",
+    "lang": "en",
+    "track": "track_b_businesses",
+    "sender_slot": "sender_2",
+    "subject": "automating 1 quote workflow for rentalex",
+    "body": "Hi Bob,\n\nSaw Rentalex's site for aerial lifts and construction equipment rentals in Tampa.\n\nI'm a developer who builds AI workflow automations (qualifying rental requests, automating quote follow-ups, and syncing forms with CRM or spreadsheets). I'm documenting real case studies in equipment rental this month: I automate 1 repetitive process for free, asking only for a testimonial if it saves your team real hours.\n\nWorth a quick 10-minute chat?\n\nBest,\nEdixon",
+    "status": "drafted"
+  },
+  {
+    "name": "Morris Leslie Plant Hire",
+    "to": "enquiries@morrisleslie.co.uk",
+    "website": "https://www.morrisleslie.com",
+    "lang": "en",
+    "track": "track_b_businesses",
+    "sender_slot": "sender_3",
+    "subject": "free admin automation for morris leslie plant hire",
+    "body": "Hi Morris Leslie team,\n\nCame across your UK plant hire division supplying excavators and telehandlers nationwide.\n\nI'm a developer focused on AI workflow automations and API integrations (routing hire enquiries, automating follow-ups, and syncing PDF/email data into internal sheets or CRM). I'm documenting case studies this month and automating 1 repetitive task for free in exchange for a testimonial if it saves real time.\n\nWho would be the right person to look at this for 10 minutes?\n\nBest,\nEdixon",
+    "status": "drafted"
+  },
+  {
+    "name": "Robinsons Relocation",
+    "to": "enquiries@robinsonsrelo.com",
+    "website": "https://www.robinsonsrelo.com",
+    "lang": "en",
+    "track": "track_b_businesses",
+    "sender_slot": "sender_1",
+    "subject": "automating 1 enquiry workflow for robinsons",
+    "body": "Hi Robinsons Relocation team,\n\nSaw your site covering UK house removals, storage, and international shipping.\n\nI'm a developer building AI workflow automations (survey booking follow-ups, document checklists, and CRM sync using n8n and APIs). I'm putting together real case studies in removals this month: I take 1 repetitive admin process and automate it for free, asking only for a testimonial if it saves real hours.\n\nOpen to a brief 10-minute look?\n\nBest,\nEdixon",
+    "status": "drafted"
+  },
+  {
+    "name": "KoLa Family & Cosmetic Dentistry",
+    "to": "info@koladentistry.com",
+    "website": "https://koladentistry.com",
+    "lang": "en",
+    "track": "track_b_businesses",
+    "sender_slot": "sender_2",
+    "subject": "free front-desk automation for kola dentistry",
+    "body": "Hi KoLa Dentistry team,\n\nCame across your practice in Austin and noticed your bilingual family and cosmetic care.\n\nI'm a developer building AI automations for independent dental clinics (instant new-patient replies, booking reminders, and CRM sync). I'm documenting real case studies this month: I automate 1 repetitive front-desk workflow for free in exchange for a short testimonial if it saves your staff real hours.\n\nWorth a quick 10-minute chat this week?\n\nBest,\nEdixon",
+    "status": "drafted"
+  },
+  {
+    "name": "Sharp Dentistry & Associates",
+    "to": "info@sharpdentistry.com",
+    "website": "https://www.sharpdentistry.com",
+    "lang": "en",
+    "track": "track_b_businesses",
+    "sender_slot": "sender_3",
+    "subject": "automating 1 patient workflow for sharp dentistry",
+    "body": "Hi Sharp Dentistry team,\n\nSaw your Coconut Grove practice site while looking at independent dental clinics in Miami.\n\nI'm a developer who builds AI workflow automations for clinics (consultation follow-ups, appointment reminders, and form-to-CRM routing). I'm documenting a few real case studies this month: I take 1 repetitive admin task and automate it for free, asking only for a testimonial if it saves real hours.\n\nOpen to seeing what we could automate for reception?\n\nBest,\nEdixon",
+    "status": "drafted"
+  },
+  {
+    "name": "Hunters Creek Dentistry",
+    "to": "contact@hunterscreekdentistry.com",
+    "website": "https://hunterscreekdentistry.com",
+    "lang": "en",
+    "track": "track_b_businesses",
+    "sender_slot": "sender_1",
+    "subject": "free workflow automation for hunters creek dentistry",
+    "body": "Hi Hunters Creek Dentistry team,\n\nFound your Orlando practice while reviewing independent dental clinics in Florida.\n\nI'm a developer building AI automations for dental offices (fast lead/inquiry replies, recall reminders, and spreadsheet or CRM sync). I'm documenting real case studies this month: I pick 1 repetitive workflow and automate it completely free in exchange for a short testimonial if it saves real time.\n\nWould you be open to a 10-minute chat?\n\nBest,\nEdixon",
+    "status": "drafted"
+  },
+  {
+    "name": "Moreland Properties",
+    "to": "liz@moreland.com",
+    "website": "https://moreland.com",
+    "lang": "en",
+    "track": "track_b_businesses",
+    "sender_slot": "sender_2",
+    "subject": "automating 1 lead workflow for moreland properties",
+    "body": "Hi Liz,\n\nCame across Moreland Properties while looking at independent brokerages in Austin.\n\nI'm a developer building AI and CRM automations (instant inquiry routing, buyer qualification follow-ups, and calendar sync with n8n and APIs). I'm documenting real case studies with brokerages this month: I automate 1 repetitive admin workflow for free in exchange for a testimonial if it saves real hours.\n\nWorth a brief 10-minute look?\n\nBest,\nEdixon",
+    "status": "drafted"
+  },
+  {
+    "name": "Russell Simpson",
+    "to": "chelsea@russellsimpson.co.uk",
+    "website": "https://russellsimpson.co.uk",
+    "lang": "en",
+    "track": "track_b_businesses",
+    "sender_slot": "sender_3",
+    "subject": "free admin automation for russell simpson",
+    "body": "Hi Russell Simpson team,\n\nSaw your Chelsea and Kensington listings while looking at independent London estate agents.\n\nI'm a developer who builds AI workflow automations (viewing request routing, lead follow-ups, and CRM sync using n8n and APIs). I'm documenting real case studies in real estate this month: I automate 1 repetitive admin task for free in exchange for a short testimonial if it saves your team real hours.\n\nOpen to a quick 10-minute chat?\n\nBest,\nEdixon",
+    "status": "drafted"
+  }
+]
