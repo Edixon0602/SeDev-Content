@@ -23,6 +23,7 @@
     "verify:scene": "node animaciones/engine/qa_verify_v2_engine.js scene",
     "verify:player": "node animaciones/engine/qa_verify_v2_engine.js player",
     "edit:auto": "node animaciones/editor/cli.js",
+    "tts": "node animaciones/editor/tts.js",
     "edit:setup": "node animaciones/editor/setup_whisper.js",
     "edit:prepare-model": "node animaciones/editor/setup_whisper.js --prepare-model",
     "edit:sfx": "node animaciones/editor/sfx/generate_sfx.js",
@@ -37,6 +38,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "nodemailer": "^10.6.10",
     "puppeteer-core": "^25.14.0",
     "three": "^0.186.1"
   }
