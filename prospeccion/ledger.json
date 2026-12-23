@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-22T18:02:46.572Z",
+  "updated_at": "2026-12-23T11:50:38.141Z",
   "leads": [
     {
       "id": "web:sigueplac.com",
@@ -761,10 +761,10 @@
       "ig_handle": null,
       "website": "https://bombocomunicacion.com/",
       "email": "vamos@dalebombo.com",
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-23",
-      "sent_at": null,
-      "sender_email": null,
+      "sent_at": "2026-12-23T11:38:08.965Z",
+      "sender_email": "serrano@nevox.pro",
       "followup_sent_at": null
     },
     {
@@ -776,10 +776,10 @@
       "ig_handle": null,
       "website": "https://destinohighticket.com/",
       "email": "jaime@destinohighticket.com",
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-23",
-      "sent_at": null,
-      "sender_email": null,
+      "sent_at": "2026-12-23T11:38:31.224Z",
+      "sender_email": "serrano@serranodev.space",
       "followup_sent_at": null
     },
     {
@@ -791,10 +791,10 @@
       "ig_handle": null,
       "website": "https://glissmarket.com/",
       "email": "info@glissmarket.com",
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-23",
-      "sent_at": null,
-      "sender_email": null,
+      "sent_at": "2026-12-23T11:38:59.254Z",
+      "sender_email": "serrano@trynevox.site",
       "followup_sent_at": null
     },
     {
@@ -806,10 +806,10 @@
       "ig_handle": null,
       "website": "https://landingads.es/",
       "email": "ruizvila.sergi@gmail.com",
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-23",
-      "sent_at": null,
-      "sender_email": null,
+      "sent_at": "2026-12-23T11:39:20.441Z",
+      "sender_email": "serrano@getnevox.online",
       "followup_sent_at": null
     },
     {
@@ -821,10 +821,10 @@
       "ig_handle": null,
       "website": "https://marketingasecas.com/",
       "email": "info@marketingasecas.com",
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-23",
-      "sent_at": null,
-      "sender_email": null,
+      "sent_at": "2026-12-23T11:39:55.780Z",
+      "sender_email": "serrano@nevox.pro",
       "followup_sent_at": null
     },
     {
@@ -836,10 +836,10 @@
       "ig_handle": null,
       "website": "https://shopimasters.es/",
       "email": "info@shopimasters.es",
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-23",
-      "sent_at": null,
-      "sender_email": null,
+      "sent_at": "2026-12-23T11:40:13.730Z",
+      "sender_email": "serrano@serranodev.space",
       "followup_sent_at": null
     },
     {
@@ -851,10 +851,10 @@
       "ig_handle": null,
       "website": "https://sciremarketing.com/",
       "email": "sciremarketing@sciremarketing.com",
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-23",
-      "sent_at": null,
-      "sender_email": null,
+      "sent_at": "2026-12-23T11:40:45.711Z",
+      "sender_email": "serrano@trynevox.site",
       "followup_sent_at": null
     },
     {
@@ -866,10 +866,10 @@
       "ig_handle": null,
       "website": "https://leadmagnet.es/",
       "email": "soporte@leadmagnet.es",
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-23",
-      "sent_at": null,
-      "sender_email": null,
+      "sent_at": "2026-12-23T11:41:13.615Z",
+      "sender_email": "serrano@getnevox.online",
       "followup_sent_at": null
     },
     {
@@ -881,10 +881,10 @@
       "ig_handle": null,
       "website": "https://tuposicionamientoweb.com/",
       "email": "gestion@tuposicionamientoweb.net",
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-23",
-      "sent_at": null,
-      "sender_email": null,
+      "sent_at": "2026-12-23T11:41:33.749Z",
+      "sender_email": "serrano@nevox.pro",
       "followup_sent_at": null
     },
     {
@@ -896,10 +896,10 @@
       "ig_handle": null,
       "website": "https://go.rodanet.com/",
       "email": "info@rodanet.es",
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-23",
-      "sent_at": null,
-      "sender_email": null,
+      "sent_at": "2026-12-23T11:42:03.120Z",
+      "sender_email": "serrano@serranodev.space",
       "followup_sent_at": null
     },
     {
@@ -911,10 +911,10 @@
       "ig_handle": null,
       "website": "https://xaviesqueriguela.com/",
       "email": "info@adsandroll.com",
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-23",
-      "sent_at": null,
-      "sender_email": null,
+      "sent_at": "2026-12-23T11:42:20.745Z",
+      "sender_email": "serrano@trynevox.site",
       "followup_sent_at": null
     },
     {
@@ -926,10 +926,10 @@
       "ig_handle": null,
       "website": "https://felipevergara.co/",
       "email": "info@felipevergara.co",
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-23",
-      "sent_at": null,
-      "sender_email": null,
+      "sent_at": "2026-12-23T11:42:47.179Z",
+      "sender_email": "serrano@getnevox.online",
       "followup_sent_at": null
     },
     {
@@ -941,10 +941,10 @@
       "ig_handle": null,
       "website": "https://mycontent.academy/",
       "email": "hola@mycontent.academy",
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-23",
-      "sent_at": null,
-      "sender_email": null,
+      "sent_at": "2026-12-23T11:43:13.130Z",
+      "sender_email": "serrano@nevox.pro",
       "followup_sent_at": null
     },
     {
@@ -956,10 +956,10 @@
       "ig_handle": null,
       "website": "https://themediapower.com/",
       "email": "hola@themediapower.com",
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-23",
-      "sent_at": null,
-      "sender_email": null,
+      "sent_at": "2026-12-23T11:43:31.598Z",
+      "sender_email": "serrano@serranodev.space",
       "followup_sent_at": null
     },
     {
@@ -971,10 +971,10 @@
       "ig_handle": null,
       "website": "https://b4b.co.uk/",
       "email": "hello@b4b.co.uk",
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-23",
-      "sent_at": null,
-      "sender_email": null,
+      "sent_at": "2026-12-23T11:43:55.108Z",
+      "sender_email": "serrano@trynevox.site",
       "followup_sent_at": null
     },
     {
@@ -986,10 +986,10 @@
       "ig_handle": null,
       "website": "https://wonderistagency.com/",
       "email": "lucy.miller@wonderistagency.com",
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-23",
-      "sent_at": null,
-      "sender_email": null,
+      "sent_at": "2026-12-23T11:44:27.619Z",
+      "sender_email": "serrano@getnevox.online",
       "followup_sent_at": null
     },
     {
@@ -1001,10 +1001,10 @@
       "ig_handle": null,
       "website": "https://bigswell.co/",
       "email": "john@bigswellmedia.com",
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-23",
-      "sent_at": null,
-      "sender_email": null,
+      "sent_at": "2026-12-23T11:44:51.096Z",
+      "sender_email": "serrano@nevox.pro",
       "followup_sent_at": null
     },
     {
@@ -1016,10 +1016,10 @@
       "ig_handle": null,
       "website": "https://brixagency.com/",
       "email": "contact@brixagency.com",
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-23",
-      "sent_at": null,
-      "sender_email": null,
+      "sent_at": "2026-12-23T11:45:16.779Z",
+      "sender_email": "serrano@serranodev.space",
       "followup_sent_at": null
     },
     {
@@ -1031,10 +1031,10 @@
       "ig_handle": null,
       "website": "https://hummingbird.agency/",
       "email": "info@hummingbird.agency",
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-23",
-      "sent_at": null,
-      "sender_email": null,
+      "sent_at": "2026-12-23T11:45:36.123Z",
+      "sender_email": "serrano@trynevox.site",
       "followup_sent_at": null
     },
     {
@@ -1046,10 +1046,10 @@
       "ig_handle": null,
       "website": "https://impressiondigital.com/",
       "email": "hello@impressiondigital.com",
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-23",
-      "sent_at": null,
-      "sender_email": null,
+      "sent_at": "2026-12-23T11:46:01.462Z",
+      "sender_email": "serrano@getnevox.online",
       "followup_sent_at": null
     },
     {
@@ -1061,10 +1061,10 @@
       "ig_handle": null,
       "website": "https://aidanspence.ie/",
       "email": "info@aidanspence.ie",
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-23",
-      "sent_at": null,
-      "sender_email": null,
+      "sent_at": "2026-12-23T11:46:34.609Z",
+      "sender_email": "serrano@nevox.pro",
       "followup_sent_at": null
     },
     {
@@ -1076,10 +1076,10 @@
       "ig_handle": null,
       "website": "https://moonira.com/",
       "email": "hello@moonira.com",
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-23",
-      "sent_at": null,
-      "sender_email": null,
+      "sent_at": "2026-12-23T11:46:54.233Z",
+      "sender_email": "serrano@serranodev.space",
       "followup_sent_at": null
     },
     {
@@ -1091,10 +1091,10 @@
       "ig_handle": null,
       "website": "https://fahrenheitmarketing.com/",
       "email": "info@fahrenheitmarketing.com",
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-23",
-      "sent_at": null,
-      "sender_email": null,
+      "sent_at": "2026-12-23T11:47:27.014Z",
+      "sender_email": "serrano@trynevox.site",
       "followup_sent_at": null
     },
     {
@@ -1106,10 +1106,10 @@
       "ig_handle": null,
       "website": "https://rossplumer.com/",
       "email": "info@rjp.design",
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-23",
-      "sent_at": null,
-      "sender_email": null,
+      "sent_at": "2026-12-23T11:47:54.237Z",
+      "sender_email": "serrano@getnevox.online",
       "followup_sent_at": null
     },
     {
@@ -1121,10 +1121,10 @@
       "ig_handle": null,
       "website": "https://flowout.com/",
       "email": "hello@flowout.co",
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-23",
-      "sent_at": null,
-      "sender_email": null,
+      "sent_at": "2026-12-23T11:48:17.265Z",
+      "sender_email": "serrano@nevox.pro",
       "followup_sent_at": null
     },
     {
@@ -1136,10 +1136,10 @@
       "ig_handle": null,
       "website": "https://geonetric.com/",
       "email": "hello@geonetric.com",
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-23",
-      "sent_at": null,
-      "sender_email": null,
+      "sent_at": "2026-12-23T11:48:40.236Z",
+      "sender_email": "serrano@serranodev.space",
       "followup_sent_at": null
     },
     {
@@ -1151,10 +1151,10 @@
       "ig_handle": null,
       "website": "https://phoenixtechnicalmarketing.com/",
       "email": "team@phoenixtechnicalmarketing.com",
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-23",
-      "sent_at": null,
-      "sender_email": null,
+      "sent_at": "2026-12-23T11:49:09.025Z",
+      "sender_email": "serrano@trynevox.site",
       "followup_sent_at": null
     },
     {
@@ -1166,10 +1166,10 @@
       "ig_handle": null,
       "website": "https://fondoro.com/",
       "email": "new@fondoro.com",
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-23",
-      "sent_at": null,
-      "sender_email": null,
+      "sent_at": "2026-12-23T11:49:41.685Z",
+      "sender_email": "serrano@getnevox.online",
       "followup_sent_at": null
     },
     {
@@ -1181,10 +1181,10 @@
       "ig_handle": null,
       "website": "https://joinamply.com/",
       "email": "luke@joinamply.com",
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-23",
-      "sent_at": null,
-      "sender_email": null,
+      "sent_at": "2026-12-23T11:50:09.562Z",
+      "sender_email": "serrano@nevox.pro",
       "followup_sent_at": null
     },
     {
@@ -1196,10 +1196,10 @@
       "ig_handle": null,
       "website": "https://velra.co.uk/",
       "email": "hello@velra.co.uk",
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-23",
-      "sent_at": null,
-      "sender_email": null,
+      "sent_at": "2026-12-23T11:50:38.141Z",
+      "sender_email": "serrano@serranodev.space",
       "followup_sent_at": null
     }
   ]
