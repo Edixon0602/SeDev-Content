@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-24T13:35:57.451Z",
+  "updated_at": "2026-12-24T13:41:35.960Z",
   "leads": [
     {
       "id": "web:sigueplac.com",
@@ -1661,9 +1661,9 @@
       "ig_handle": "@dentalcorbella",
       "website": null,
       "email": null,
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-24",
-      "sent_at": null,
+      "sent_at": "2026-12-24T13:41:35.531Z",
       "sender_email": null,
       "followup_sent_at": null
     },
@@ -1676,9 +1676,9 @@
       "ig_handle": "@cvbulevar",
       "website": null,
       "email": null,
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-24",
-      "sent_at": null,
+      "sent_at": "2026-12-24T13:41:35.580Z",
       "sender_email": null,
       "followup_sent_at": null
     },
@@ -1691,9 +1691,9 @@
       "ig_handle": "@gruizcentral",
       "website": null,
       "email": null,
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-24",
-      "sent_at": null,
+      "sent_at": "2026-12-24T13:41:35.626Z",
       "sender_email": null,
       "followup_sent_at": null
     },
@@ -1706,9 +1706,9 @@
       "ig_handle": "@rmaq.rental",
       "website": null,
       "email": null,
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-24",
-      "sent_at": null,
+      "sent_at": "2026-12-24T13:41:35.671Z",
       "sender_email": null,
       "followup_sent_at": null
     },
@@ -1721,9 +1721,9 @@
       "ig_handle": "@igbdental",
       "website": null,
       "email": null,
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-24",
-      "sent_at": null,
+      "sent_at": "2026-12-24T13:41:35.716Z",
       "sender_email": null,
       "followup_sent_at": null
     },
@@ -1736,9 +1736,9 @@
       "ig_handle": "@einsteinmoving",
       "website": null,
       "email": null,
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-24",
-      "sent_at": null,
+      "sent_at": "2026-12-24T13:41:35.761Z",
       "sender_email": null,
       "followup_sent_at": null
     },
@@ -1751,9 +1751,9 @@
       "ig_handle": "@flanneryplanthire",
       "website": null,
       "email": null,
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-24",
-      "sent_at": null,
+      "sent_at": "2026-12-24T13:41:35.808Z",
       "sender_email": null,
       "followup_sent_at": null
     },
@@ -1766,9 +1766,9 @@
       "ig_handle": "@reflooramerica",
       "website": null,
       "email": null,
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-24",
-      "sent_at": null,
+      "sent_at": "2026-12-24T13:41:35.856Z",
       "sender_email": null,
       "followup_sent_at": null
     },
@@ -1781,9 +1781,9 @@
       "ig_handle": "@pro__wraps",
       "website": null,
       "email": null,
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-24",
-      "sent_at": null,
+      "sent_at": "2026-12-24T13:41:35.906Z",
       "sender_email": null,
       "followup_sent_at": null
     },
@@ -1796,9 +1796,9 @@
       "ig_handle": "@anglesey_plant_hire",
       "website": null,
       "email": null,
-      "status": "drafted",
+      "status": "sent",
       "batch_date": "2026-12-24",
-      "sent_at": null,
+      "sent_at": "2026-12-24T13:41:35.960Z",
       "sender_email": null,
       "followup_sent_at": null
     }
