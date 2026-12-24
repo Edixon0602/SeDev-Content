@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-24T13:14:33.637Z",
+  "updated_at": "2026-12-24T13:35:37.770Z",
   "leads": [
     {
       "id": "web:sigueplac.com",
@@ -1650,6 +1650,21 @@
       "batch_date": "2026-12-24",
       "sent_at": "2026-12-24T13:14:33.636Z",
       "sender_email": "serrano@serranodev.space",
+      "followup_sent_at": null
+    },
+    {
+      "id": "ig:dentalcorbella",
+      "name": "Dental Corbella",
+      "track": "track_b_businesses",
+      "lang": "es",
+      "channel": "ig_dm",
+      "ig_handle": "@dentalcorbella",
+      "website": "https://www.instagram.com/dentalcorbella/",
+      "email": null,
+      "status": "drafted",
+      "batch_date": "2026-12-24",
+      "sent_at": null,
+      "sender_email": null,
       "followup_sent_at": null
     }
   ]
