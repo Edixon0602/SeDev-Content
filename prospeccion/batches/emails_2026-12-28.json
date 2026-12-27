@@ -1,0 +1,307 @@
+{
+  "date": "2026-12-28",
+  "track": "track_b_businesses",
+  "version": "v2",
+  "emails": [
+    {
+      "name": "FisioReact",
+      "to": "albertvalls@fisioreact.com",
+      "website": "https://fisioreact.com/",
+      "lang": "es",
+      "track": "track_b_businesses",
+      "status": "drafted",
+      "subject": "duda rapida sobre las citas en fisioreact.com",
+      "body": "Hola Albert,\n\nVi que estan pautando fuerte para fisioterapia a domicilio, y note que en fisioreact.com los pacientes llegan por formulario o WhatsApp pero sin agendamiento automatico directo.\n\nCuando alguien busca fisio a domicilio y tarda en recibir confirmacion, suele probar con otra opcion.\n\nTengo un flujo corto que califica y agenda esas consultas en menos de 30 segundos. Te paso un video de 60s para que lo veas?\n\nUn saludo,\nEdixon Serrano\nserranodev.space"
+    },
+    {
+      "name": "Merino Administración de Fincas",
+      "to": "f.sanchez@merino.es",
+      "website": "https://merino.es/",
+      "lang": "es",
+      "track": "track_b_businesses",
+      "status": "drafted",
+      "subject": "una observacion sobre merino.es",
+      "body": "Hola,\n\nVi su anuncio de administracion de fincas en Madrid y note que merino.es recibe las solicitudes por formulario tradicional sin respuesta inmediata por WhatsApp ni agenda directa.\n\nCuando una comunidad pide presupuesto para cambiar de administrador, quien responde primero suele llevarse la reunion.\n\nArme un flujo que responde y agenda esas solicitudes en menos de 30 segundos. Te paso un video corto de 60s para que lo veas?\n\nUn saludo,\nEdixon Serrano\nserranodev.space"
+    },
+    {
+      "name": "Atehome",
+      "to": "info@atehome.es",
+      "website": "https://atehome.es/",
+      "lang": "es",
+      "track": "track_b_businesses",
+      "status": "drafted",
+      "subject": "presupuestos desde anuncios en atehome.es",
+      "body": "Hola equipo de Atehome,\n\nVi sus anuncios de reformas integrales en Bilbao y note que atehome.es manda el trafico a un formulario sin respuesta inmediata por WhatsApp ni agenda directa.\n\nQuien pide presupuesto de reforma suele escribir a 3 o 4 empresas y cierra visita con la que contesta primero.\n\nTengo un flujo que filtra y agenda esas consultas en menos de 30 segundos. Les paso un video de 60s para que lo vean?\n\nUn saludo,\nEdixon Serrano\nserranodev.space"
+    },
+    {
+      "name": "AGS Solar Energy",
+      "to": "comercial@agssolarenergy.com",
+      "website": "https://agssolarenergy.com/",
+      "lang": "es",
+      "track": "track_b_businesses",
+      "status": "drafted",
+      "subject": "una idea para sus estudios solares",
+      "body": "Hola equipo de AGS Solar,\n\nVi su oferta de placas solares con bateria en anuncios y note que en agssolarenergy.com no hay agendamiento directo automatico para cerrar la llamada de estudio.\n\nCuando un interesado deja sus datos y espera horas a que lo llamen, el interes se enfria rapido.\n\nArme un flujo que cualifica por WhatsApp y agenda la llamada en menos de 30 segundos. Les paso un video corto de 60s para verlo?\n\nUn saludo,\nEdixon Serrano\nserranodev.space"
+    },
+    {
+      "name": "Pavicost",
+      "to": "info@pavicost.com",
+      "website": "https://pavicost.com/",
+      "lang": "es",
+      "track": "track_b_businesses",
+      "status": "drafted",
+      "subject": "consultas de piscinas y reformas en pavicost.com",
+      "body": "Hola equipo de Pavicost,\n\nVi sus anuncios de piscinas y hormigon impreso y note que pavicost.com solo tiene formulario sin respuesta inmediata por WhatsApp ni agenda directa.\n\nCuando alguien pide presupuesto de piscina y tarda en recibir respuesta, suele pedir cotizacion a otra empresa.\n\nTengo un flujo que responde y pre-califica esas consultas en menos de 30 segundos. Les paso un video de 60s para que lo vean?\n\nUn saludo,\nEdixon Serrano\nserranodev.space"
+    },
+    {
+      "name": "MQ Dent",
+      "to": "clinica@mqdent.com",
+      "website": "https://mqdent.com/",
+      "lang": "es",
+      "track": "track_b_businesses",
+      "status": "drafted",
+      "subject": "citas online en mqdent.com",
+      "body": "Hola equipo de MQ Dent,\n\nEstuve revisando mqdent.com y note que los pacientes pueden escribir por formulario o WhatsApp, pero no hay confirmacion ni agendamiento automatico directo en la web.\n\nCuando un paciente busca dentista en Barcelona fuera de horario, suele cerrar cita con la primera clinica que le responde.\n\nTengo un flujo que responde dudas y agenda primeras visitas en menos de 30 segundos. Les paso un video de 60s?\n\nUn saludo,\nEdixon Serrano\nserranodev.space"
+    },
+    {
+      "name": "Clínica Dental Mallart",
+      "to": "info@clinicadentalmallart.com",
+      "website": "https://clinicadentalmallart.com/",
+      "lang": "es",
+      "track": "track_b_businesses",
+      "status": "drafted",
+      "subject": "agendamiento rapido en clinicadentalmallart.com",
+      "body": "Hola equipo de Clinica Dental Mallart,\n\nEstuve revisando su web en Barcelona y note que las solicitudes de cita entran por formulario o WhatsApp manual sin agendamiento automatico directo.\n\nMuchos pacientes nuevos escriben fuera de horario de recepcion y terminan reservando en otra clinica si esperan hasta el dia siguiente.\n\nArme un flujo que responde y agenda primeras visitas en menos de 30 segundos. Les paso un video corto de 60s?\n\nUn saludo,\nEdixon Serrano\nserranodev.space"
+    },
+    {
+      "name": "Clínica Dental Velázquez",
+      "to": "clinica@clinicadentalvelazquez.com",
+      "website": "https://clinicadentalvelazquez.com/",
+      "lang": "es",
+      "track": "track_b_businesses",
+      "status": "drafted",
+      "subject": "primeras citas en clinicadentalvelazquez.com",
+      "body": "Hola equipo de Clinica Dental Velazquez,\n\nEstuve mirando su web en Madrid y note que las solicitudes entran por formulario o WhatsApp sin agendamiento directo automatico.\n\nCuando un paciente consulta fuera de horario y espera horas a que recepcion conteste, suele escribir a otra clinica cercana.\n\nTengo un flujo que atiende esas consultas y deja la cita agendada en menos de 30 segundos. Les paso un video de 60s?\n\nUn saludo,\nEdixon Serrano\nserranodev.space"
+    },
+    {
+      "name": "Reformadísimo",
+      "to": "info@reformadisimo.es",
+      "website": "https://reformadisimo.es/",
+      "lang": "es",
+      "track": "track_b_businesses",
+      "status": "drafted",
+      "subject": "solicitudes de reforma en reformadisimo.es",
+      "body": "Hola equipo de Reformadisimo,\n\nEstuve viendo reformadisimo.es y note que aunque tienen WhatsApp, no hay un filtro automatico ni agenda directa para cualificar proyectos de reforma integral.\n\nResponder a mano metros cuadrados, zona y presupuesto quita horas a la semana y enfria a los clientes mas decididos.\n\nTengo un flujo que filtra esos datos y agenda la visita automaticamente. Les paso un video de 60s para verlo?\n\nUn saludo,\nEdixon Serrano\nserranodev.space"
+    },
+    {
+      "name": "Grau Reformas Esplugues",
+      "to": "graureformasesplugues@gmail.com",
+      "website": "https://graureformasesplugues.es/",
+      "lang": "es",
+      "track": "track_b_businesses",
+      "status": "drafted",
+      "subject": "presupuestos en graureformasesplugues.es",
+      "body": "Hola equipo de Grau Reformas,\n\nEstuve revisando su web en Barcelona y note que reciben solicitudes por formulario tradicional sin respuesta inmediata por WhatsApp ni agenda directa.\n\nQuien busca reforma integral suele contactar a varias empresas a la vez y cierra visita con la que responde primero.\n\nArme un flujo que responde y pre-califica presupuestos en menos de 30 segundos. Les paso un video corto de 60s?\n\nUn saludo,\nEdixon Serrano\nserranodev.space"
+    },
+    {
+      "name": "Quales Construcciones",
+      "to": "info@qualesconstrucciones.es",
+      "website": "https://qualesconstrucciones.es/",
+      "lang": "es",
+      "track": "track_b_businesses",
+      "status": "drafted",
+      "subject": "una observacion sobre qualesconstrucciones.es",
+      "body": "Hola equipo de Quales Construcciones,\n\nEstuve viendo su web de reformas integrales en Sevilla y note que el contacto depende de formulario tradicional sin respuesta inmediata por WhatsApp ni agenda directa.\n\nCuando un propietario pide presupuesto y tarda en recibir respuesta, suele agendar visita con otra constructora.\n\nTengo un flujo que responde y agenda esas visitas en menos de 30 segundos. Les paso un video de 60s para que lo vean?\n\nUn saludo,\nEdixon Serrano\nserranodev.space"
+    },
+    {
+      "name": "Aosol Reformas",
+      "to": "info@aosol.es",
+      "website": "https://aosol.es/",
+      "lang": "es",
+      "track": "track_b_businesses",
+      "status": "drafted",
+      "subject": "solicitudes de presupuesto en aosol.es",
+      "body": "Hola equipo de Aosol,\n\nEstuve revisando aosol.es en Madrid y note que las solicitudes de presupuesto llegan por formulario sin respuesta inmediata por WhatsApp ni agenda directa.\n\nLos clientes que buscan reforma integral suelen escribir a 3 o 4 empresas y avanzan con la primera que les contesta.\n\nTengo un flujo que cualifica el proyecto y agenda la llamada en menos de 30 segundos. Les paso un video de 60s?\n\nUn saludo,\nEdixon Serrano\nserranodev.space"
+    },
+    {
+      "name": "Ureformas",
+      "to": "presupuestos@ureformas.es",
+      "website": "https://ureformas.es/",
+      "lang": "es",
+      "track": "track_b_businesses",
+      "status": "drafted",
+      "subject": "respuesta rapida a presupuestos en ureformas.es",
+      "body": "Hola equipo de Ureformas,\n\nEstuve mirando ureformas.es en Barcelona y note que los pedidos de presupuesto entran por formulario tradicional sin respuesta inmediata por WhatsApp ni agenda directa.\n\nCuando un propietario pide presupuesto y espera horas a que le contesten, suele cerrar visita con la competencia.\n\nArme un flujo que responde, recoge los datos clave y agenda la visita en menos de 30 segundos. Les paso un video de 60s?\n\nUn saludo,\nEdixon Serrano\nserranodev.space"
+    },
+    {
+      "name": "Adapta Reformas",
+      "to": "reformas@adaptaserveis.es",
+      "website": "https://adaptareformas.es/",
+      "lang": "es",
+      "track": "track_b_businesses",
+      "status": "drafted",
+      "subject": "una idea para presupuestos en adaptareformas.es",
+      "body": "Hola equipo de Adapta Reformas,\n\nEstuve revisando adaptareformas.es y note que las consultas entran por formulario sin respuesta inmediata por WhatsApp ni agenda directa.\n\nQuien pide presupuesto de reforma suele contactar varias empresas el mismo dia y se queda con la que responde antes.\n\nTengo un flujo corto que filtra esas solicitudes y agenda visita en menos de 30 segundos. Les paso un video de 60s?\n\nUn saludo,\nEdixon Serrano\nserranodev.space"
+    },
+    {
+      "name": "Consolidaciones y Contratas",
+      "to": "info@consolidaciones.com",
+      "website": "https://consolidacionesycontratas.com/",
+      "lang": "es",
+      "track": "track_b_businesses",
+      "status": "drafted",
+      "subject": "consultas web en consolidacionesycontratas.com",
+      "body": "Hola equipo de Consolidaciones y Contratas,\n\nEstuve viendo su web de reformas e interiorismo en Madrid y note que las solicitudes llegan por formulario tradicional sin respuesta inmediata por WhatsApp ni agenda directa.\n\nResponder en minutos en vez de horas suele duplicar las visitas cerradas desde web.\n\nTengo un flujo que atiende y agenda esas solicitudes en menos de 30 segundos. Les paso un video corto de 60s?\n\nUn saludo,\nEdixon Serrano\nserranodev.space"
+    },
+    {
+      "name": "Anderson Metal Roofing",
+      "to": "danny@andersonroofer.com",
+      "website": "https://andersonmetalroofing.com/",
+      "lang": "en",
+      "track": "track_b_businesses",
+      "status": "drafted",
+      "subject": "quick note on andersonmetalroofing.com",
+      "body": "Hi Danny,\n\nSaw your roofing ads running in Anderson, SC and noticed andersonmetalroofing.com has a contact form with no instant SMS or chat response.\n\nWhen homeowners request a roof estimate and wait hours for a callback, most book with the first roofer who texts back.\n\nI built a short flow that texts and books incoming leads in under 30 seconds. Mind if I send a 60s walkthrough?\n\nBest,\nEdixon Serrano\nserranodev.space"
+    },
+    {
+      "name": "SRsolarNH",
+      "to": "adrianne@srsolarnh.com",
+      "website": "https://srsolarnh.com/",
+      "lang": "en",
+      "track": "track_b_businesses",
+      "status": "drafted",
+      "subject": "quick note on srsolarnh.com",
+      "body": "Hi Adrianne,\n\nSaw your solar ads across New Hampshire and noticed srsolarnh.com sends prospects to a standard form with no instant SMS reply or direct booking.\n\nSolar leads go cold fast when they wait hours for someone to call back.\n\nI built a quick flow that qualifies and books incoming solar inquiries in under 30 seconds. Mind if I send a 60s walkthrough?\n\nBest,\nEdixon Serrano\nserranodev.space"
+    },
+    {
+      "name": "Destin Medical Spa",
+      "to": "drwiebesrbd@gmail.com",
+      "website": "https://destinbotox.com/",
+      "lang": "en",
+      "track": "track_b_businesses",
+      "status": "drafted",
+      "subject": "quick note on destinbotox.com",
+      "body": "Hi Dr. Wiebe,\n\nSaw your med spa ads in Destin and noticed destinbotox.com routes visitors to a form with no instant SMS reply or direct online booking.\n\nWhen ad leads inquire after hours and wait until the next day, most end up booking elsewhere.\n\nI built a short flow that replies and books new patient consults in under 30 seconds. Mind if I send a 60s walkthrough?\n\nBest,\nEdixon Serrano\nserranodev.space"
+    },
+    {
+      "name": "Contour Salon & Medspa",
+      "to": "bookme@originalcontour.com",
+      "website": "https://originalcontour.com/",
+      "lang": "en",
+      "track": "track_b_businesses",
+      "status": "drafted",
+      "subject": "quick note on originalcontour.com",
+      "body": "Hi Contour team,\n\nSaw your CoolTone med spa ads on Meta and noticed originalcontour.com sends inquiries to a form with no instant SMS follow-up or direct booking.\n\nWhen aesthetic leads wait hours for a reply, ad spend leaks fast.\n\nI built a quick flow that answers and books incoming ad leads in under 30 seconds. Mind if I send a 60s walkthrough?\n\nBest,\nEdixon Serrano\nserranodev.space"
+    },
+    {
+      "name": "Novera Med Spa",
+      "to": "noveramedspa@gmail.com",
+      "website": "https://antiagingfacial.kentuckynoveramedspa.com/",
+      "lang": "en",
+      "track": "track_b_businesses",
+      "status": "drafted",
+      "subject": "quick note on your Louisville facial ads",
+      "body": "Hi Novera Med Spa team,\n\nSaw your $59 anti-aging facial ads in Louisville and noticed the landing page has no instant SMS reply or direct calendar booking.\n\nPromo leads from Meta ads cool off fast if they aren't texted within a couple of minutes.\n\nI built a quick flow that replies and books those promo leads in under 30 seconds. Mind if I send a 60s walkthrough?\n\nBest,\nEdixon Serrano\nserranodev.space"
+    },
+    {
+      "name": "Remarkable Aesthetics",
+      "to": "sparemarkable@gmail.com",
+      "website": "https://remarkablespa.com/",
+      "lang": "en",
+      "track": "track_b_businesses",
+      "status": "drafted",
+      "subject": "quick note on your Henderson promo ads",
+      "body": "Hi Remarkable Aesthetics team,\n\nSaw your 7-day facial promo ads in Henderson and noticed remarkablespa.com has no instant SMS or chat follow-up for visitors who don't finish booking.\n\nFollowing up with interested ad clicks in under a minute usually doubles show-ups.\n\nI built a short flow that handles that follow-up automatically. Mind if I send a 60s walkthrough?\n\nBest,\nEdixon Serrano\nserranodev.space"
+    },
+    {
+      "name": "Vue Dental of Kyle",
+      "to": "hello@vuedentalkyle.com",
+      "website": "https://vuedentalkyle.com/",
+      "lang": "en",
+      "track": "track_b_businesses",
+      "status": "drafted",
+      "subject": "quick note on vuedentalkyle.com",
+      "body": "Hi Vue Dental team,\n\nSaw your Meta ads in Kyle and noticed vuedentalkyle.com uses a contact form with no instant SMS response or direct online booking.\n\nEspecially for emergency or new dental patients, whoever replies first almost always gets the appointment.\n\nI built a quick flow that replies and books new inquiries in under 30 seconds. Mind if I send a 60s walkthrough?\n\nBest,\nEdixon Serrano\nserranodev.space"
+    },
+    {
+      "name": "Kids and Family Dental",
+      "to": "info@kidsandfamilydental.ca",
+      "website": "https://kidsandfamilydental.ca/",
+      "lang": "en",
+      "track": "track_b_businesses",
+      "status": "drafted",
+      "subject": "quick note on kidsandfamilydental.ca",
+      "body": "Hi Kids and Family Dental team,\n\nSaw your Meta ads welcoming new patients and noticed kidsandfamilydental.ca has no direct online booking flow for parents inquiring after hours.\n\nBusy parents usually book with the first clinic that confirms a slot right away.\n\nI built a short flow that answers questions and books new-patient visits in under 30 seconds. Mind if I send a 60s walkthrough?\n\nBest,\nEdixon Serrano\nserranodev.space"
+    },
+    {
+      "name": "Green Mountain Solar",
+      "to": "info@greenmtnsolar.com",
+      "website": "https://greenmtnsolar.com/",
+      "lang": "en",
+      "track": "track_b_businesses",
+      "status": "drafted",
+      "subject": "quick note on greenmtnsolar.com",
+      "body": "Hi Green Mountain Solar team,\n\nSaw your battery backup ads on Meta and noticed greenmtnsolar.com has no instant SMS/chat response or direct booking for incoming quote requests.\n\nHomeowners comparing solar quotes usually talk to the first installer who responds.\n\nI built a quick flow that qualifies and books solar leads in under 30 seconds. Mind if I send a 60s walkthrough?\n\nBest,\nEdixon Serrano\nserranodev.space"
+    },
+    {
+      "name": "Granite State Solar",
+      "to": "info@granitestatesolar.com",
+      "website": "https://granitestatesolar.com/",
+      "lang": "en",
+      "track": "track_b_businesses",
+      "status": "drafted",
+      "subject": "quick note on granitestatesolar.com",
+      "body": "Hi Granite State Solar team,\n\nSaw your battery backup ads on Meta and noticed granitestatesolar.com sends leads to a standard form with no instant SMS follow-up or direct booking.\n\nWhen solar prospects wait hours for a callback, answer rates drop sharply.\n\nI built a quick flow that qualifies and books those inquiries in under 30 seconds. Mind if I send a 60s walkthrough?\n\nBest,\nEdixon Serrano\nserranodev.space"
+    },
+    {
+      "name": "Rogue Van Company",
+      "to": "inquiries@roguevan.com",
+      "website": "https://roguevehicleco.com/",
+      "lang": "en",
+      "track": "track_b_businesses",
+      "status": "drafted",
+      "subject": "quick note on roguevehicleco.com",
+      "body": "Hi Rogue Van team,\n\nSaw your custom van build ads on Meta and noticed roguevehicleco.com routes build inquiries to a standard form with no instant SMS reply or direct booking.\n\nHigh-ticket build prospects engage most in the first few minutes after submitting a form.\n\nI built a short flow that qualifies specs and books consult calls in under 30 seconds. Mind if I send a 60s walkthrough?\n\nBest,\nEdixon Serrano\nserranodev.space"
+    },
+    {
+      "name": "Bond Dental Clinic",
+      "to": "info@bonddentalclinic.co.uk",
+      "website": "https://bonddentalclinic.co.uk/",
+      "lang": "en",
+      "track": "track_b_businesses",
+      "status": "drafted",
+      "subject": "quick note on bonddentalclinic.co.uk",
+      "body": "Hi Bond Dental team,\n\nSaw your dental implant ads on Meta and noticed bonddentalclinic.co.uk uses a standard form with no instant WhatsApp/SMS reply or direct booking.\n\nImplant patients inquiring after hours often reach out to multiple clinics before morning.\n\nI built a quick flow that replies and books consultations in under 30 seconds. Mind if I send a 60s walkthrough?\n\nBest,\nEdixon Serrano\nserranodev.space"
+    },
+    {
+      "name": "Surrey Skin Care",
+      "to": "info@surreyskincare.co.uk",
+      "website": "https://surreyskincare.co.uk/",
+      "lang": "en",
+      "track": "track_b_businesses",
+      "status": "drafted",
+      "subject": "quick note on surreyskincare.co.uk",
+      "body": "Hi Surrey Skin Care team,\n\nSaw your Meta ads for doctor-led aesthetic treatments in Sunningdale and noticed surreyskincare.co.uk has no instant WhatsApp/chat response or direct online booking.\n\nWhen ad leads inquire in the evening and wait until the next day, many book elsewhere.\n\nI built a short flow that replies and books consultations in under 30 seconds. Mind if I send a 60s walkthrough?\n\nBest,\nEdixon Serrano\nserranodev.space"
+    },
+    {
+      "name": "Medical Center Weight Loss & Spa",
+      "to": "info@medicalcenterweightlossclinic.com",
+      "website": "https://medicalcenterweightlossclinic.com/",
+      "lang": "en",
+      "track": "track_b_businesses",
+      "status": "drafted",
+      "subject": "quick note on your San Antonio med spa ads",
+      "body": "Hi team,\n\nSaw your Meta ads in San Antonio and noticed medicalcenterweightlossclinic.com sends visitors to a standard form with no instant SMS reply or direct booking.\n\nWhen new patients wait hours for a callback, most move on to another clinic.\n\nI built a quick flow that answers and books incoming inquiries in under 30 seconds. Mind if I send a 60s walkthrough?\n\nBest,\nEdixon Serrano\nserranodev.space"
+    },
+    {
+      "name": "SpaVela",
+      "to": "info@spavela.com",
+      "website": "https://spavela.com/",
+      "lang": "en",
+      "track": "track_b_businesses",
+      "status": "drafted",
+      "subject": "quick note on spavela.com",
+      "body": "Hi SpaVela team,\n\nSaw your Meta ads in Flower Mound and noticed spavela.com has no instant SMS/chat reply or direct consult booking for incoming ad traffic.\n\nReplying to ad inquiries in under a minute usually turns far more clicks into booked visits.\n\nI built a short flow that handles that automatically. Mind if I send a 60s walkthrough?\n\nBest,\nEdixon Serrano\nserranodev.space"
+    }
+  ]
+}
