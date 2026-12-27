@@ -33,29 +33,33 @@ function randomDelayMs(minSec = 15, maxSec = 35) {
 }
 
 function parseCli(argv) {
-  const opts = { file: null, send: false, dryRun: true, limit: Infinity };
+  const opts = { file: null, send: false, dryRun: true, limit: Infinity, holiday: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--send') { opts.send = true; opts.dryRun = false; }
     else if (a === '--dry-run') { opts.send = false; opts.dryRun = true; }
+    else if (a === '--holiday') { opts.holiday = true; }
     else if (a === '--limit' && argv[i + 1]) { opts.limit = Number(argv[++i]); }
     else if (!a.startsWith('--') && !opts.file) { opts.file = a; }
   }
   return opts;
 }
 
-function buildFollowupBody(item) {
+function buildFollowupBody(item, holiday = false) {
+  const signEn = holiday ? 'Happy holidays,\nEdixon Serrano\nserranodev.space' : 'Best,\nEdixon Serrano\nserranodev.space';
+  const signEs = holiday ? 'Felices fiestas,\nEdixon Serrano\nserranodev.space' : 'Un saludo,\nEdixon Serrano\nserranodev.space';
+
   if (item.lang === 'en') {
     if (item.track === 'track_a_agencies') {
-      return `Hi,\n\nJust bumping this in case it got buried with the holidays. No worries at all if the timing is off.\n\nIf you ever need an outside dev for AI workflow automations or custom API/CRM integrations, happy to chat next week.\n\nHappy holidays,\nEdixon`;
+      return `Hi,\n\nQuick follow-up in case my last note got buried. I put together a 60s walkthrough showing how the white-label lead follow-up & booking flow works for agency clients.\n\nMind if I send the short video over?\n\n${signEn}`;
     }
-    return `Hi,\n\nJust bumping my note from earlier this week in case it got buried with the holidays. No rush at all.\n\nThe offer to automate 1 repetitive workflow for free (in exchange for a short testimonial if it saves real hours) still stands whenever things settle next week.\n\nHappy holidays,\nEdixon`;
+    return `Hi,\n\nQuick follow-up in case my last note got buried. I can send over a 60s walkthrough showing how incoming ad inquiries get answered and booked in under 30 seconds.\n\nWorth sending it over, or should I close the loop?\n\n${signEn}`;
   }
 
   if (item.track === 'track_a_agencies') {
-    return `Hola,\n\nSubo este correo por si se perdio entre tantos mensajes con las fiestas. Sin problema si ahora no es momento.\n\nSi en algun punto necesitan apoyo tecnico externo para automatizaciones con IA o integraciones a medida, aqui tienen mi contacto para cuando quieran conversarlo.\n\nFelices fiestas,\nEdixon`;
+    return `Hola,\n\nTe escribo rapido por si se paso el correo anterior. Tengo armado un video corto de 60s mostrando el flujo en marca blanca de respuesta y agendamiento automatico para clientes de agencia.\n\nTe lo paso por aqui o prefieres que no insista?\n\n${signEs}`;
   }
-  return `Hola,\n\nSubo el correo que les mande hace unos dias por si se quedo enterrado con estas fechas. Sin ningun apuro.\n\nSigue en pie la idea de identificar 1 proceso repetitivo y automatizarlo gratis a cambio de un testimonio corto si les ahorra horas reales, por si quieren revisarlo la proxima semana.\n\nFelices fiestas,\nEdixon`;
+  return `Hola,\n\nTe escribo rapido por si se paso el correo anterior. Puedo mandarte un video corto de 60s mostrando como responder y agendar en menos de 30 segundos los leads que llegan desde anuncios.\n\nTe lo paso por aqui o prefieres que no insista?\n\n${signEs}`;
 }
 
 async function main() {
@@ -131,7 +135,7 @@ async function main() {
     const fromEmail = item.sender_email || (ledgerEntry && ledgerEntry.sender_email) || process.env.SENDER_1_EMAIL;
     const fromHeader = `${senderName} <${fromEmail}>`;
     const subject = item.subject.startsWith('Re:') ? item.subject : `Re: ${item.subject}`;
-    const body = buildFollowupBody(item);
+    const body = buildFollowupBody(item, opts.holiday);
 
     processed++;
 

@@ -83,5 +83,16 @@
   "markets": {
     "es": ["ES", "US"],
     "en": ["US", "GB"]
+  },
+  "outreach_v2": {
+    "min_personal_email_ratio": 0.6,
+    "max_email_words": 65,
+    "ban_tech_jargon_track_b": true,
+    "avoid_free_pitch_on_touch_1": true,
+    "avoid_call_cta_on_touch_1": true,
+    "signature_en": "Edixon Serrano\nserranodev.space",
+    "signature_es": "Edixon Serrano\nserranodev.space",
+    "ig_dm_two_step": true,
+    "ig_dm_max_words_touch_1": 28
   }
 }

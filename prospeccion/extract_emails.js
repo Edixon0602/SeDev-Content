@@ -20,10 +20,18 @@ const BLOCKED_PREFIXES = [
   'noreply', 'no-reply', 'donotreply', 'do-not-reply', 'mailer-daemon',
   'postmaster', 'abuse', 'dpo', 'gdpr', 'rgpd', 'privacy', 'privacidad',
   'protecciondatos', 'protecciondedatos', 'legal', 'unsubscribe', 'bounce',
-  'notifications', 'alerts', 'webmaster', 'ejemplo', 'youremail', 'u003e'
+  'notifications', 'alerts', 'webmaster', 'ejemplo', 'youremail', 'u003e',
+  'careers', 'hiring', 'jobs', 'rrhh', 'cv', 'invoice', 'billing', 'nombre', 'minombre'
 ];
 
-const CONTACT_PATHS = ['', '/contact', '/contacto', '/contactar', '/contact-us', '/about', '/aviso-legal', '/politica-de-privacidad'];
+const GENERIC_LOCALS = new Set([
+  'info', 'hola', 'hello', 'contact', 'contacto', 'sales', 'ventas', 'support',
+  'soporte', 'office', 'admin', 'team', 'equipo', 'enquiries', 'enquiry',
+  'inquiry', 'mail', 'comercial', 'gestion', 'recepcion', 'clinica', 'estudio',
+  'pedidos', 'service', 'marketing', 'help', 'business', 'client', 'studio', 'new'
+]);
+
+const CONTACT_PATHS = ['', '/contact', '/contacto', '/team', '/equipo', '/nosotros', '/about', '/contact-us', '/aviso-legal'];
 
 function decodeCfEmails(html) {
   const results = [];
@@ -67,7 +75,10 @@ async function hasValidMx(email) {
   if (!domain) return false;
   if (mxCache.has(domain)) return mxCache.get(domain);
   try {
-    const records = await dns.resolveMx(domain);
+    const records = await Promise.race([
+      dns.resolveMx(domain),
+      new Promise((_, reject) => setTimeout(() => reject(new Error('MX timeout')), 3000))
+    ]);
     const valid = Array.isArray(records) && records.length > 0;
     mxCache.set(domain, valid);
     return valid;
@@ -75,6 +86,34 @@ async function hasValidMx(email) {
     mxCache.set(domain, false);
     return false;
   }
+}
+
+function isPersonalEmail(email) {
+  if (!email) return false;
+  const local = email.split('@')[0]?.toLowerCase() || '';
+  if (!local || GENERIC_LOCALS.has(local)) return false;
+  return /^[a-z]{2,18}([._-][a-z]{2,18})?$/.test(local);
+}
+
+function auditFunnel(html) {
+  const safe = html || '';
+  const hasWhatsapp = /(?:wa\.me\/|api\.whatsapp\.com|whatsapp\.com\/send)/i.test(safe);
+  const hasBooking = /(?:calendly\.com|cal\.com\/|acuityscheduling\.com|doctoralia\.|booksy\.com|zenoti\.com|setmore\.com|fresha\.com|simplybook\.)/i.test(safe);
+  const hasChatWidget = /(?:intercom\.io|tidio\.co|crisp\.chat|drift\.com|js\.hs-scripts\.com|tawk\.to|livechatinc\.com|zendesk\.com\/embeddable)/i.test(safe);
+  const hasForm = /<form[\s>]/i.test(safe);
+
+  let leakAngle = 'general_followup';
+  if (hasForm && !hasWhatsapp && !hasBooking) leakAngle = 'form_without_instant_reply_or_booking';
+  else if (!hasWhatsapp && !hasChatWidget) leakAngle = 'no_instant_chat_or_whatsapp';
+  else if (!hasBooking) leakAngle = 'no_online_booking';
+
+  return {
+    has_whatsapp: hasWhatsapp,
+    has_booking: hasBooking,
+    has_chat_widget: hasChatWidget,
+    has_form: hasForm,
+    leak_angle: leakAngle
+  };
 }
 
 function isGoodEmail(rawEmail) {
@@ -97,31 +136,39 @@ function scoreEmail(email, siteDomain) {
   const [local, domain] = email.split('@');
   let score = 0;
   if (siteDomain && (domain === siteDomain || domain.endsWith(`.${siteDomain}`))) score += 50;
-  if (['hola', 'hello', 'info', 'contact', 'contacto', 'sales', 'ventas', 'hi', 'team', 'equipo'].includes(local)) {
-    score += 15;
-  } else if (/^[a-z]{2,18}(\.[a-z]{2,18})?$/.test(local)) {
-    // Likely a personal/founder email (e.g. juan@ or juan.perez@)
-    score += 30;
+  if (isPersonalEmail(email)) {
+    // Strong priority for personal/founder emails (e.g. juan@ or juan.perez@)
+    score += 45;
+  } else if (['hola', 'hello', 'contacto', 'contact', 'info'].includes(local)) {
+    score += 10;
+  } else if (['support', 'soporte', 'office', 'sales', 'ventas', 'help', 'admin'].includes(local)) {
+    score -= 10;
   }
   return score;
 }
 
-async function fetchHtml(url, timeoutMs = 7000) {
+async function fetchHtml(url, timeoutMs = 5000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const res = await fetch(url, {
-      signal: controller.signal,
-      redirect: 'follow',
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
-        'Accept': 'text/html,application/xhtml+xml'
-      }
-    });
+    const res = await Promise.race([
+      fetch(url, {
+        signal: controller.signal,
+        redirect: 'follow',
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
+          'Accept': 'text/html,application/xhtml+xml'
+        }
+      }),
+      new Promise((_, reject) => setTimeout(() => reject(new Error('Fetch timeout')), timeoutMs + 500))
+    ]);
     if (!res.ok) return '';
     const ct = res.headers.get('content-type') || '';
     if (!ct.includes('text/html') && !ct.includes('text/plain')) return '';
-    const text = await res.text();
+    const text = await Promise.race([
+      res.text(),
+      new Promise((_, reject) => setTimeout(() => reject(new Error('Body timeout')), timeoutMs))
+    ]);
     return text.slice(0, 300000);
   } catch {
     return '';
@@ -139,6 +186,7 @@ async function extractFromWebsite(rawUrl, ledger) {
   const found = new Set();
   const visited = new Set();
   const queue = [...CONTACT_PATHS];
+  let combinedHtml = '';
 
   while (queue.length > 0 && visited.size < 8) {
     const suffix = queue.shift();
@@ -148,6 +196,7 @@ async function extractFromWebsite(rawUrl, ledger) {
 
     const html = await fetchHtml(target);
     if (!html) continue;
+    if (combinedHtml.length < 400000) combinedHtml += '\n' + html;
 
     if (visited.size === 1) {
       for (const extraPath of discoverContactLinks(html, baseOrigin)) {
@@ -165,27 +214,30 @@ async function extractFromWebsite(rawUrl, ledger) {
     for (const m of matches) {
       if (isGoodEmail(m)) found.add(m.toLowerCase());
     }
-    if (found.size >= 3) break;
+    if (found.size >= 4 && [...found].some((e) => isPersonalEmail(e))) break;
   }
 
   const verified = [];
   for (const email of found) {
     const mxOk = await hasValidMx(email);
     if (mxOk) {
-      verified.push({ email, score: scoreEmail(email, siteDomain), mx_valid: true });
+      verified.push({ email, score: scoreEmail(email, siteDomain), mx_valid: true, is_personal: isPersonalEmail(email) });
     }
   }
 
   verified.sort((a, b) => b.score - a.score);
   const bestEmail = verified[0]?.email || null;
   const dup = findDuplicate(ledger, { email: bestEmail, website: cleanUrl });
+  const audit = auditFunnel(combinedHtml);
 
   return {
     website: cleanUrl,
     domain: siteDomain,
     best_email: bestEmail,
+    is_personal_email: Boolean(bestEmail && isPersonalEmail(bestEmail)),
     all_verified_emails: verified.map((v) => v.email),
     mx_valid: Boolean(bestEmail),
+    audit,
     duplicate: dup.duplicate,
     duplicate_reason: dup.matched_by
   };
@@ -239,4 +291,4 @@ if (require.main === module) {
   })();
 }
 
-module.exports = { extractFromWebsite, hasValidMx };
+module.exports = { extractFromWebsite, hasValidMx, isPersonalEmail, auditFunnel };
