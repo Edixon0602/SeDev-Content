@@ -46,8 +46,8 @@ function parseCli(argv) {
 }
 
 function buildFollowupBody(item, holiday = false) {
-  const signEn = holiday ? 'Happy holidays,\nEdixon Serrano\nserranodev.space' : 'Best,\nEdixon Serrano\nserranodev.space';
-  const signEs = holiday ? 'Felices fiestas,\nEdixon Serrano\nserranodev.space' : 'Un saludo,\nEdixon Serrano\nserranodev.space';
+  const signEn = holiday ? 'Happy holidays,\nEdixon Serrano\nnevox.pro' : 'Best,\nEdixon Serrano\nnevox.pro';
+  const signEs = holiday ? 'Felices fiestas,\nEdixon Serrano\nnevox.pro' : 'Un saludo,\nEdixon Serrano\nnevox.pro';
 
   if (item.lang === 'en') {
     if (item.track === 'track_a_agencies') {

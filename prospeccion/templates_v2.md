@@ -6,7 +6,7 @@ Reglas obligatorias para todos los batches a partir del `2026-12-28`:
 3. **Cero jerga en Track B:** Nunca mencionar `n8n`, `Supabase`, `Next.js`, `APIs` ni `Python` a clínicas, inmobiliarias o contratistas.
 4. **Cero "gratis por testimonio" en toque #1:** La prueba piloto gratuita solo se ofrece si responden interesados al demo.
 5. **Cero pedir llamada de 10 minutos en toque #1:** El CTA siempre es un micro-sí de cero fricción (*"¿Te paso el video corto de 60s?"*).
-6. **Firma real en texto plano:** `Edixon Serrano` + `serranodev.space` (portfolio internacional verificable).
+6. **Firma real en texto plano:** `Edixon Serrano` + `nevox.pro` (portfolio internacional verificable).
 
 ---
 
@@ -25,7 +25,7 @@ Tengo un flujo corto que responde y agenda esas consultas en menos de 30 segundo
 
 Un saludo,
 Edixon Serrano
-serranodev.space
+nevox.pro
 ```
 
 ### Email EN (cuando `audit.leak_angle === 'form_without_instant_reply_or_booking'`)
@@ -41,7 +41,7 @@ I built a quick flow that replies and books those inquiries in under 30 seconds.
 
 Best,
 Edixon Serrano
-serranodev.space
+nevox.pro
 ```
 
 ---
@@ -61,7 +61,7 @@ Te paso un video de 60s mostrandolo funcionando por si les sirve como upsell?
 
 Un saludo,
 Edixon Serrano
-serranodev.space
+nevox.pro
 ```
 
 ### Email EN
@@ -77,7 +77,7 @@ Mind if I send a 60s video showing how it works?
 
 Best,
 Edixon Serrano
-serranodev.space
+nevox.pro
 ```
 
 ---
