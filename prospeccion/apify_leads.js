@@ -25,7 +25,9 @@ function loadEnv() {
 function parseCli(argv) {
   const opts = {
     country: [],
+    personCountry: [],
     keywords: [],
+    industry: [],
     domains: [],
     seniority: ['owner', 'founder', 'c_suite'],
     size: ['1 - 10', '11 - 50'],
@@ -37,7 +39,9 @@ function parseCli(argv) {
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--country' && argv[i + 1]) opts.country = argv[++i].split(',').map((s) => s.trim()).filter(Boolean);
+    else if (a === '--person-country' && argv[i + 1]) opts.personCountry = argv[++i].split(',').map((s) => s.trim()).filter(Boolean);
     else if (a === '--keywords' && argv[i + 1]) opts.keywords = argv[++i].split(',').map((s) => s.trim()).filter(Boolean);
+    else if (a === '--industry' && argv[i + 1]) opts.industry = argv[++i].split(',').map((s) => s.trim()).filter(Boolean);
     else if (a === '--domains' && argv[i + 1]) opts.domains = argv[++i].split(',').map((s) => s.trim()).filter(Boolean);
     else if (a === '--seniority' && argv[i + 1]) opts.seniority = argv[++i].split(',').map((s) => s.trim()).filter(Boolean);
     else if (a === '--size' && argv[i + 1]) opts.size = argv[++i].split(',').map((s) => s.trim()).filter(Boolean);
@@ -72,7 +76,7 @@ async function main() {
   }
 
   const opts = parseCli(process.argv.slice(2));
-  if (opts.keywords.length === 0 && opts.domains.length === 0) {
+  if (opts.keywords.length === 0 && opts.domains.length === 0 && opts.industry.length === 0) {
     console.error('Uso: node prospeccion/apify_leads.js --country "United States" --keywords "dental clinic,med spa" [--limit 50] [--audit] [--out file.json]');
     process.exit(1);
   }
@@ -84,7 +88,9 @@ async function main() {
     emailStatus: ['Verified']
   };
   if (opts.country.length) input.companyCountry = opts.country;
+  if (opts.personCountry.length) input.personCountry = opts.personCountry;
   if (opts.keywords.length) input.webKeywords = opts.keywords;
+  if (opts.industry.length) input.industry = opts.industry;
   if (opts.domains.length) input.companyDomain = opts.domains;
 
   console.error(`Lanzando Apify (${ACTOR_ID}) | limit=${opts.limit} | country=${opts.country.join(',')} | keywords=${opts.keywords.join(',')}...`);
