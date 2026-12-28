@@ -8,7 +8,10 @@ const { hasValidMx, auditFunnel, isPersonalEmail } = require('./extract_emails')
 const { verifyEmailSmtp } = require('./verify_smtp');
 
 const ENV_PATH = path.resolve(__dirname, '..', '.env');
-const ACTOR_ID = 'peakydev~leads-scraper-ppe';
+const ACTORS = {
+  peakydev: 'peakydev~leads-scraper-ppe',
+  pipelinelabs: 'pipelinelabs~leads-finder-with-emails-apollo-lusha-zoominfo'
+};
 
 function loadEnv() {
   if (!fs.existsSync(ENV_PATH)) return;
@@ -25,6 +28,7 @@ function loadEnv() {
 
 function parseCli(argv) {
   const opts = {
+    actor: 'peakydev',
     country: [],
     personCountry: [],
     keywords: [],
@@ -41,7 +45,8 @@ function parseCli(argv) {
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
-    if (a === '--country' && argv[i + 1]) opts.country = argv[++i].split(',').map((s) => s.trim()).filter(Boolean);
+    if (a === '--actor' && argv[i + 1]) opts.actor = argv[++i].toLowerCase();
+    else if (a === '--country' && argv[i + 1]) opts.country = argv[++i].split(',').map((s) => s.trim()).filter(Boolean);
     else if (a === '--person-country' && argv[i + 1]) opts.personCountry = argv[++i].split(',').map((s) => s.trim()).filter(Boolean);
     else if (a === '--keywords' && argv[i + 1]) opts.keywords = argv[++i].split(',').map((s) => s.trim()).filter(Boolean);
     else if (a === '--industry' && argv[i + 1]) opts.industry = argv[++i].split(',').map((s) => s.trim()).filter(Boolean);
@@ -87,22 +92,40 @@ async function main() {
     process.exit(1);
   }
 
-  const input = {
-    totalResults: Math.max(100, opts.limit),
-    seniority: opts.seniority,
-    companyEmployeeSize: opts.size,
-    emailStatus: ['Verified']
-  };
-  if (opts.country.length) input.companyCountry = opts.country;
-  if (opts.personCountry.length) input.personCountry = opts.personCountry;
-  if (opts.keywords.length) input.webKeywords = opts.keywords;
-  if (opts.industry.length) input.industry = opts.industry;
-  if (opts.domains.length) input.companyDomain = opts.domains;
+  const actorId = ACTORS[opts.actor] || ACTORS.peakydev;
+  let input;
+  if (actorId === ACTORS.pipelinelabs) {
+    input = {
+      totalResults: opts.limit,
+      personTitleIncludes: ['CEO', 'Founder', 'Owner', 'Director', 'Gerente', 'Propietario', 'Socio'],
+      companyEmployeeMin: 2,
+      companyEmployeeMax: 50,
+      emailStatusIncludes: ['verified'],
+      dontSaveProgress: true
+    };
+    if (opts.country.length) input.companyLocationCountryIncludes = opts.country;
+    if (opts.personCountry.length) input.personLocationCountryIncludes = opts.personCountry;
+    if (opts.keywords.length) input.companyKeywordIncludes = opts.keywords;
+    if (opts.industry.length) input.companyIndustryIncludes = opts.industry;
+    if (opts.domains.length) input.companyDomainIncludes = opts.domains;
+  } else {
+    input = {
+      totalResults: Math.max(100, opts.limit),
+      seniority: opts.seniority,
+      companyEmployeeSize: opts.size,
+      emailStatus: ['Verified']
+    };
+    if (opts.country.length) input.companyCountry = opts.country;
+    if (opts.personCountry.length) input.personCountry = opts.personCountry;
+    if (opts.keywords.length) input.webKeywords = opts.keywords;
+    if (opts.industry.length) input.industry = opts.industry;
+    if (opts.domains.length) input.companyDomain = opts.domains;
+  }
 
-  console.error(`Lanzando Apify (${ACTOR_ID}) | limit=${opts.limit} | country=${opts.country.join(',')} | keywords=${opts.keywords.join(',')}...`);
+  console.error(`Lanzando Apify (${actorId}) | limit=${opts.limit} | country=${opts.country.join(',')} | keywords=${opts.keywords.join(',')}...`);
 
   const runRes = await fetch(
-    `https://api.apify.com/v2/acts/${ACTOR_ID}/run-sync-get-dataset-items?token=${encodeURIComponent(token)}&timeout=180`,
+    `https://api.apify.com/v2/acts/${actorId}/run-sync-get-dataset-items?token=${encodeURIComponent(token)}&timeout=180`,
     {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -123,10 +146,10 @@ async function main() {
   const FREE_MAIL = new Set(['gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'icloud.com', 'aol.com', 'live.com']);
 
   for (const item of rawItems || []) {
-    const email = normalizeEmail(item.email || item.workEmail || item.personalEmail);
+    const email = normalizeEmail(item.email || item.work_email || item.workEmail || item.personalEmail);
     if (!email || email.includes('..')) continue;
     const emailDom = email.split('@')[1] || null;
-    const rawWeb = item.companyWebsite || item.website || item.organization_website_url || item.company_website || (item.companyDomain ? `https://${item.companyDomain}` : null);
+    const rawWeb = item.companyWebsite || item.company_website || item.website || item.organization_website_url || (item.companyDomain ? `https://${item.companyDomain}` : null);
     const domain = normalizeDomain(rawWeb) || (emailDom && !FREE_MAIL.has(emailDom) ? emailDom : null);
     const website = domain ? `https://${domain}/` : null;
     if (domain && seenDomains.has(domain)) continue;
@@ -138,17 +161,18 @@ async function main() {
     leads.push({
       first_name: item.firstName || item.first_name || null,
       last_name: item.lastName || item.last_name || null,
-      full_name: item.fullName || [item.firstName, item.lastName].filter(Boolean).join(' ') || null,
-      title: item.title || item.jobTitle || item.position || null,
+      full_name: item.fullName || item.full_name || [item.firstName || item.first_name, item.lastName || item.last_name].filter(Boolean).join(' ') || null,
+      title: item.title || item.job_title || item.jobTitle || item.position || null,
       seniority: item.seniority || null,
       email,
       is_personal_email: isPersonalEmail(email),
-      linkedin: item.linkedinUrl || item.linkedin || null,
-      company: item.companyName || item.organizationName || domain || null,
+      phone: item.phone || item.mobileNumber || item.mobile_number || item.companyPhone || item.company_phone || null,
+      linkedin: item.linkedinUrl || item.linkedin_url || item.linkedin || null,
+      company: item.companyName || item.company_name || item.organizationName || item.organization_name || domain || null,
       website,
       domain,
-      country: item.companyCountry || item.country || null,
-      city: item.companyCity || item.city || null,
+      country: item.companyCountry || item.company_country || item.country || null,
+      city: item.companyCity || item.company_city || item.city || null,
       employees: item.companyEmployeeSize || item.employeeCount || null,
       industry: item.industry || null
     });
@@ -187,7 +211,7 @@ async function main() {
   }
 
   const output = {
-    actor: ACTOR_ID,
+    actor: actorId,
     raw_returned: (rawItems || []).length,
     unique_clean_leads: finalLeads.length,
     personal_emails: finalLeads.filter((l) => l.is_personal_email).length,

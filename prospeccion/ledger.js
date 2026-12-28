@@ -28,6 +28,18 @@ function normalizeDomain(urlOrDomain) {
   }
 }
 
+function normalizePhone(phone) {
+  if (!phone) return null;
+  const digits = String(phone).replace(/\D/g, '');
+  return digits.length >= 9 && digits.length <= 15 ? digits : null;
+}
+
+function normalizeLinkedin(url) {
+  if (!url) return null;
+  const m = String(url).trim().toLowerCase().match(/linkedin\.com\/in\/([^/?#]+)/i);
+  return m ? `https://www.linkedin.com/in/${m[1].replace(/\/+$/, '')}` : null;
+}
+
 function loadLedger() {
   if (!fs.existsSync(LEDGER_PATH)) {
     return { version: 1, updated_at: new Date().toISOString(), leads: [] };
@@ -46,6 +58,8 @@ function findDuplicate(ledger, candidate) {
   const ig = normalizeIg(candidate.ig_handle);
   const email = normalizeEmail(candidate.email || candidate.to);
   const domain = normalizeDomain(candidate.website || candidate.domain);
+  const whatsapp = normalizePhone(candidate.whatsapp || candidate.phone);
+  const linkedin = normalizeLinkedin(candidate.linkedin);
 
   for (const lead of ledger.leads) {
     if (ig && normalizeIg(lead.ig_handle) === ig) {
@@ -53,6 +67,12 @@ function findDuplicate(ledger, candidate) {
     }
     if (email && normalizeEmail(lead.email) === email) {
       return { duplicate: true, matched_by: 'email', existing: lead };
+    }
+    if (whatsapp && normalizePhone(lead.whatsapp) === whatsapp) {
+      return { duplicate: true, matched_by: 'whatsapp', existing: lead };
+    }
+    if (linkedin && normalizeLinkedin(lead.linkedin) === linkedin) {
+      return { duplicate: true, matched_by: 'linkedin', existing: lead };
     }
     if (domain && normalizeDomain(lead.website) === domain) {
       return { duplicate: true, matched_by: 'domain', existing: lead };
@@ -75,18 +95,24 @@ function addLeads(newLeads) {
     const ig = normalizeIg(item.ig_handle);
     const email = normalizeEmail(item.email || item.to);
     const domain = normalizeDomain(item.website);
-    const id = item.id || (email ? `email:${email}` : ig ? `ig:${ig}` : `web:${domain || Date.now()}`);
+    const whatsapp = normalizePhone(item.whatsapp || item.phone);
+    const linkedin = normalizeLinkedin(item.linkedin);
+    const id = item.id || (email ? `email:${email}` : whatsapp ? `wa:${whatsapp}` : linkedin ? `li:${linkedin.split('/in/')[1]}` : ig ? `ig:${ig}` : `web:${domain || Date.now()}`);
 
     const entry = {
       id,
-      name: item.name || domain || ig || email,
+      name: item.name || domain || ig || email || whatsapp,
       track: item.track || 'track_a_agencies',
       lang: item.lang || 'es',
-      channel: item.channel || (email ? 'email' : 'ig_dm'),
+      channel: item.channel || (email ? 'email' : whatsapp ? 'whatsapp' : linkedin ? 'linkedin' : 'ig_dm'),
       ig_handle: ig ? `@${ig}` : null,
+      whatsapp: whatsapp || null,
+      linkedin: linkedin || null,
       website: item.website || null,
       email: email || null,
       status: item.status || 'drafted',
+      whatsapp_status: item.whatsapp_status || null,
+      linkedin_status: item.linkedin_status || null,
       batch_date: item.batch_date || new Date().toISOString().slice(0, 10),
       sent_at: item.sent_at || null,
       sender_email: item.sender_email || null,
@@ -161,19 +187,31 @@ if (require.main === module) {
     const due = getDueFollowups(days);
     console.log(JSON.stringify({ count: due.length, leads: due }, null, 2));
   } else if (cmd === 'mark') {
-    if (!args.id || !args.status) {
-      console.error('Usage: node prospeccion/ledger.js mark --id <id> --status <sent|replied|followup_sent|opted_out>');
+    if (!args.id || (!args.status && !args['linkedin-status'] && !args['whatsapp-status'])) {
+      console.error('Usage: node prospeccion/ledger.js mark --id <id> [--status <sent|replied|followup_sent|opted_out|bounced>] [--linkedin-status <queued|connected|messaged|replied>] [--whatsapp-status <queued|sent|replied>]');
       process.exit(1);
     }
     const ledger = loadLedger();
-    const found = ledger.leads.find((l) => l.id === args.id || l.ig_handle === args.id || l.email === args.id);
+    const normLi = normalizeLinkedin(args.id);
+    const normWa = normalizePhone(args.id);
+    const found = ledger.leads.find((l) =>
+      l.id === args.id ||
+      l.ig_handle === args.id ||
+      l.email === args.id ||
+      (normLi && normalizeLinkedin(l.linkedin) === normLi) ||
+      (normWa && normalizePhone(l.whatsapp) === normWa)
+    );
     if (!found) {
       console.error(`Lead not found: ${args.id}`);
       process.exit(1);
     }
-    found.status = args.status;
-    if (args.status === 'sent' && !found.sent_at) found.sent_at = new Date().toISOString();
-    if (args.status === 'followup_sent') found.followup_sent_at = new Date().toISOString();
+    if (args.status) {
+      found.status = args.status;
+      if (args.status === 'sent' && !found.sent_at) found.sent_at = new Date().toISOString();
+      if (args.status === 'followup_sent') found.followup_sent_at = new Date().toISOString();
+    }
+    if (args['linkedin-status']) found.linkedin_status = args['linkedin-status'];
+    if (args['whatsapp-status']) found.whatsapp_status = args['whatsapp-status'];
     saveLedger(ledger);
     console.log(JSON.stringify(found, null, 2));
   } else if (cmd === 'stats') {
@@ -202,5 +240,7 @@ module.exports = {
   getDueFollowups,
   normalizeIg,
   normalizeEmail,
-  normalizeDomain
+  normalizeDomain,
+  normalizePhone,
+  normalizeLinkedin
 };

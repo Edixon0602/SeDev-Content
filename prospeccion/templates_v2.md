@@ -90,3 +90,25 @@ nevox.pro
 - **Track B (EN):** `Hey! Saw your [service] ads — quick question, are you following up with those leads manually or do you already have instant SMS/booking set up?`
 - **Track A (ES):** `Hola! Vi que llevan anuncios para [nicho] — cuando entran los leads a sus clientes, el seguimiento automático lo montan ustedes o cada cliente se arregla?`
 - **Track A (EN):** `Hey! Saw you run ads for [niche] — when leads come in for your clients, do you handle automated follow-ups or is that on the client?`
+
+---
+
+## WhatsApp Directo · Track B Hispano (10–15/día · 0 Links en Toque #1)
+
+> Enviar desde WhatsApp Business de **Nevox** (foto real + bio corta `nevox.pro`). Negocios hispanos distintos a los del email del día. Espaciar 1–2 min entre envíos.
+
+- **Paso 1 (apertura conversacional, 2 líneas):**
+  `Hola [Nombre/equipo], vi su web [dominio] y quería hacerles una consulta rápida: cuando les escriben clientes por WhatsApp fuera de horario, ¿los responden al día siguiente o ya tienen algo automático que agenda citas?`
+- **Paso 2 (solo si responden):**
+  `Perfecto, justo armé un flujo corto que atiende esas consultas y deja la cita agendada en menos de 30 segundos. ¿Les paso un video de 60s por aquí para que lo vean funcionando?`
+
+---
+
+## LinkedIn Multicanal · Track A y B (15–20 conexiones/día · ES + EN)
+
+> Doble toque sobre los mismos Owners/Founders/CEOs que recibieron email. **Paso 1:** enviar solicitud de conexión **sin nota** (mayor tasa de aceptación). **Paso 2:** solo cuando aceptan, enviar DM corto de 2 líneas.
+
+- **DM Post-Aceptación (ES):**
+  `Hola [Nombre], gracias por conectar. Te dejé un correo hace poco sobre un flujo corto para automatizar el seguimiento de leads en [Empresa]. Si te sirve, te paso el video de 60s por aquí.`
+- **DM Post-Aceptación (EN):**
+  `Hi [Name], thanks for connecting. Dropped you a quick email about an automated 30-second lead follow-up flow for [Company]. Happy to send the 60s walkthrough here if helpful.`

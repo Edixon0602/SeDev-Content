@@ -95,9 +95,27 @@ function isPersonalEmail(email) {
   return /^[a-z]{2,18}([._-][a-z]{2,18})?$/.test(local);
 }
 
+function extractWhatsAppNumber(html) {
+  const safe = html || '';
+  const patterns = [
+    /wa\.me\/(\+?\d[\d\s-]{7,18})/i,
+    /api\.whatsapp\.com\/send\?[^"'\s]*?phone=(\+?\d[\d\s-]{7,18})/i,
+    /whatsapp\.com\/send\?[^"'\s]*?phone=(\+?\d[\d\s-]{7,18})/i
+  ];
+  for (const re of patterns) {
+    const m = safe.match(re);
+    if (m) {
+      const digits = m[1].replace(/\D/g, '');
+      if (digits.length >= 9 && digits.length <= 15) return digits;
+    }
+  }
+  return null;
+}
+
 function auditFunnel(html) {
   const safe = html || '';
-  const hasWhatsapp = /(?:wa\.me\/|api\.whatsapp\.com|whatsapp\.com\/send)/i.test(safe);
+  const whatsappNumber = extractWhatsAppNumber(safe);
+  const hasWhatsapp = Boolean(whatsappNumber) || /(?:wa\.me\/|api\.whatsapp\.com|whatsapp\.com\/send)/i.test(safe);
   const hasBooking = /(?:calendly\.com|cal\.com\/|acuityscheduling\.com|doctoralia\.|booksy\.com|zenoti\.com|setmore\.com|fresha\.com|simplybook\.)/i.test(safe);
   const hasChatWidget = /(?:intercom\.io|tidio\.co|crisp\.chat|drift\.com|js\.hs-scripts\.com|tawk\.to|livechatinc\.com|zendesk\.com\/embeddable)/i.test(safe);
   const hasForm = /<form[\s>]/i.test(safe);
@@ -109,6 +127,7 @@ function auditFunnel(html) {
 
   return {
     has_whatsapp: hasWhatsapp,
+    whatsapp_number: whatsappNumber,
     has_booking: hasBooking,
     has_chat_widget: hasChatWidget,
     has_form: hasForm,
@@ -291,4 +310,4 @@ if (require.main === module) {
   })();
 }
 
-module.exports = { extractFromWebsite, hasValidMx, isPersonalEmail, auditFunnel };
+module.exports = { extractFromWebsite, hasValidMx, isPersonalEmail, auditFunnel, extractWhatsAppNumber };
