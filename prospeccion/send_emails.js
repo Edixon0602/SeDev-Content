@@ -225,7 +225,7 @@ async function main() {
     let bestRatio = Infinity;
     for (const candidate of senders) {
       const used = senderCounts.get(candidate.email) || 0;
-      const cap = senderCaps.get(candidate.email) || defaultCap;
+      const cap = senderCaps.has(candidate.email) ? senderCaps.get(candidate.email) : defaultCap;
       if (used >= cap) continue;
       const ratio = used / cap;
       if (ratio < bestRatio) {
@@ -296,7 +296,9 @@ async function main() {
       }
 
       saveLedger(ledger);
-      fs.writeFileSync(batchPath, JSON.stringify(batch, null, 2) + '\n', 'utf8');
+      const tmpBatch = `${batchPath}.tmp`;
+      fs.writeFileSync(tmpBatch, JSON.stringify(batch, null, 2) + '\n', 'utf8');
+      fs.renameSync(tmpBatch, batchPath);
       console.log(`[SENT #${sentCount}] ${chosenSender.email} -> ${toEmail} (${info.messageId})`);
 
       if (processed < opts.limit && processed < items.length) {
@@ -316,7 +318,8 @@ async function main() {
   console.log(`- Modo: ${opts.dryRun ? 'DRY-RUN (no se envió nada)' : 'ENVÍO REAL'}`);
   console.log(`- Procesados: ${processed} | Enviados: ${sentCount} | Saltados: ${skippedCount}`);
   for (const [sender, count] of senderCounts.entries()) {
-    console.log(`  - ${sender}: ${count}/${senderCaps.get(sender) || defaultCap}`);
+    const cap = senderCaps.has(sender) ? senderCaps.get(sender) : defaultCap;
+    console.log(`  - ${sender}: ${count}/${cap}`);
   }
 }
 

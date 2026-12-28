@@ -129,7 +129,7 @@ function loadBatchTargets(opts) {
   // --queue mode: load all emails_YYYY-MM-DD.json sorted oldest -> newest (FIFO)
   if (!fs.existsSync(BATCHES_DIR)) return [];
   const files = fs.readdirSync(BATCHES_DIR)
-    .filter((f) => /^emails_\d{4}-\d{2}-\d{2}\.json$/.test(f))
+    .filter((f) => /^emails_\d{4}-\d{2}-\d{2}(?:_[a-z0-9-]+)?\.json$/i.test(f))
     .sort();
 
   return files.map((f) => {
@@ -274,7 +274,9 @@ async function main() {
       sentCount++;
 
       saveLedger(ledger);
-      fs.writeFileSync(c.batchRef.batchPath, JSON.stringify(c.batchRef.batch, null, 2) + '\n', 'utf8');
+      const tmpBatch = `${c.batchRef.batchPath}.tmp`;
+      fs.writeFileSync(tmpBatch, JSON.stringify(c.batchRef.batch, null, 2) + '\n', 'utf8');
+      fs.renameSync(tmpBatch, c.batchRef.batchPath);
       console.log(`[FOLLOW-UP SENT #${sentCount}] [${batchDateLabel}] ${c.fromEmail} (${usedToday + 1}/${cap}) -> ${c.toEmail} (${info.messageId})`);
 
       if (processed < opts.limit && processed < candidates.length) {

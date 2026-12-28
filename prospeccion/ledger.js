@@ -37,7 +37,9 @@ function loadLedger() {
 
 function saveLedger(ledger) {
   ledger.updated_at = new Date().toISOString();
-  fs.writeFileSync(LEDGER_PATH, JSON.stringify(ledger, null, 2) + '\n', 'utf8');
+  const tmpPath = `${LEDGER_PATH}.tmp`;
+  fs.writeFileSync(tmpPath, JSON.stringify(ledger, null, 2) + '\n', 'utf8');
+  fs.renameSync(tmpPath, LEDGER_PATH);
 }
 
 function findDuplicate(ledger, candidate) {
