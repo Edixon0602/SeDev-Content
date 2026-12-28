@@ -14,7 +14,14 @@
       "serrano@serranodev.space": 18,
       "serrano@trynevox.site": 18,
       "serrano@getnevox.online": 18
-    }
+    },
+    "daily_total_caps": {
+      "serrano@nevox.pro": 12,
+      "serrano@serranodev.space": 30,
+      "serrano@trynevox.site": 30,
+      "serrano@getnevox.online": 30
+    },
+    "weekend_followups_only": true
   },
   "ig_qualification": {
     "min_followers": 500,

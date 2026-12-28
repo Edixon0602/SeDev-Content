@@ -20,6 +20,36 @@ function loadConfig() {
   }
 }
 
+function getLocalDateStr(dateInput = new Date(), tz = 'America/Caracas') {
+  const d = dateInput instanceof Date ? dateInput : new Date(dateInput);
+  if (Number.isNaN(d.getTime())) return null;
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: tz,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).formatToParts(d);
+  const y = parts.find((p) => p.type === 'year')?.value;
+  const m = parts.find((p) => p.type === 'month')?.value;
+  const day = parts.find((p) => p.type === 'day')?.value;
+  return `${y}-${m}-${day}`;
+}
+
+function countSentTodayBySender(ledger, todayStr, tz) {
+  const counts = new Map();
+  for (const l of ledger.leads || []) {
+    if (!l.sender_email) continue;
+    const sender = normalizeEmail(l.sender_email);
+    if (l.sent_at && getLocalDateStr(l.sent_at, tz) === todayStr) {
+      counts.set(sender, (counts.get(sender) || 0) + 1);
+    }
+    if (l.followup_sent_at && getLocalDateStr(l.followup_sent_at, tz) === todayStr) {
+      counts.set(sender, (counts.get(sender) || 0) + 1);
+    }
+  }
+  return counts;
+}
+
 function loadEnv() {
   if (!fs.existsSync(ENV_PATH)) return;
   const lines = fs.readFileSync(ENV_PATH, 'utf8').split(/\r?\n/);
@@ -120,15 +150,24 @@ async function main() {
   }
 
   const config = loadConfig();
+  const tz = config.timezone || 'America/Caracas';
   const dailyTargets = config.daily_targets || {};
   const defaultCap = opts.maxPerSender || dailyTargets.max_emails_per_sender || 18;
   const senderLimitsConfig = dailyTargets.sender_limits || {};
+  const dailyTotalCaps = dailyTargets.daily_total_caps || {};
 
   const ledger = loadLedger();
+  const todayStr = getLocalDateStr(new Date(), tz);
+  const sentTodayMap = countSentTodayBySender(ledger, todayStr, tz);
   const senderCounts = new Map(senders.map((s) => [s.email, 0]));
   const senderCaps = new Map(
     senders.map((s) => {
       const configuredCap = opts.maxPerSender || senderLimitsConfig[s.email] || defaultCap;
+      const totalCap = dailyTotalCaps[s.email];
+      if (!opts.maxPerSender && totalCap) {
+        const remainingTotal = Math.max(0, totalCap - (sentTodayMap.get(normalizeEmail(s.email)) || 0));
+        return [s.email, Math.min(configuredCap, remainingTotal)];
+      }
       return [s.email, configuredCap];
     })
   );
