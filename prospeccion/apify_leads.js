@@ -5,6 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const { loadLedger, findDuplicate, normalizeDomain, normalizeEmail } = require('./ledger');
 const { hasValidMx, auditFunnel, isPersonalEmail } = require('./extract_emails');
+const { verifyEmailSmtp } = require('./verify_smtp');
 
 const ENV_PATH = path.resolve(__dirname, '..', '.env');
 const ACTOR_ID = 'peakydev~leads-scraper-ppe';
@@ -34,6 +35,8 @@ function parseCli(argv) {
     limit: 100,
     maxPerCompany: 1,
     audit: false,
+    verifySmtp: false,
+    onlyVerified: false,
     out: null
   };
   for (let i = 0; i < argv.length; i++) {
@@ -46,7 +49,10 @@ function parseCli(argv) {
     else if (a === '--seniority' && argv[i + 1]) opts.seniority = argv[++i].split(',').map((s) => s.trim()).filter(Boolean);
     else if (a === '--size' && argv[i + 1]) opts.size = argv[++i].split(',').map((s) => s.trim()).filter(Boolean);
     else if (a === '--limit' && argv[i + 1]) opts.limit = Number(argv[++i]);
-    else if (a === '--audit') opts.audit = true;
+    else if (a === '--audit') { opts.audit = true; opts.verifySmtp = true; }
+    else if (a === '--verify-smtp') opts.verifySmtp = true;
+    else if (a === '--no-smtp') opts.verifySmtp = false;
+    else if (a === '--only-verified') { opts.verifySmtp = true; opts.onlyVerified = true; }
     else if (a === '--out' && argv[i + 1]) opts.out = argv[++i];
   }
   return opts;
@@ -148,33 +154,57 @@ async function main() {
     });
   }
 
-  if (opts.audit) {
-    console.error(`Auditando embudos web y DNS MX de ${leads.length} decisores...`);
-    for (let i = 0; i < leads.length; i += 15) {
-      await Promise.all(leads.slice(i, i + 15).map(async (l) => {
-        const [mxOk, html] = await Promise.all([
+  if (opts.audit || opts.verifySmtp) {
+    console.error(`Auditando ${opts.audit ? 'embudos web, DNS MX' : 'DNS MX'}${opts.verifySmtp ? ' y SMTP local' : ''} de ${leads.length} decisores...`);
+    const batchSize = opts.verifySmtp ? 5 : 15;
+    for (let i = 0; i < leads.length; i += batchSize) {
+      await Promise.all(leads.slice(i, i + batchSize).map(async (l) => {
+        const [mxOk, html, smtp] = await Promise.all([
           hasValidMx(l.email),
-          l.website ? fetchHomeHtml(l.website) : Promise.resolve('')
+          opts.audit && l.website ? fetchHomeHtml(l.website) : Promise.resolve(''),
+          opts.verifySmtp ? verifyEmailSmtp(l.email) : Promise.resolve(null)
         ]);
         l.mx_valid = mxOk;
-        l.audit = html ? auditFunnel(html) : null;
+        if (opts.audit) l.audit = html ? auditFunnel(html) : null;
+        if (smtp) {
+          l.smtp_status = smtp.status;
+          l.smtp_host = smtp.host;
+          l.smtp_reason = smtp.reason;
+          l.smtp_msg = smtp.msg;
+        }
       }));
     }
+  }
+
+  let finalLeads = leads;
+  let smtpInvalidDropped = 0;
+  if (opts.verifySmtp) {
+    const rank = { verified: 0, catch_all: 1, unverifiable: 2, invalid: 3 };
+    smtpInvalidDropped = leads.filter((l) => l.smtp_status === 'invalid').length;
+    finalLeads = leads
+      .filter((l) => (opts.onlyVerified ? l.smtp_status === 'verified' : l.smtp_status !== 'invalid'))
+      .sort((a, b) => (rank[a.smtp_status] ?? 9) - (rank[b.smtp_status] ?? 9));
   }
 
   const output = {
     actor: ACTOR_ID,
     raw_returned: (rawItems || []).length,
-    unique_clean_leads: leads.length,
-    personal_emails: leads.filter((l) => l.is_personal_email).length,
-    mx_valid_count: opts.audit ? leads.filter((l) => l.mx_valid).length : null,
-    leads
+    unique_clean_leads: finalLeads.length,
+    personal_emails: finalLeads.filter((l) => l.is_personal_email).length,
+    mx_valid_count: (opts.audit || opts.verifySmtp) ? finalLeads.filter((l) => l.mx_valid).length : null,
+    smtp_summary: opts.verifySmtp ? {
+      verified: finalLeads.filter((l) => l.smtp_status === 'verified').length,
+      catch_all: finalLeads.filter((l) => l.smtp_status === 'catch_all').length,
+      unverifiable: finalLeads.filter((l) => l.smtp_status === 'unverifiable').length,
+      invalid_dropped: smtpInvalidDropped
+    } : null,
+    leads: finalLeads
   };
 
   const json = JSON.stringify(output, null, 2);
   if (opts.out) {
     fs.writeFileSync(opts.out, json + '\n', 'utf8');
-    console.error(`Guardados ${leads.length} decisores en ${opts.out}`);
+    console.error(`Guardados ${finalLeads.length} decisores en ${opts.out}` + (opts.verifySmtp ? ` (SMTP: ${JSON.stringify(output.smtp_summary)})` : ''));
   } else {
     console.log(json);
   }

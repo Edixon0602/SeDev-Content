@@ -6,9 +6,19 @@ const path = require('path');
 const nodemailer = require('nodemailer');
 const { loadLedger, saveLedger, findDuplicate, normalizeEmail, normalizeDomain } = require('./ledger');
 const { hasValidMx } = require('./extract_emails');
+const { verifyEmailSmtp } = require('./verify_smtp');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
 const ENV_PATH = path.join(ROOT_DIR, '.env');
+const CONFIG_PATH = path.join(__dirname, 'config.json');
+
+function loadConfig() {
+  try {
+    return JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf8'));
+  } catch {
+    return {};
+  }
+}
 
 function loadEnv() {
   if (!fs.existsSync(ENV_PATH)) return;
@@ -45,11 +55,12 @@ function randomDelayMs(minSec = 15, maxSec = 35) {
 }
 
 function parseCli(argv) {
-  const opts = { file: null, send: false, dryRun: true, limit: Infinity, maxPerSender: 10 };
+  const opts = { file: null, send: false, dryRun: true, limit: Infinity, maxPerSender: null, skipSmtp: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--send') { opts.send = true; opts.dryRun = false; }
     else if (a === '--dry-run') { opts.send = false; opts.dryRun = true; }
+    else if (a === '--skip-smtp') { opts.skipSmtp = true; }
     else if (a === '--limit' && argv[i + 1]) { opts.limit = Number(argv[++i]); }
     else if (a === '--max-per-sender' && argv[i + 1]) { opts.maxPerSender = Number(argv[++i]); }
     else if (!a.startsWith('--') && !opts.file) { opts.file = a; }
@@ -108,9 +119,19 @@ async function main() {
     console.log('Conexión Brevo SMTP verificada correctamente.\n');
   }
 
+  const config = loadConfig();
+  const dailyTargets = config.daily_targets || {};
+  const defaultCap = opts.maxPerSender || dailyTargets.max_emails_per_sender || 18;
+  const senderLimitsConfig = dailyTargets.sender_limits || {};
+
   const ledger = loadLedger();
   const senderCounts = new Map(senders.map((s) => [s.email, 0]));
-  let senderCursor = 0;
+  const senderCaps = new Map(
+    senders.map((s) => {
+      const configuredCap = opts.maxPerSender || senderLimitsConfig[s.email] || defaultCap;
+      return [s.email, configuredCap];
+    })
+  );
   let processed = 0;
   let sentCount = 0;
   let skippedCount = 0;
@@ -129,10 +150,10 @@ async function main() {
       continue;
     }
 
-    // Re-check ledger so we never double-send an already sent email
+    // Re-check ledger so we never double-send or hit bounced/replied/opted_out leads
     const dup = findDuplicate(ledger, { email: toEmail, website: item.website });
-    if (dup.duplicate && dup.existing.status === 'sent') {
-      console.log(`[SKIP] Ya enviado antes (${dup.matched_by}): ${toEmail}`);
+    if (dup.duplicate && ['sent', 'followup_sent', 'replied', 'bounced', 'opted_out'].includes(dup.existing.status)) {
+      console.log(`[SKIP] Ya procesado en ledger (${dup.existing.status} vía ${dup.matched_by}): ${toEmail}`);
       skippedCount++;
       continue;
     }
@@ -146,19 +167,36 @@ async function main() {
       continue;
     }
 
-    // Pick next sender under maxPerSender cap (round-robin across the 3 domains)
+    // Local SMTP pre-check before real send (skips only confirmed 550 5.1.1 invalid mailboxes)
+    if (opts.send && !opts.skipSmtp) {
+      const smtp = await verifyEmailSmtp(toEmail, { timeoutMs: 6000 });
+      item.smtp_status = smtp.status;
+      if (smtp.status === 'invalid') {
+        console.log(`[SKIP] SMTP inválido (${smtp.code} ${smtp.reason}): ${toEmail}`);
+        item.status = 'invalid_smtp';
+        item.error = smtp.msg;
+        fs.writeFileSync(batchPath, JSON.stringify(batch, null, 2) + '\n', 'utf8');
+        skippedCount++;
+        continue;
+      }
+    }
+
+    // Pick sender with lowest quota ratio (used / cap) so lighter domains (e.g. nevox.pro) stay evenly paced
     let chosenSender = null;
-    for (let tries = 0; tries < senders.length; tries++) {
-      const candidate = senders[(senderCursor + tries) % senders.length];
-      if ((senderCounts.get(candidate.email) || 0) < opts.maxPerSender) {
+    let bestRatio = Infinity;
+    for (const candidate of senders) {
+      const used = senderCounts.get(candidate.email) || 0;
+      const cap = senderCaps.get(candidate.email) || defaultCap;
+      if (used >= cap) continue;
+      const ratio = used / cap;
+      if (ratio < bestRatio) {
+        bestRatio = ratio;
         chosenSender = candidate;
-        senderCursor = (senderCursor + tries + 1) % senders.length;
-        break;
       }
     }
 
     if (!chosenSender) {
-      console.log(`[STOP] Se alcanzó el límite de ${opts.maxPerSender} emails por dominio en los ${senders.length} remitentes.`);
+      console.log('[STOP] Se alcanzó el límite configurado en todos los remitentes.');
       break;
     }
 
@@ -239,7 +277,7 @@ async function main() {
   console.log(`- Modo: ${opts.dryRun ? 'DRY-RUN (no se envió nada)' : 'ENVÍO REAL'}`);
   console.log(`- Procesados: ${processed} | Enviados: ${sentCount} | Saltados: ${skippedCount}`);
   for (const [sender, count] of senderCounts.entries()) {
-    console.log(`  - ${sender}: ${count}/${opts.maxPerSender}`);
+    console.log(`  - ${sender}: ${count}/${senderCaps.get(sender) || defaultCap}`);
   }
 }
 

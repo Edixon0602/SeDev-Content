@@ -5,10 +5,16 @@
     "ig_dms": 0,
     "ig_dms_es": 0,
     "ig_dms_en": 0,
-    "emails": 30,
-    "emails_es": 15,
-    "emails_en": 15,
-    "max_emails_per_sender": 10
+    "emails": 60,
+    "emails_es": 30,
+    "emails_en": 30,
+    "max_emails_per_sender": 18,
+    "sender_limits": {
+      "serrano@nevox.pro": 6,
+      "serrano@serranodev.space": 18,
+      "serrano@trynevox.site": 18,
+      "serrano@getnevox.online": 18
+    }
   },
   "ig_qualification": {
     "min_followers": 500,
