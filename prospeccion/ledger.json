@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-28T17:09:31.665Z",
+  "updated_at": "2026-12-28T17:19:48.650Z",
   "leads": [
     {
       "id": "web:sigueplac.com",
@@ -776,7 +776,7 @@
       "ig_handle": null,
       "website": "https://destinohighticket.com/",
       "email": "jaime@destinohighticket.com",
-      "status": "followup_sent",
+      "status": "replied",
       "batch_date": "2026-12-23",
       "sent_at": "2026-12-23T11:38:31.224Z",
       "sender_email": "serrano@serranodev.space",

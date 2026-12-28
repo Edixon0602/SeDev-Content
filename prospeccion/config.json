@@ -1,9 +1,10 @@
 {
   "timezone": "America/Caracas",
   "daily_targets": {
-    "ig_dms": 10,
-    "ig_dms_es": 5,
-    "ig_dms_en": 5,
+    "ig_enabled": false,
+    "ig_dms": 0,
+    "ig_dms_es": 0,
+    "ig_dms_en": 0,
     "emails": 30,
     "emails_es": 15,
     "emails_en": 15,
