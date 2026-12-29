@@ -50,16 +50,16 @@ nevox.pro
 
 ## Track B · Negocios Directos (Gancho: Mini-Grilla Gratis Lista para Publicar)
 
-> **Requisito obligatorio de calificación:** verificar antes del envío que su Instagram está realmente parado (>14–30 días sin publicar), con diseños flojos, sin videos/reels o comentarios sin responder. Solo producir la mini-grilla (**1 carrusel + 2 posts**) para quienes respondan que sí. Upsell posterior: paquete mensual productizado (contenido + respuestas automáticas) y luego web/CRM/automatización.
+> **Requisito obligatorio de calificación (estricto):** el negocio debe tener su perfil de Instagram auditado en vivo con **entre 21 y 180 días sin publicar** (3 semanas a 6 meses: negocio vivo que pausó sus redes por falta de tiempo). **Prohibido** incluir cuentas activas (<21 días), abandonadas (>180 días) o usar "pocos seguidores" como argumento. Solo producir la mini-grilla (**1 carrusel + 2 posts**) para quienes respondan que sí.
 
 ### Email ES
 **Subject:** `3 posts listos para [Empresa]`
 ```text
 Hola [Nombre],
 
-Estuve mirando el Instagram de [Empresa] (@handle) y note que [observacion real verificada: ej. llevan varias semanas sin publicar / casi no tienen reels frente a lo que ofrecen en dominio].
+Estuve mirando el Instagram de [Empresa] (@handle) y vi que llevan [X semanas / X meses] sin publicar.
 
-Si te sirve, te armo gratis una mini-grilla lista para publicar (1 carrusel y 2 posts con los colores y servicios de [Empresa]) para que veas como se veria activa.
+Si ahora mismo no tienen tiempo para mantenerlo activo, te armo gratis una mini-grilla lista para publicar (1 carrusel y 2 posts con los colores y servicios de [Empresa]) para que veas como quedaria.
 
 Te la preparo sin compromiso?
 
@@ -73,9 +73,9 @@ nevox.pro
 ```text
 Hi [Name],
 
-I checked out [Company]'s Instagram (@handle) and noticed [verified observation: e.g., it hasn't been updated in weeks / there are no recent reels compared to what you offer on domain].
+I checked out [Company]'s Instagram (@handle) and noticed it has been [X weeks / X months] since the last post.
 
-If useful, I'd be glad to put together a free mini content pack (1 carousel and 2 posts tailored to [Company]'s services and branding), ready to publish.
+If you haven't had time to keep it active, I'd be glad to put together a free ready-to-post mini content pack (1 carousel and 2 posts tailored to [Company]'s services and branding).
 
 Want me to send it over, no strings attached?
 
