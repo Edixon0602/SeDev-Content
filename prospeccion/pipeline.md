@@ -6,6 +6,7 @@ Registro vivo de leads que han respondido por email (marcados como `replied` en 
 
 | Contacto | Empresa / Web | Email | Track | Fecha resp. | Temperatura | Próximo toque suave |
 | :--- | :--- | :--- | :---: | :---: | :--- | :---: |
+| **Bonanova Medicina Estética** | Bonanova ([bonanovabienestar.com](https://bonanovabienestar.com/)) | `+57 3196066965` (WhatsApp) | Track B | 2026-12-29 | **Caliente (pidió muestra)** | **Entregar hoy/mañana** |
 | **Iván Fernández** | IntelliMarketing AI ([intellimarketingai.es](https://intellimarketingai.es/)) | `contacto@intellimarketingai.es` | Track A | 2026-12-29 | Tibia (abierto a futuro + dejó tel.) | **2027-02-15** |
 | **Jaime** | Creacciona / Destino High Ticket ([destinohighticket.com](https://destinohighticket.com/)) | `jaime@destinohighticket.com` | Track A | 2026-12-28 | Tibia (pidió teléfono) | **2027-02-10** |
 | **Iván** | MyContent Agency / Academy ([mycontent.agency](https://mycontent.agency/)) | `hola@mycontent.academy` | Track A | 2026-12-23 | Cordial (equipo interno) | **2027-02-23** |
@@ -13,6 +14,17 @@ Registro vivo de leads que han respondido por email (marcados como `replied` en 
 ---
 
 ## Detalle por lead
+
+### 0. Bonanova Medicina Estética y Bienestar (WhatsApp · CALIENTE)
+- **WhatsApp:** `+57 3196066965` | **Instagram:** `@bonanovamedicinaybienestar`
+- **Web:** https://bonanovabienestar.com/ (Medellín, Colombia)
+- **Canal:** WhatsApp Directo (batch `2026-12-29`, respondió en 1 minuto!)
+- **Estado:** `replied` — **CALIENTE (esperando muestra gratis: 1 carrusel + 2 posts)**
+- **Qué respondió (2026-12-29 11:17):**
+  > "Hola, muchas gracias / Quedo atenta"
+- **Próximo paso inmediato (2026-12-29):** Confirmar que se lo mandas hoy/mañana, diseñar 1 carrusel + 2 posts con la identidad real de Bonanova (Botox, Filler, Faciales, Masajes, Láser en Medellín), entregarlos por WhatsApp y abrir propuesta de paquete mensual (contenido + respuestas automáticas).
+
+---
 
 ### 1. Iván Fernández Pérez — IntelliMarketing AI
 - **Email:** `contacto@intellimarketingai.es` | **Teléfono:** `+34 668 55 60 09`

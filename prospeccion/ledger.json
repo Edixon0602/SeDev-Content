@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-29T15:16:48.551Z",
+  "updated_at": "2026-12-29T15:25:14.177Z",
   "leads": [
     {
       "id": "web:sigueplac.com",
@@ -5768,7 +5768,7 @@
       "linkedin": null,
       "website": "https://bonanovabienestar.com/",
       "email": null,
-      "status": "sent",
+      "status": "replied",
       "whatsapp_status": "sent",
       "linkedin_status": null,
       "batch_date": "2026-12-29",
