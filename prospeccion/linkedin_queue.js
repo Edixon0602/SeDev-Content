@@ -4,7 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
-const { loadLedger, saveLedger, normalizeLinkedin, normalizeEmail } = require('./ledger');
+const { loadLedger, saveLedger, findDuplicate, addLeads, normalizeLinkedin, normalizeEmail, normalizeDomain } = require('./ledger');
 
 const BATCHES_DIR = path.join(__dirname, 'batches');
 
@@ -27,14 +27,14 @@ function buildFollowupDm(item) {
   const isTrackA = item.track === 'track_a_agencies';
   if (item.lang === 'es') {
     if (isTrackA) {
-      return `Hola ${first}, gracias por conectar. Te dejé un correo por si quieres que corra gratis el reporte de anuncios ganadores de la competencia para algún cliente de ${company}.`;
+      return `Hola ${first}, gracias por conectar. Arme un script que saca cada semana los anuncios ganadores de la competencia en Meta Ad Library; si me pasas 2 competidores de un cliente de ${company}, te corro el primer reporte gratis para que lo prueben.`;
     }
-    return `Hola ${first}, gracias por conectar. Te escribí al correo ofreciéndote armar gratis 1 carrusel y 2 posts listos para publicar para ${company}. Avísame si te sirve que te los pase.`;
+    return `Hola ${first}, gracias por conectar. Si les sirve, puedo prepararles gratis una mini-grilla lista para publicar (1 carrusel y 2 posts con la marca de ${company}) para que vean como se veria activa. Te la paso sin compromiso?`;
   }
   if (isTrackA) {
-    return `Hi ${first}, thanks for connecting. Dropped you a quick email offering to run a free competitor Meta Ads report for one of ${company}'s clients if helpful.`;
+    return `Hi ${first}, thanks for connecting. I built a small tool that pulls competitors' longest-running Meta Ads each week; if you send 2 competitors for one of ${company}'s clients, I'll run the first report for free. Worth trying?`;
   }
-  return `Hi ${first}, thanks for connecting. Sent you a quick email offering a free 1-carousel + 2-post pack ready to publish for ${company}. Let me know if you'd like me to send it over.`;
+  return `Hi ${first}, thanks for connecting. If useful, I can put together a free ready-to-post mini content pack (1 carousel + 2 posts tailored to ${company}'s brand). Want me to send it over, no strings attached?`;
 }
 
 function openUrlWindows(url) {
@@ -42,54 +42,47 @@ function openUrlWindows(url) {
 }
 
 function cmdBuild(opts) {
+  if (!opts.file || !fs.existsSync(opts.file)) {
+    console.error('Uso: node prospeccion/linkedin_queue.js build --file <leads.json> [--date YYYY-MM-DD] [--limit 15]');
+    process.exit(1);
+  }
+
   const ledger = loadLedger();
   const candidates = [];
   const seenLi = new Set();
+  const seenDom = new Set();
 
-  // Source 1: optional Apify/batch JSON file with linkedin URLs
-  if (opts.file && fs.existsSync(opts.file)) {
-    const raw = JSON.parse(fs.readFileSync(opts.file, 'utf8'));
-    const list = Array.isArray(raw) ? raw : raw.leads || [];
-    for (const item of list) {
-      const li = normalizeLinkedin(item.linkedin || item.linkedinUrl);
-      if (!li || seenLi.has(li)) continue;
-      const email = normalizeEmail(item.email || item.to);
-      const existing = ledger.leads.find((l) => (email && normalizeEmail(l.email) === email) || normalizeLinkedin(l.linkedin) === li);
-      if (existing && existing.linkedin_status && existing.linkedin_status !== 'pending') continue;
-      seenLi.add(li);
-      candidates.push({
-        name: item.full_name || item.name || item.company || li,
-        first_name: item.first_name || null,
-        title: item.title || null,
-        company: item.company || null,
-        domain: item.domain || null,
-        email: email || existing?.email || null,
-        lang: item.lang || existing?.lang || (String(item.country || '').toLowerCase().includes('spain') ? 'es' : 'en'),
-        track: item.track || existing?.track || 'track_a_agencies',
-        linkedin: li,
-        ledger_id: existing?.id || null
-      });
-    }
-  } else {
-    // Source 2: existing sent email leads in ledger.json that have a linkedin URL and no linkedin_status yet
-    for (const lead of ledger.leads) {
-      const li = normalizeLinkedin(lead.linkedin);
-      if (!li || seenLi.has(li) || lead.linkedin_status) continue;
-      if (['bounced', 'opted_out', 'replied'].includes(lead.status)) continue;
-      seenLi.add(li);
-      candidates.push({
-        name: lead.name,
-        first_name: (lead.name || '').split(' ')[0] || null,
-        title: null,
-        company: lead.name,
-        domain: null,
-        email: lead.email,
-        lang: lead.lang || 'en',
-        track: lead.track || 'track_a_agencies',
-        linkedin: li,
-        ledger_id: lead.id
-      });
-    }
+  const raw = JSON.parse(fs.readFileSync(opts.file, 'utf8'));
+  const list = Array.isArray(raw) ? raw : raw.leads || [];
+
+  for (const item of list) {
+    const li = normalizeLinkedin(item.linkedin || item.linkedinUrl);
+    if (!li || seenLi.has(li)) continue;
+
+    const email = normalizeEmail(item.email || item.to);
+    const website = item.website || (item.domain ? `https://${item.domain}/` : null);
+    const domain = normalizeDomain(website);
+    if (domain && seenDom.has(domain)) continue;
+
+    // Zero-overlap rule: never include anyone already in ledger (Email, WhatsApp, or LinkedIn)
+    const dup = findDuplicate(ledger, { email, website, linkedin: li });
+    if (dup.duplicate) continue;
+
+    seenLi.add(li);
+    if (domain) seenDom.add(domain);
+
+    candidates.push({
+      name: item.full_name || item.name || item.company || li,
+      first_name: item.first_name || null,
+      title: item.title || null,
+      company: item.company || domain || null,
+      website,
+      domain,
+      email: email || null,
+      lang: item.lang || (String(item.country || '').toLowerCase().includes('spain') ? 'es' : 'en'),
+      track: item.track || 'track_a_agencies',
+      linkedin: li
+    });
   }
 
   const selected = candidates.slice(0, opts.limit).map((c) => ({
@@ -106,10 +99,10 @@ function cmdBuild(opts) {
   fs.writeFileSync(jsonPath, JSON.stringify({ date: opts.date, channel: 'linkedin', count: selected.length, leads: selected }, null, 2) + '\n', 'utf8');
 
   const mdLines = [
-    `# LinkedIn Multicanal ${opts.date} (${selected.length} decisores)`,
+    `# LinkedIn Directo ${opts.date} (${selected.length} decisores exclusivos · 0 solape con Email/WhatsApp)`,
     '',
     `- **Paso 1:** Abrir 5 perfiles y enviar **conexión sin nota** (\`node prospeccion/linkedin_queue.js open --file prospeccion/batches/linkedin_${opts.date}.json --limit 5\`).`,
-    `- **Paso 2:** Cuando acepten, pegar el DM corto de abajo y marcar (\`node prospeccion/linkedin_queue.js mark --file prospeccion/batches/linkedin_${opts.date}.json --status connected\`).`,
+    `- **Paso 2:** Cuando acepten, pegar el DM nativo de abajo y marcar (\`node prospeccion/linkedin_queue.js mark --file prospeccion/batches/linkedin_${opts.date}.json --status connected\`).`,
     '',
     '---',
     ''
@@ -117,7 +110,7 @@ function cmdBuild(opts) {
   selected.forEach((l, idx) => {
     mdLines.push(`### ${idx + 1}. ${l.name}${l.title ? ` (${l.title})` : ''} · ${l.company || ''} [${l.lang.toUpperCase()}]`);
     mdLines.push(`- **Perfil:** ${l.linkedin}`);
-    if (l.email) mdLines.push(`- **Email vinculado:** \`${l.email}\``);
+    if (l.website) mdLines.push(`- **Web:** ${l.website}`);
     mdLines.push('```text');
     mdLines.push(l.dm_after_accept);
     mdLines.push('```');
@@ -125,19 +118,21 @@ function cmdBuild(opts) {
   });
   fs.writeFileSync(mdPath, mdLines.join('\n'), 'utf8');
 
-  // Sync linkedin URL and queued status onto existing ledger leads
-  let synced = 0;
-  for (const s of selected) {
-    const existing = ledger.leads.find((l) => (s.ledger_id && l.id === s.ledger_id) || (s.email && normalizeEmail(l.email) === s.email));
-    if (existing) {
-      existing.linkedin = s.linkedin;
-      existing.linkedin_status = 'queued';
-      synced++;
-    }
-  }
-  if (synced > 0) saveLedger(ledger);
+  // Register as exclusive LinkedIn leads in ledger so Email/WhatsApp never touch them
+  const reg = addLeads(selected.map((s) => ({
+    name: s.name,
+    track: s.track,
+    lang: s.lang,
+    channel: 'linkedin',
+    website: s.website,
+    email: s.email,
+    linkedin: s.linkedin,
+    linkedin_status: 'queued',
+    status: 'drafted',
+    batch_date: opts.date
+  })));
 
-  console.log(JSON.stringify({ created: selected.length, synced_to_ledger: synced, jsonPath, mdPath }, null, 2));
+  console.log(JSON.stringify({ created: selected.length, ledger_added: reg.added, ledger_skipped: reg.skipped, jsonPath, mdPath }, null, 2));
 }
 
 function cmdOpen(opts) {
@@ -170,10 +165,13 @@ function cmdMark(opts) {
     if (opts.upTo && i >= opts.upTo) break;
     const item = batch.leads[i];
     item.linkedin_status = opts.status;
-    const existing = ledger.leads.find((l) => normalizeLinkedin(l.linkedin) === normalizeLinkedin(item.linkedin) || (item.email && normalizeEmail(l.email) === item.email));
+    const existing = ledger.leads.find((l) => normalizeLinkedin(l.linkedin) === normalizeLinkedin(item.linkedin));
     if (existing) {
-      existing.linkedin = item.linkedin;
       existing.linkedin_status = opts.status;
+      if (opts.status === 'connected' || opts.status === 'messaged') {
+        existing.status = 'sent';
+        existing.sent_at = existing.sent_at || new Date().toISOString();
+      }
       if (opts.status === 'replied') existing.status = 'replied';
     }
     count++;
@@ -184,10 +182,14 @@ function cmdMark(opts) {
   console.log(`Actualizados ${count} perfiles de LinkedIn a "${opts.status}".`);
 }
 
-const opts = parseCli(process.argv.slice(2));
-if (opts.cmd === 'build') cmdBuild(opts);
-else if (opts.cmd === 'open') cmdOpen(opts);
-else if (opts.cmd === 'mark') cmdMark(opts);
-else {
-  console.log('Uso:\n  node prospeccion/linkedin_queue.js build [--file <apify_leads.json>] [--date YYYY-MM-DD] [--limit 15]\n  node prospeccion/linkedin_queue.js open --file <linkedin_YYYY-MM-DD.json> [--limit 5]\n  node prospeccion/linkedin_queue.js mark --file <linkedin_YYYY-MM-DD.json> --status <connected|messaged|replied> [--up-to N]');
+function main() {
+  const opts = parseCli(process.argv.slice(2));
+  if (opts.cmd === 'build') cmdBuild(opts);
+  else if (opts.cmd === 'open') cmdOpen(opts);
+  else if (opts.cmd === 'mark') cmdMark(opts);
+  else {
+    console.log('Comandos:\n  build --file <leads.json> [--date YYYY-MM-DD] [--limit 15]\n  open --file <batch.json> [--limit 5]\n  mark --file <batch.json> --status <connected|messaged|replied> [--up-to N]');
+  }
 }
+
+main();

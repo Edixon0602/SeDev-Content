@@ -97,15 +97,15 @@ nevox.pro
 
 ---
 
-## LinkedIn Multicanal · Track A y B (15 conexiones/día · ES + EN)
+## LinkedIn Directo · Track A y B (15 conexiones/día · ES + EN · 0 Solape con Email/WhatsApp)
 
-> Doble toque sobre los mismos Owners/Founders/CEOs que recibieron email. **Paso 1:** solicitud de conexión **sin nota**. **Paso 2:** solo cuando aceptan, DM corto de 2 líneas.
+> Prospectos **exclusivos** de LinkedIn (nunca repetir leads de Email ni WhatsApp). **Paso 1:** solicitud de conexión **sin nota**. **Paso 2:** solo cuando aceptan, DM nativo corto de 2 líneas.
 
 - **DM Post-Aceptación Track A (ES):**
-  `Hola [Nombre], gracias por conectar. Te dejé un correo por si quieres que corra gratis el reporte de anuncios ganadores de la competencia para algún cliente de [Agencia].`
+  `Hola [Nombre], gracias por conectar. Arme un script que saca cada semana los anuncios ganadores de la competencia en Meta Ad Library; si me pasas 2 competidores de un cliente de [Agencia], te corro el primer reporte gratis para que lo prueben.`
 - **DM Post-Aceptación Track A (EN):**
-  `Hi [Name], thanks for connecting. Dropped you a quick email offering to run a free competitor Meta Ads report for one of [Agency]'s clients if helpful.`
+  `Hi [Name], thanks for connecting. I built a small tool that pulls competitors' longest-running Meta Ads each week; if you send 2 competitors for one of [Agency]'s clients, I'll run the first report for free. Worth trying?`
 - **DM Post-Aceptación Track B (ES):**
-  `Hola [Nombre], gracias por conectar. Te escribí al correo ofreciéndote armar gratis 1 carrusel y 2 posts listos para publicar para [Empresa]. Avísame si te sirve que te los pase.`
+  `Hola [Nombre], gracias por conectar. Si les sirve, puedo prepararles gratis una mini-grilla lista para publicar (1 carrusel y 2 posts con la marca de [Empresa]) para que vean como se veria activa. Te la paso sin compromiso?`
 - **DM Post-Aceptación Track B (EN):**
-  `Hi [Name], thanks for connecting. Sent you a quick email offering a free 1-carousel + 2-post pack ready to publish for [Company]. Let me know if you'd like me to send it over.`
+  `Hi [Name], thanks for connecting. If useful, I can put together a free ready-to-post mini content pack (1 carousel + 2 posts tailored to [Company]'s brand). Want me to send it over, no strings attached?`

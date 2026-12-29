@@ -22,11 +22,8 @@ function parseCli(argv) {
 
 function buildMessage(item) {
   const greet = item.first_name ? `Hola ${item.first_name},` : `Hola equipo de ${item.name},`;
-  const dom = item.domain || 'su web';
-  if (item.leak_angle === 'no_online_booking') {
-    return `${greet} vi ${dom} y quería hacerles una duda rápida: cuando les escriben clientes por WhatsApp fuera de horario, ¿los responden al día siguiente o ya tienen algo automático que agenda citas?`;
-  }
-  return `${greet} vi su web ${dom} y quería hacerles una consulta rápida: cuando les llegan solicitudes nuevas de clientes fuera de horario, ¿las responden a mano o ya tienen respuesta y agendamiento automático por WhatsApp?`;
+  const obs = item.verified_obs || `noté que tienen sus redes algo paradas frente a lo que ofrecen en ${item.domain || 'su web'}`;
+  return `${greet} estuve mirando la presencia de ${item.name} y ${obs}. Si les sirve, les armo gratis 1 carrusel y 2 posts listos para publicar con su marca para que vean cómo quedaría, ¿se los paso por aquí?`;
 }
 
 function openUrlWindows(url) {

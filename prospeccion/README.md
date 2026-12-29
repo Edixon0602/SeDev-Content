@@ -6,9 +6,9 @@ Guía operativa del sistema de outreach v2 (actualizada al `2026-12-28`).
 
 | Canal | Meta diaria | Track / Mercado | Herramienta / Script | Regla clave |
 | :--- | :---: | :--- | :--- | :--- |
-| **Cold Email (Brevo)** | **60 nuevos** (30 ES + 30 EN) + follow-ups FIFO | Track A (Agencias) y Track B (Negocios) · ES / US / UK | `apify_leads.js`, `verify_smtp.js`, `send_emails.js`, `send_followups.js` | 100% decisores (`Owner`/`Founder`/`CEO`), 45–65 palabras, 0 jerga en Track B, micro-CTA 60s, firma `Edixon Serrano / nevox.pro`. |
-| **WhatsApp Directo** | **12 chats nuevos** | Track B Hispano (ES / US Hispano / LATAM) — negocios **distintos** al email | `whatsapp_queue.js` (`build` / `open` / `mark-sent`) | Envío manual asistido (`wa.me/?text=`) desde WhatsApp Business de Nevox. 2 líneas, **0 enlaces** en toque #1, espaciar 1–2 min. |
-| **LinkedIn Multicanal** | **15 conexiones** | Track A y B (ES + EN) — **doble toque** sobre decisores de Email/Apify | `linkedin_queue.js` (`build` / `open` / `mark`) | Paso 1: conexión **sin nota**. Paso 2: DM corto de 2 líneas solo al aceptar, referenciando el email. |
+| **Cold Email (Brevo)** | **60 nuevos** (30 ES + 30 EN) + follow-ups FIFO | Track A (Agencias) y Track B (Negocios) · ES / US / UK | `apify_leads.js`, `verify_smtp.js`, `send_emails.js`, `send_followups.js` | Prospectos **exclusivos** de Email. 45–65 palabras, SMTP verificado, valor rápido gratis, firma `Edixon Serrano / nevox.pro`. |
+| **WhatsApp Directo** | **12 chats nuevos** | Track B Hispano (ES / US Hispano / LATAM) — prospectos **exclusivos** | `whatsapp_queue.js` (`build` / `open` / `mark-sent`) | Envío manual asistido (`wa.me/?text=`) desde WhatsApp Business de Nevox. 2 líneas, **0 enlaces** en toque #1, **0 solape** con Email/LinkedIn. |
+| **LinkedIn Directo** | **15 conexiones** | Track A y B (ES + EN) — prospectos **exclusivos** | `linkedin_queue.js` (`build` / `open` / `mark`) | **0 solape** con Email/WhatsApp. Paso 1: conexión **sin nota**. Paso 2: DM nativo corto de 2 líneas solo al aceptar (sin mencionar correos). |
 | **Instagram DMs** | **Pausado (`0`)** | — | — | Desactivado (`ig_enabled: false`) por bajo retorno en frío. |
 
 > **Fines de semana (`weekend_followups_only: true`):** solo se disparan follow-ups pendientes en cola FIFO.
