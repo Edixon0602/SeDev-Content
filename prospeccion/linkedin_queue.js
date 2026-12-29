@@ -24,10 +24,17 @@ function parseCli(argv) {
 function buildFollowupDm(item) {
   const first = item.first_name || (item.name || '').split(' ')[0] || 'there';
   const company = item.company || item.domain || 'your team';
+  const isTrackA = item.track === 'track_a_agencies';
   if (item.lang === 'es') {
-    return `Hola ${first}, gracias por conectar. Te dejé un correo hace poco sobre un flujo corto para automatizar el seguimiento de leads en ${company}. Si te sirve, te paso el video de 60s por aquí.`;
+    if (isTrackA) {
+      return `Hola ${first}, gracias por conectar. Te dejé un correo por si quieres que corra gratis el reporte de anuncios ganadores de la competencia para algún cliente de ${company}.`;
+    }
+    return `Hola ${first}, gracias por conectar. Te escribí al correo ofreciéndote armar gratis 1 carrusel y 2 posts listos para publicar para ${company}. Avísame si te sirve que te los pase.`;
   }
-  return `Hi ${first}, thanks for connecting. Dropped you a quick email about an automated 30-second lead follow-up flow for ${company}. Happy to send the 60s walkthrough here if helpful.`;
+  if (isTrackA) {
+    return `Hi ${first}, thanks for connecting. Dropped you a quick email offering to run a free competitor Meta Ads report for one of ${company}'s clients if helpful.`;
+  }
+  return `Hi ${first}, thanks for connecting. Sent you a quick email offering a free 1-carousel + 2-post pack ready to publish for ${company}. Let me know if you'd like me to send it over.`;
 }
 
 function openUrlWindows(url) {
