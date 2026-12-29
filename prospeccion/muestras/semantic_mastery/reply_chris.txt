@@ -1,0 +1,11 @@
+Hi Chris,
+
+Here's the 60-second walkthrough: [PASTE LOOM OR DRIVE LINK HERE]
+
+It shows the white-label lead follow-up and booking flow running on custom code (Next.js + Postgres + API), from a local SEO client's quote form to an automated SMS booking and attribution inside your portal.
+
+Let me know what you think. Happy to walk through how it could plug into one of your client accounts if it looks like a fit.
+
+Best,
+Edixon
+nevox.pro

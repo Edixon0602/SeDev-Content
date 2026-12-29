@@ -7,7 +7,9 @@ Registro vivo de leads que han respondido por email (marcados como `replied` en 
 | Contacto | Empresa / Web | Email | Track | Fecha resp. | Temperatura | Próximo toque suave |
 | :--- | :--- | :--- | :---: | :---: | :--- | :---: |
 | **Chris G. (Semantic Mastery)** | Semantic Mastery ([semanticmastery.com](https://semanticmastery.com/)) | `support@semanticmastery.com` | Track A (EN) | 2026-12-29 | **Caliente (pidió video 60s)** | **Enviar video hoy** |
-| **Bonanova Medicina Estética** | Bonanova ([bonanovabienestar.com](https://bonanovabienestar.com/)) | `+57 3196066965` (WhatsApp) | Track B | 2026-12-29 | **Caliente (dijo "Hermosas")** | **Enviar Drive + calificar hoy** |
+| **WEBO (Borja y Marc)** | WEBO ([weborefinements.com](https://weborefinements.com/)) | `info@weborefinements.com` | Freelance Web | 2026-12-29 | **Enviada (3 enlaces + IG/TT)** | **2027-01-05** |
+| **Agencia FS Diseño** | Agencia Marketing (4 pers.) | `fsdiseno@hotmail.com` | Analítica / Tracking | 2026-12-29 | **Enviada (3-4h/día remoto)** | **2027-01-05** |
+| **Bonanova Medicina Estética** | Bonanova ([bonanovabienestar.com](https://bonanovabienestar.com/)) | `+57 3196066965` (WhatsApp) | Track B | 2026-12-29 | Pausa (sin presupuesto en dic.) | **2027-01-20** |
 | **Iván Fernández** | IntelliMarketing AI ([intellimarketingai.es](https://intellimarketingai.es/)) | `contacto@intellimarketingai.es` | Track A | 2026-12-29 | Tibia (abierto a futuro + dejó tel.) | **2027-02-15** |
 | **Jaime** | Creacciona / Destino High Ticket ([destinohighticket.com](https://destinohighticket.com/)) | `jaime@destinohighticket.com` | Track A | 2026-12-28 | Tibia (pidió teléfono) | **2027-02-10** |
 | **Iván** | MyContent Agency / Academy ([mycontent.agency](https://mycontent.agency/)) | `hola@mycontent.academy` | Track A | 2026-12-23 | Cordial (equipo interno) | **2027-02-23** |
@@ -27,14 +29,29 @@ Registro vivo de leads que han respondido por email (marcados como `replied` en 
 
 ---
 
-### 0. Bonanova Medicina Estética y Bienestar (WhatsApp · CALIENTE)
+### 0. Bonanova Medicina Estética y Bienestar (WhatsApp · Pausa)
 - **WhatsApp:** `+57 3196066965` | **Instagram:** `@bonanovamedicinaybienestar`
 - **Web:** https://bonanovabienestar.com/ (Medellín, Colombia)
-- **Canal:** WhatsApp Directo (batch `2026-12-29`, respondió en 1 minuto!)
-- **Estado:** `replied` — **CALIENTE (esperando muestra gratis: 1 carrusel + 2 posts)**
-- **Qué respondió (2026-12-29 11:17):**
-  > "Hola, muchas gracias / Quedo atenta"
-- **Próximo paso inmediato (2026-12-29):** Confirmar que se lo mandas hoy/mañana, diseñar 1 carrusel + 2 posts con la identidad real de Bonanova (Botox, Filler, Faciales, Masajes, Láser en Medellín), entregarlos por WhatsApp y abrir propuesta de paquete mensual (contenido + respuestas automáticas).
+- **Canal:** WhatsApp Directo (batch `2026-12-29`, respondió en 1 minuto)
+- **Estado:** `replied` — Le encantaron las 3 piezas ("Hermosas"), pidió plan, dijo que por el momento no pueden pagarlo ($100 mes 1 / $150 mes 2).
+- **Próximo toque suave (2027-01-20):** Retomar suave a mediados de enero cuando reactiven presupuesto.
+
+---
+
+### 0b. WEBO — Borja Escalante y Marc Muro (Aplicación Freelance)
+- **Email:** `info@weborefinements.com`
+- **Web:** https://weborefinements.com/ (Barcelona, España)
+- **Remitente:** `serrano@nevox.pro` (2026-12-29)
+- **Estado:** Enviado correo directo con 3 enlaces (`djb.com`, `compassionu.app/es/`, `atomia.nevox.pro`) + mención natural a `nevox.pro` y `@sedev06` (IG/TikTok) + DM en LinkedIn a Webo Refinement.
+- **Próximo toque suave (2027-01-05):** Si no hay respuesta tras fiestas, ping corto de seguimiento.
+
+---
+
+### 0c. Agencia FS Diseño (Aplicación Analítica & Tracking Remoto)
+- **Email:** `fsdiseno@hotmail.com`
+- **Remitente:** `serrano@nevox.pro` (2026-12-29)
+- **Estado:** Enviado correo directo (GA4, GTM, eventos/conversiones, integraciones API/Ads y reportes automatizados; disponibilidad 3-4h/día L-V).
+- **Próximo toque suave (2027-01-05):** Ping corto si no responden tras fiestas.
 
 ---
 

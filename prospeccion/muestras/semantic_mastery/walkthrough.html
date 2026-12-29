@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+<title>Semantic Mastery — White-Label Lead Follow-Up & Booking Walkthrough</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg-canvas: #07090d;
+    --bg-portal: #0b0e14;
+    --bg-panel: #111622;
+    --bg-panel-2: #161c2b;
+    --border-dark: rgba(255, 255, 255, 0.08);
+    --border-accent: rgba(0, 229, 160, 0.35);
+    --accent: #00e5a0;
+    --accent-dim: rgba(0, 229, 160, 0.14);
+    --blue: #3b82f6;
+    --amber: #f59e0b;
+    --text-main: #f3f6fb;
+    --text-muted: #8b96ab;
+    --text-soft: #647087;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: var(--bg-canvas);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Subtle ambient desktop backdrop */
+  .stage {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    background:
+      radial-gradient(1100px 650px at 18% 12%, rgba(0, 229, 160, 0.08), transparent 60%),
+      radial-gradient(900px 600px at 84% 88%, rgba(59, 130, 246, 0.09), transparent 62%),
+      #07090d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 36px 48px 104px 48px;
+  }
+
+  /* Browser Window Shell */
+  .browser-window {
+    position: relative;
+    width: 1824px;
+    height: 940px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #0b0e14;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 36px 90px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.04);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .browser-chrome {
+    height: 48px;
+    background: #121620;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+    gap: 16px;
+    flex-shrink: 0;
+    z-index: 30;
+  }
+
+  .traffic-lights {
+    display: flex;
+    gap: 8px;
+  }
+  .tl {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+  .tl-r { background: #ff5f57; }
+  .tl-y { background: #febc2e; }
+  .tl-g { background: #28c840; }
+
+  .url-bar {
+    margin: 0 auto;
+    width: 620px;
+    height: 30px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: #c5cedd;
+  }
+  .url-lock {
+    color: var(--accent);
+    font-size: 12px;
+  }
+
+  .chrome-right-tag {
+    font-size: 12px;
+    font-weight: 600;
+    color: #8b96ab;
+    letter-spacing: 0.02em;
+    min-width: 150px;
+    text-align: right;
+  }
+
+  /* Viewport inside browser */
+  .viewport {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .scene {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* ================= SCENE 1: LOCAL SEO CLIENT SITE ================= */
+  .scene-site {
+    background: #f8fafc;
+    color: #0f172a;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .site-nav {
+    height: 76px;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 0 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .site-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    font-size: 22px;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+  }
+  .site-brand-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #1e293b;
+    color: #f59e0b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 18px;
+  }
+  .site-nav-links {
+    display: flex;
+    gap: 32px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #475569;
+  }
+  .site-nav-phone {
+    font-weight: 700;
+    font-size: 15px;
+    color: #0f172a;
+    background: #fef3c7;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: 1px solid #fde68a;
+  }
+
+  .site-hero {
+    flex: 1;
+    padding: 58px 72px;
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 64px;
+    align-items: center;
+    background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+  }
+
+  .gbp-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+  }
+  .gbp-stars { color: #f59e0b; letter-spacing: 1px; }
+
+  .site-h1 {
+    font-size: 56px;
+    line-height: 1.08;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #0f172a;
+    margin-bottom: 20px;
+  }
+  .site-sub {
+    font-size: 20px;
+    line-height: 1.55;
+    color: #475569;
+    max-width: 600px;
+    margin-bottom: 34px;
+  }
+  .site-trust-row {
+    display: flex;
+    gap: 28px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #334155;
+  }
+  .site-trust-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .trust-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+  }
+
+  .quote-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 36px 38px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.09);
+  }
+  .quote-card-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 6px;
+  }
+  .quote-card-sub {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 24px;
+  }
+  .form-group {
+    margin-bottom: 18px;
+  }
+  .form-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 7px;
+  }
+  .form-input {
+    width: 100%;
+    height: 48px;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    padding: 0 16px;
+    font-size: 16px;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+  }
+  .form-input.active {
+    border-color: #2563eb;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+  }
+  .caret {
+    display: inline-block;
+    width: 2px;
+    height: 20px;
+    background: #2563eb;
+    margin-left: 2px;
+  }
+  .form-submit {
+    margin-top: 10px;
+    width: 100%;
+    height: 54px;
+    border-radius: 11px;
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: transform 0.1s ease;
+  }
+  .form-submit.pressed {
+    transform: scale(0.985);
+    background: #1e293b;
+  }
+  .form-submit.sent {
+    background: #059669;
+  }
+
+  /* Animated macOS cursor */
+  .cursor {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    z-index: 80;
+    pointer-events: none;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+    opacity: 0;
+  }
+
+  /* ================= SCENE 2 & 4: SEMANTIC MASTERY PORTAL ================= */
+  .scene-portal {
+    background: var(--bg-portal);
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    height: 100%;
+  }
+
+  .sidebar {
+    background: #0d1119;
+    border-right: 1px solid var(--border-dark);
+    padding: 26px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .sm-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 6px;
+  }
+  .sm-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #00e5a0 0%, #0ea5e9 100%);
+    color: #061014;
+    font-weight: 800;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: -0.04em;
+  }
+  .sm-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+  }
+  .sm-sub {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .nav-item {
+    height: 42px;
+    border-radius: 9px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+  .nav-item.active {
+    background: rgba(0, 229, 160, 0.11);
+    color: #ffffff;
+    border: 1px solid rgba(0, 229, 160, 0.25);
+  }
+  .nav-badge {
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.08);
+    color: #cbd5e1;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .nav-item.active .nav-badge {
+    background: var(--accent);
+    color: #061014;
+  }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding: 14px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-dark);
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+  .status-dot-live {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-right: 6px;
+    box-shadow: 0 0 10px var(--accent);
+  }
+
+  .portal-main {
+    padding: 28px 34px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .portal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .portal-h2 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .portal-subtitle {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-top: 3px;
+  }
+  .live-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(0, 229, 160, 0.1);
+    border: 1px solid rgba(0, 229, 160, 0.3);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  /* KPI Strip */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .kpi-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-dark);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .kpi-card.highlight {
+    border-color: var(--border-accent);
+    background: linear-gradient(180deg, rgba(0, 229, 160, 0.08) 0%, var(--bg-panel) 100%);
+  }
+  .kpi-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .kpi-val {
+    font-size: 30px;
+    font-weight: 800;
+    margin-top: 6px;
+    letter-spacing: -0.02em;
+  }
+  .kpi-delta {
+    font-size: 12px;
+    color: var(--accent);
+    margin-top: 4px;
+    font-weight: 600;
+  }
+
+  /* Workspace 2-column split */
+  .portal-body {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 20px;
+    min-height: 0;
+  }
+
+  .panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-dark);
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .panel-head {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-dark);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .panel-head-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+
+  /* Leads Table */
+  .lead-table {
+    display: flex;
+    flex-direction: column;
+  }
+  .lead-row {
+    display: grid;
+    grid-template-columns: 1.3fr 1.1fr 1.1fr 0.9fr;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 14px;
+  }
+  .lead-row.header {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 12px 20px;
+    background: rgba(255, 255, 255, 0.02);
+  }
+  .lead-row.new-lead {
+    background: rgba(0, 229, 160, 0.07);
+    border-left: 3px solid var(--accent);
+    overflow: hidden;
+  }
+  .lead-name { font-weight: 700; color: #ffffff; }
+  .lead-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  .source-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #93c5fd;
+    background: rgba(59, 130, 246, 0.14);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    padding: 4px 10px;
+    border-radius: 6px;
+    width: fit-content;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    width: fit-content;
+  }
+  .status-pill.qualifying {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+  }
+  .status-pill.booked {
+    background: rgba(0, 229, 160, 0.16);
+    color: var(--accent);
+    border: 1px solid rgba(0, 229, 160, 0.4);
+  }
+
+  /* API Event Stream Panel */
+  .api-stream {
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+  .api-event {
+    background: #0b0f17;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    padding: 12px 14px;
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  .api-event.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .api-event-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .http-badge {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-dim);
+    padding: 2px 7px;
+    border-radius: 5px;
+  }
+  .latency-tag {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .code-line { color: #cbd5e1; }
+  .code-key { color: #7dd3fc; }
+  .code-str { color: #86efac; }
+
+  /* ================= SCENE 3 OVERLAY: IPHONE SMS + BOOKING ================= */
+  .phone-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(7, 9, 13, 0.72);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 64px;
+    z-index: 40;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .phone-side-info {
+    width: 480px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .timer-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    background: rgba(0, 229, 160, 0.14);
+    border: 1px solid rgba(0, 229, 160, 0.4);
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    font-weight: 700;
+    width: fit-content;
+  }
+  .side-title {
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+  }
+  .side-desc {
+    font-size: 18px;
+    color: #b4bfd2;
+    line-height: 1.55;
+  }
+  .step-checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: rgba(17, 22, 34, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .check-row.done {
+    color: #ffffff;
+    border-color: rgba(0, 229, 160, 0.35);
+    background: rgba(0, 229, 160, 0.08);
+  }
+  .check-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid #475569;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+  .check-row.done .check-icon {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #061014;
+    font-weight: 800;
+  }
+
+  /* iPhone Hardware Frame */
+  .iphone {
+    width: 410px;
+    height: 790px;
+    border-radius: 52px;
+    background: #0d1017;
+    border: 10px solid #262c3a;
+    box-shadow: 0 36px 90px rgba(0, 0, 0, 0.75), inset 0 0 0 2px rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .iphone-notch {
+    width: 120px;
+    height: 28px;
+    background: #000000;
+    border-radius: 18px;
+    margin: 12px auto 0 auto;
+  }
+  .sms-header {
+    padding: 12px 20px 16px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: center;
+  }
+  .sms-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #1e293b;
+    color: #f59e0b;
+    font-weight: 800;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 6px auto;
+    border: 1px solid rgba(245, 158, 11, 0.4);
+  }
+  .sms-contact { font-size: 16px; font-weight: 700; color: #ffffff; }
+  .sms-sub { font-size: 12px; color: var(--text-muted); }
+
+  .sms-thread {
+    flex: 1;
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow: hidden;
+  }
+  .sms-time {
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-soft);
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .bubble {
+    max-width: 84%;
+    padding: 12px 15px;
+    border-radius: 18px;
+    font-size: 14.5px;
+    line-height: 1.42;
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  .bubble.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .bubble.in {
+    align-self: flex-start;
+    background: #1f2636;
+    color: #f1f5f9;
+    border-bottom-left-radius: 5px;
+  }
+  .bubble.out {
+    align-self: flex-end;
+    background: #2563eb;
+    color: #ffffff;
+    border-bottom-right-radius: 5px;
+  }
+  .booking-card {
+    align-self: stretch;
+    background: rgba(0, 229, 160, 0.12);
+    border: 1px solid rgba(0, 229, 160, 0.45);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-top: 4px;
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  .booking-card.show {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .booking-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+  .booking-detail {
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .booking-meta {
+    font-size: 12.5px;
+    color: #cbd5e1;
+    margin-top: 3px;
+  }
+
+  /* ================= SCENE 4 ATTRIBUTION DRAWER ================= */
+  .attribution-card {
+    background: linear-gradient(160deg, rgba(0, 229, 160, 0.1) 0%, #0f1522 55%);
+    border: 1px solid rgba(0, 229, 160, 0.42);
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .attr-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .attr-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #ffffff;
+  }
+  .attr-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .attr-item {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .attr-k {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .attr-v {
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-top: 4px;
+  }
+
+  /* Subtle engineering credit pill at final seconds */
+  .nevox-footer {
+    position: absolute;
+    right: 34px;
+    bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: rgba(13, 17, 25, 0.94);
+    border: 1px solid rgba(0, 229, 160, 0.35);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #e2e8f0;
+    opacity: 0;
+    transform: translateY(8px);
+    z-index: 45;
+  }
+  .nevox-footer strong { color: var(--accent); }
+
+  /* ================= CLEAN SUBTITLE BAR ================= */
+  .subtitle-wrap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 22px;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 100;
+  }
+  .subtitle-pill {
+    max-width: 1420px;
+    padding: 13px 28px;
+    border-radius: 12px;
+    background: rgba(9, 11, 16, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #f8fafc;
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 1.32;
+    text-align: center;
+    letter-spacing: -0.01em;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="browser-window">
+    <!-- Top Chrome -->
+    <div class="browser-chrome">
+      <div class="traffic-lights">
+        <div class="tl tl-r"></div>
+        <div class="tl tl-y"></div>
+        <div class="tl tl-g"></div>
+      </div>
+      <div class="url-bar">
+        <span class="url-lock">🔒</span>
+        <span id="urlText">apexroofingaustin.com/free-inspection</span>
+      </div>
+      <div class="chrome-right-tag" id="chromeTag">Local SEO Client Site</div>
+    </div>
+
+    <!-- Main Viewport -->
+    <div class="viewport">
+      <!-- SCENE 1: CLIENT QUOTE PAGE -->
+      <div class="scene scene-site" id="scene1">
+        <div class="site-nav">
+          <div class="site-brand">
+            <div class="site-brand-icon">AR</div>
+            Apex Roofing · Austin
+          </div>
+          <div class="site-nav-links">
+            <span>Roof Repair</span>
+            <span>Storm Inspections</span>
+            <span>Replacements</span>
+            <span>Reviews (184)</span>
+          </div>
+          <div class="site-nav-phone">(512) 555-0148</div>
+        </div>
+
+        <div class="site-hero">
+          <div>
+            <div class="gbp-pill">
+              <span class="gbp-stars">★★★★★</span>
+              <span>4.9 on Google · 184 Austin Reviews</span>
+            </div>
+            <h1 class="site-h1">Fast Roof Repair &amp; Free Inspections in Austin.</h1>
+            <p class="site-sub">
+              Licensed local crew serving Central Texas. Same-week storm &amp; leak inspections with photo documentation and upfront estimates.
+            </p>
+            <div class="site-trust-row">
+              <div class="site-trust-item"><span class="trust-dot"></span>Licensed &amp; Insured</div>
+              <div class="site-trust-item"><span class="trust-dot"></span>Same-Week Slots</div>
+              <div class="site-trust-item"><span class="trust-dot"></span>No-Obligation Quote</div>
+            </div>
+          </div>
+
+          <div class="quote-card">
+            <div class="quote-card-title">Request a Free Inspection</div>
+            <div class="quote-card-sub">Tell us what you're seeing and we'll text you available times right away.</div>
+
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <div class="form-input" id="fieldName"><span id="valName"></span></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Mobile Number</label>
+              <div class="form-input" id="fieldPhone"><span id="valPhone"></span></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">What do you need help with?</label>
+              <div class="form-input" id="fieldIssue"><span id="valIssue"></span></div>
+            </div>
+            <div class="form-submit" id="submitBtn">Request Free Inspection</div>
+          </div>
+        </div>
+
+        <!-- macOS Cursor SVG -->
+        <svg class="cursor" id="cursor" viewBox="0 0 28 28" fill="none">
+          <path d="M5 3L5 23L10.4 17.8L14.3 25.5L17.4 24L13.5 16.3L21 16.3L5 3Z" fill="#0f172a" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <!-- SCENE 2 & 4: SEMANTIC MASTERY PORTAL -->
+      <div class="scene scene-portal" id="scenePortal">
+        <aside class="sidebar">
+          <div class="sm-logo">
+            <div class="sm-mark">SM</div>
+            <div>
+              <div class="sm-title">Semantic Mastery</div>
+              <div class="sm-sub">White-Label Portal</div>
+            </div>
+          </div>
+
+          <div class="nav-list">
+            <div class="nav-item active" id="navLeads">
+              <span>Live Leads</span>
+              <span class="nav-badge" id="navLeadCount">14</span>
+            </div>
+            <div class="nav-item">
+              <span>Client Accounts</span>
+              <span class="nav-badge">24</span>
+            </div>
+            <div class="nav-item">
+              <span>SMS &amp; Booking</span>
+              <span class="nav-badge">Active</span>
+            </div>
+            <div class="nav-item" id="navAttribution">
+              <span>SEO Attribution</span>
+              <span class="nav-badge">GBP</span>
+            </div>
+            <div class="nav-item">
+              <span>Custom API Logs</span>
+              <span class="nav-badge">200</span>
+            </div>
+          </div>
+
+          <div class="sidebar-footer">
+            <div><span class="status-dot-live"></span><strong>API &amp; Webhooks Online</strong></div>
+            <div style="margin-top:6px;">Stack: Next.js · Postgres · Custom API · Zero third-party branding</div>
+          </div>
+        </aside>
+
+        <main class="portal-main">
+          <div class="portal-header">
+            <div>
+              <div class="portal-h2" id="portalHeading">Incoming Client Leads (Live)</div>
+              <div class="portal-subtitle" id="portalSub">Automated qualification, SMS follow-up &amp; calendar booking across all local SEO accounts</div>
+            </div>
+            <div class="live-pill">
+              <span class="status-dot-live" style="margin-right:0;"></span>
+              <span id="livePillText">WEBHOOK LISTENING · 138ms</span>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Leads Today</div>
+              <div class="kpi-val" id="kpiLeads">14</div>
+              <div class="kpi-delta">+100% auto-followed up</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Avg Speed-to-Lead</div>
+              <div class="kpi-val" style="color:var(--accent);">10.4s</div>
+              <div class="kpi-delta">Instant SMS dispatch</div>
+            </div>
+            <div class="kpi-card" id="kpiBookedCard">
+              <div class="kpi-label">Booked Calls (Month)</div>
+              <div class="kpi-val" id="kpiBooked">38</div>
+              <div class="kpi-delta" id="kpiBookedDelta">From Local SEO &amp; GBP</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Manual Chasing</div>
+              <div class="kpi-val">0 min</div>
+              <div class="kpi-delta">100% white-label automated</div>
+            </div>
+          </div>
+
+          <div class="portal-body">
+            <!-- Left: Leads Table -->
+            <div class="panel">
+              <div class="panel-head">
+                <span>Recent Lead Pipeline</span>
+                <span class="panel-head-tag">postgres · realtime</span>
+              </div>
+              <div class="lead-table">
+                <div class="lead-row header">
+                  <span>Prospect</span>
+                  <span>Client Account</span>
+                  <span>SEO Source</span>
+                  <span>Status</span>
+                </div>
+
+                <!-- Dynamic New Lead Row -->
+                <div class="lead-row new-lead" id="mikeRow" style="display:none;">
+                  <div>
+                    <div class="lead-name">Mike Carter</div>
+                    <div class="lead-meta">(512) 555-0194 · Chimney leak</div>
+                  </div>
+                  <div>
+                    <div class="lead-name" style="font-weight:600;">Apex Roofing</div>
+                    <div class="lead-meta">Austin, TX</div>
+                  </div>
+                  <div>
+                    <span class="source-pill">GBP / Local SEO</span>
+                  </div>
+                  <div>
+                    <span class="status-pill qualifying" id="mikeStatus">Qualifying...</span>
+                  </div>
+                </div>
+
+                <div class="lead-row">
+                  <div>
+                    <div class="lead-name">Sarah Jenkins</div>
+                    <div class="lead-meta">(512) 555-0182 · Water heater</div>
+                  </div>
+                  <div>
+                    <div class="lead-name" style="font-weight:600;">Austin Plumbing Co</div>
+                    <div class="lead-meta">Austin, TX</div>
+                  </div>
+                  <div><span class="source-pill">GBP / Local SEO</span></div>
+                  <div><span class="status-pill booked">Booked · Wed 2PM</span></div>
+                </div>
+
+                <div class="lead-row">
+                  <div>
+                    <div class="lead-name">David Morales</div>
+                    <div class="lead-meta">(210) 555-0137 · AC tune-up</div>
+                  </div>
+                  <div>
+                    <div class="lead-name" style="font-weight:600;">Lone Star HVAC</div>
+                    <div class="lead-meta">San Antonio, TX</div>
+                  </div>
+                  <div><span class="source-pill">Organic Landing</span></div>
+                  <div><span class="status-pill booked">Booked · Thu 9AM</span></div>
+                </div>
+
+                <div class="lead-row">
+                  <div>
+                    <div class="lead-name">Rachel Brooks</div>
+                    <div class="lead-meta">(512) 555-0169 · Tree removal</div>
+                  </div>
+                  <div>
+                    <div class="lead-name" style="font-weight:600;">Hill Country Trees</div>
+                    <div class="lead-meta">Round Rock, TX</div>
+                  </div>
+                  <div><span class="source-pill">GBP / Local SEO</span></div>
+                  <div><span class="status-pill booked">Booked · Fri 11AM</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Panel: Switches between API Event Stream (Scene 2) & Attribution Card (Scene 4) -->
+            <div class="panel" id="rightPanelApi">
+              <div class="panel-head">
+                <span>Live API Execution</span>
+                <span class="panel-head-tag">POST /api/v1/leads</span>
+              </div>
+              <div class="api-stream">
+                <div class="api-event" id="ev1">
+                  <div class="api-event-top">
+                    <span class="http-badge">200 OK · WEBHOOK</span>
+                    <span class="latency-tag">138ms</span>
+                  </div>
+                  <div class="code-line">{ <span class="code-key">"client"</span>: <span class="code-str">"apex-roofing"</span>, <span class="code-key">"lead"</span>: <span class="code-str">"Mike Carter"</span> }</div>
+                </div>
+
+                <div class="api-event" id="ev2">
+                  <div class="api-event-top">
+                    <span class="http-badge">POSTGRES · UPSERT</span>
+                    <span class="latency-tag">24ms</span>
+                  </div>
+                  <div class="code-line">dedup: <span class="code-str">"unique"</span> · source: <span class="code-str">"gbp_local_seo"</span></div>
+                </div>
+
+                <div class="api-event" id="ev3">
+                  <div class="api-event-top">
+                    <span class="http-badge">AI QUALIFIER</span>
+                    <span class="latency-tag">610ms</span>
+                  </div>
+                  <div class="code-line">intent: <span class="code-str">"residential_leak"</span> · priority: <span class="code-str">"high"</span></div>
+                </div>
+
+                <div class="api-event" id="ev4">
+                  <div class="api-event-top">
+                    <span class="http-badge">SMS DISPATCHED</span>
+                    <span class="latency-tag">Elapsed 10.4s</span>
+                  </div>
+                  <div class="code-line">from: <span class="code-str">"Apex Roofing"</span> → <span class="code-str">"(512) 555-0194"</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel" id="rightPanelAttr" style="display:none; padding:18px; justify-content:center;">
+              <div class="attribution-card">
+                <div class="attr-eyebrow">✓ Booking Confirmed &amp; Attributed</div>
+                <div class="attr-title">Mike Carter · Apex Roofing</div>
+                <div class="attr-grid">
+                  <div class="attr-item">
+                    <div class="attr-k">SEO Source</div>
+                    <div class="attr-v" style="color:#93c5fd;">Google Business Profile</div>
+                  </div>
+                  <div class="attr-item">
+                    <div class="attr-k">Booked Slot</div>
+                    <div class="attr-v" style="color:var(--accent);">Thu 10:00 AM</div>
+                  </div>
+                  <div class="attr-item">
+                    <div class="attr-k">Speed-to-Lead</div>
+                    <div class="attr-v">10.4 seconds</div>
+                  </div>
+                  <div class="attr-item">
+                    <div class="attr-k">Qualified Job</div>
+                    <div class="attr-v">Residential Roof Leak</div>
+                  </div>
+                </div>
+                <div style="font-size:13px; color:#94a3b8; margin-top:4px;">
+                  Calendar invite synced to client + ROI logged automatically for Semantic Mastery reporting.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="nevox-footer" id="nevoxFooter">
+            <span>Custom Next.js · Postgres · API · Runs on your stack</span>
+            <span>·</span>
+            <strong>nevox.pro</strong>
+          </div>
+        </main>
+      </div>
+
+      <!-- SCENE 3 OVERLAY: IPHONE SMS + CALENDAR BOOKING -->
+      <div class="phone-overlay" id="phoneOverlay">
+        <div class="phone-side-info">
+          <div class="timer-chip" id="timerChip">⚡ Response Time: 10.4s</div>
+          <div class="side-title">White-Label SMS &amp; Direct Calendar Booking</div>
+          <div class="side-desc">
+            The homeowner only ever sees your client's brand. Two quick replies qualify the job and lock a slot on the calendar.
+          </div>
+          <div class="step-checklist">
+            <div class="check-row" id="chk1"><span class="check-icon">✓</span>Instant text sent under Apex Roofing</div>
+            <div class="check-row" id="chk2"><span class="check-icon">✓</span>AI qualifies job type &amp; urgency</div>
+            <div class="check-row" id="chk3"><span class="check-icon">✓</span>Live calendar slots offered &amp; confirmed</div>
+          </div>
+        </div>
+
+        <div class="iphone">
+          <div class="iphone-notch"></div>
+          <div class="sms-header">
+            <div class="sms-avatar">AR</div>
+            <div class="sms-contact">Apex Roofing</div>
+            <div class="sms-sub">Austin, TX · Text Message</div>
+          </div>
+          <div class="sms-thread">
+            <div class="sms-time">Today · 10:14 AM</div>
+            <div class="bubble in" id="msg1">
+              Hey Mike, this is Apex Roofing. Got your request about the chimney leak in Austin. Is this residential or commercial?
+            </div>
+            <div class="bubble out" id="msg2">
+              Residential, noticed a water stain near the chimney this morning.
+            </div>
+            <div class="bubble in" id="msg3">
+              Got it, we can get an inspector out quick. Do either of these work? <strong>Thu 10:00 AM</strong> or <strong>Fri 2:00 PM</strong>?
+            </div>
+            <div class="bubble out" id="msg4">
+              Thu 10am works great
+            </div>
+            <div class="booking-card" id="bookingCard">
+              <div class="booking-title">✓ Inspection Confirmed</div>
+              <div class="booking-detail">Thursday · 10:00 AM (CST)</div>
+              <div class="booking-meta">Apex Roofing · Calendar invite sent to Mike Carter</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Integrated Clean Subtitle Bar -->
+  <div class="subtitle-wrap">
+    <div class="subtitle-pill" id="subtitlePill"></div>
+  </div>
+</div>
+
+<script>
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+  const prog = (t, start, end) => clamp((t - start) / Math.max(0.001, end - start), 0, 1);
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const easeOut = p => 1 - Math.pow(1 - p, 3);
+
+  function typeText(str, p) {
+    const n = Math.floor(clamp(p, 0, 1) * str.length);
+    return str.slice(0, n);
+  }
+
+  // Default 60s timings if none passed (for preview keyframes)
+  const DEFAULT_TIMINGS = {
+    totalDuration: 58,
+    scenes: [
+      { id: 1, start: 0, end: 11 },
+      { id: 2, start: 11, end: 27 },
+      { id: 3, start: 27, end: 44.5 },
+      { id: 4, start: 44.5, end: 58 }
+    ],
+    captions: [
+      { start: 0.2, end: 5.2, text: "Hey Chris, quick walkthrough of how this works. Here's a sample local SEO client site, Apex Roofing." },
+      { start: 5.2, end: 10.6, text: "When a homeowner submits a quote request here..." },
+      { start: 11.2, end: 18.8, text: "...it hits our custom API right away, lands inside your white-label Semantic Mastery portal," },
+      { start: 18.8, end: 26.6, text: "logs to the database, and triggers an AI qualifier configured for that client's services." },
+      { start: 27.2, end: 33.4, text: "About ten seconds later, the homeowner gets a text under Apex Roofing's name." },
+      { start: 33.4, end: 44.0, text: "They reply with what they need, the system qualifies the job, and sends open calendar slots so they book straight onto the client's calendar." },
+      { start: 44.8, end: 52.0, text: "Back in the portal, the lead flips to booked with the exact SEO source attached, so your team can prove the ROI without touching a spreadsheet." },
+      { start: 52.0, end: 57.6, text: "That's the flow, all custom code on your stack. Let me know what you think." }
+    ]
+  };
+
+  window.setTimeline = function(t, cfg) {
+    const T = cfg || DEFAULT_TIMINGS;
+    const s1 = T.scenes[0];
+    const s2 = T.scenes[1];
+    const s3 = T.scenes[2];
+    const s4 = T.scenes[3];
+
+    const elScene1 = document.getElementById('scene1');
+    const elPortal = document.getElementById('scenePortal');
+    const elPhone = document.getElementById('phoneOverlay');
+    const elUrl = document.getElementById('urlText');
+    const elTag = document.getElementById('chromeTag');
+
+    // Crossfade Scene 1 -> Portal
+    const s1Fade = 1 - prog(t, s1.end - 0.5, s1.end);
+    const portalOpacity = prog(t, s1.end - 0.4, s1.end + 0.1);
+
+    elScene1.style.opacity = t < s1.end ? s1Fade : 0;
+    elPortal.style.opacity = t >= s1.end - 0.4 ? portalOpacity : 0;
+
+    // URL & Chrome tag
+    if (t < s1.end - 0.2) {
+      elUrl.textContent = 'apexroofingaustin.com/free-inspection';
+      elTag.textContent = 'Local SEO Client Site';
+    } else if (t < s4.start) {
+      elUrl.textContent = 'portal.semanticmastery.com/leads/live';
+      elTag.textContent = 'Semantic Mastery · Live';
+    } else {
+      elUrl.textContent = 'portal.semanticmastery.com/attribution';
+      elTag.textContent = 'Semantic Mastery · ROI';
+    }
+
+    // ================= SCENE 1 ANIMATIONS =================
+    const p1 = prog(t, s1.start, s1.end);
+    const nameStr = 'Mike Carter';
+    const phoneStr = '(512) 555-0194';
+    const issueStr = 'Roof leak near chimney after storm';
+
+    const pName = prog(p1, 0.10, 0.30);
+    const pPhone = prog(p1, 0.32, 0.50);
+    const pIssue = prog(p1, 0.52, 0.76);
+    const clicked = p1 >= 0.84;
+    const pressing = p1 >= 0.80 && p1 < 0.85;
+
+    document.getElementById('valName').innerHTML = typeText(nameStr, pName) + (pName > 0 && pName < 1 ? '<span class="caret"></span>' : '');
+    document.getElementById('valPhone').innerHTML = typeText(phoneStr, pPhone) + (pPhone > 0 && pPhone < 1 ? '<span class="caret"></span>' : '');
+    document.getElementById('valIssue').innerHTML = typeText(issueStr, pIssue) + (pIssue > 0 && pIssue < 1 ? '<span class="caret"></span>' : '');
+
+    document.getElementById('fieldName').classList.toggle('active', pName > 0 && pName < 1);
+    document.getElementById('fieldPhone').classList.toggle('active', pPhone > 0 && pPhone < 1);
+    document.getElementById('fieldIssue').classList.toggle('active', pIssue > 0 && pIssue < 1);
+
+    const submitBtn = document.getElementById('submitBtn');
+    submitBtn.classList.toggle('pressed', pressing);
+    submitBtn.classList.toggle('sent', clicked);
+    submitBtn.textContent = clicked ? '✓ Request Sent · Check Your Phone' : 'Request Free Inspection';
+
+    // Cursor path
+    const cursor = document.getElementById('cursor');
+    if (t < s1.end - 0.2) {
+      cursor.style.opacity = 1;
+      let cx = 920, cy = 580;
+      if (p1 < 0.12) {
+        const k = easeOut(prog(p1, 0.0, 0.12));
+        cx = lerp(880, 1220, k); cy = lerp(620, 395, k);
+      } else if (p1 < 0.32) {
+        const k = easeOut(prog(p1, 0.26, 0.32));
+        cx = lerp(1220, 1220, k); cy = lerp(395, 480, k);
+      } else if (p1 < 0.52) {
+        const k = easeOut(prog(p1, 0.46, 0.52));
+        cx = lerp(1220, 1220, k); cy = lerp(480, 565, k);
+      } else {
+        const k = easeOut(prog(p1, 0.72, 0.81));
+        cx = lerp(1220, 1340, k); cy = lerp(565, 650, k);
+      }
+      cursor.style.left = cx + 'px';
+      cursor.style.top = cy + 'px';
+    } else {
+      cursor.style.opacity = 0;
+    }
+
+    // ================= SCENE 2 & 4: PORTAL ANIMATIONS =================
+    const p2 = prog(t, s2.start, s2.end);
+    const p4 = prog(t, s4.start, s4.end);
+    const inScene4 = t >= s4.start;
+
+    const mikeRow = document.getElementById('mikeRow');
+    const showMike = t >= s2.start + 0.6;
+    mikeRow.style.display = showMike ? 'grid' : 'none';
+    if (showMike) {
+      const rowIn = easeOut(prog(t, s2.start + 0.6, s2.start + 1.2));
+      mikeRow.style.opacity = rowIn;
+    }
+
+    document.getElementById('kpiLeads').textContent = showMike ? '15' : '14';
+    document.getElementById('navLeadCount').textContent = showMike ? '15' : '14';
+
+    const mikeStatus = document.getElementById('mikeStatus');
+    if (inScene4) {
+      mikeStatus.className = 'status-pill booked';
+      mikeStatus.textContent = 'Booked · Thu 10AM';
+    } else if (p2 > 0.75) {
+      mikeStatus.className = 'status-pill qualifying';
+      mikeStatus.textContent = 'SMS Dispatched';
+    } else {
+      mikeStatus.className = 'status-pill qualifying';
+      mikeStatus.textContent = 'Qualifying...';
+    }
+
+    // API Events staggered in Scene 2
+    document.getElementById('ev1').classList.toggle('visible', p2 >= 0.08);
+    document.getElementById('ev2').classList.toggle('visible', p2 >= 0.30);
+    document.getElementById('ev3').classList.toggle('visible', p2 >= 0.54);
+    document.getElementById('ev4').classList.toggle('visible', p2 >= 0.76);
+
+    // Scene 4 switch: Attribution view + KPI bump + Nevox footer
+    document.getElementById('rightPanelApi').style.display = inScene4 ? 'none' : 'flex';
+    document.getElementById('rightPanelAttr').style.display = inScene4 ? 'flex' : 'none';
+    document.getElementById('navLeads').classList.toggle('active', !inScene4);
+    document.getElementById('navAttribution').classList.toggle('active', inScene4);
+
+    if (inScene4) {
+      document.getElementById('portalHeading').textContent = 'Booked Call & SEO Attribution';
+      document.getElementById('portalSub').textContent = 'Every booked job tied directly to Local SEO & Google Business Profile ROI';
+      document.getElementById('livePillText').textContent = 'BOOKED · ATTRIBUTION LOGGED';
+      document.getElementById('kpiBooked').textContent = p4 > 0.12 ? '39' : '38';
+      document.getElementById('kpiBookedCard').classList.toggle('highlight', p4 > 0.12);
+      document.getElementById('kpiBookedDelta').textContent = p4 > 0.12 ? '+1 Apex Roofing (GBP)' : 'From Local SEO & GBP';
+    } else {
+      document.getElementById('portalHeading').textContent = 'Incoming Client Leads (Live)';
+      document.getElementById('portalSub').textContent = 'Automated qualification, SMS follow-up & calendar booking across all local SEO accounts';
+      document.getElementById('livePillText').textContent = 'WEBHOOK LISTENING · 138ms';
+      document.getElementById('kpiBooked').textContent = '38';
+      document.getElementById('kpiBookedCard').classList.remove('highlight');
+      document.getElementById('kpiBookedDelta').textContent = 'From Local SEO & GBP';
+    }
+
+    const footer = document.getElementById('nevoxFooter');
+    const footerP = easeOut(prog(p4, 0.55, 0.72));
+    footer.style.opacity = inScene4 ? footerP : 0;
+    footer.style.transform = `translateY(${lerp(8, 0, footerP)}px)`;
+
+    // ================= SCENE 3 OVERLAY: IPHONE SMS =================
+    const phoneIn = easeOut(prog(t, s3.start, s3.start + 0.5));
+    const phoneOut = 1 - easeOut(prog(t, s3.end - 0.5, s3.end));
+    const phoneOp = t < s3.start || t > s3.end ? 0 : Math.min(phoneIn, phoneOut);
+    elPhone.style.opacity = phoneOp;
+
+    const p3 = prog(t, s3.start, s3.end);
+    document.getElementById('msg1').classList.toggle('show', p3 >= 0.08);
+    document.getElementById('msg2').classList.toggle('show', p3 >= 0.28);
+    document.getElementById('msg3').classList.toggle('show', p3 >= 0.48);
+    document.getElementById('msg4').classList.toggle('show', p3 >= 0.68);
+    document.getElementById('bookingCard').classList.toggle('show', p3 >= 0.80);
+
+    document.getElementById('chk1').classList.toggle('done', p3 >= 0.08);
+    document.getElementById('chk2').classList.toggle('done', p3 >= 0.48);
+    document.getElementById('chk3').classList.toggle('done', p3 >= 0.80);
+
+    // ================= SUBTITLES =================
+    const subEl = document.getElementById('subtitlePill');
+    const activeCap = (T.captions || []).find(c => t >= c.start && t <= c.end);
+    if (activeCap) {
+      subEl.textContent = activeCap.text;
+      subEl.style.opacity = 1;
+    } else {
+      subEl.style.opacity = 0;
+    }
+  };
+
+  // Initial pose for manual browser opening
+  window.setTimeline(0);
+</script>
+</body>
+</html>
