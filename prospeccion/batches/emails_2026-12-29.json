@@ -1,7 +1,7 @@
 {
   "date": "2026-12-29",
   "track": "split_v2.1_free_value",
-  "version": "v2.1_strict_ig_21_180_and_smtp_verified",
+  "version": "v2.1_strict_ig_21_180_bio_and_smtp_verified",
   "emails": [
     {
       "name": "Juanan Serrano (Setup Media)",
@@ -334,6 +334,50 @@
       "body": "Hi Danny,\n\nSaw Circulate Digital runs digital marketing and paid campaigns for clients.\n\nI built a small tool that scans your clients' competitors in the Meta Ad Library each week and pulls their longest-running ads so your team gets fresh creative angles faster.\n\nSend me 2 or 3 competitors for one client and I'll run the first report for free. Worth trying?\n\nBest,\nEdixon Serrano\nnevox.pro"
     },
     {
+      "name": "Noiil Lang (Gettingbetter Creative Studio)",
+      "to": "noel@gettingbetter.es",
+      "website": "https://gettingbetter.es/",
+      "lang": "es",
+      "track": "track_a_agencies",
+      "offer_type": "competitor_ads_spy",
+      "status": "drafted",
+      "subject": "ideas de creativos para clientes de Gettingbetter Creative Studio",
+      "body": "Hola Noiil,\n\nVi que en Gettingbetter Creative Studio gestionan campanas digitales para clientes.\n\nArme un script que revisa cada semana la Meta Ad Library de los competidores de un cliente y extrae los anuncios que llevan mas dias activos, listos para inspirar creativos.\n\nSi me pasas 2 o 3 competidores de un cliente suyo, te corro el primer reporte gratis para que lo pruebes. Te sirve?\n\nUn saludo,\nEdixon Serrano\nnevox.pro"
+    },
+    {
+      "name": "Victor Frances (Aspid Asd Publicidad Estrategias de Comunicacin Diseo Grfico y Web)",
+      "to": "vfrances@aspidasd.com",
+      "website": "https://aspidasd.com/",
+      "lang": "es",
+      "track": "track_a_agencies",
+      "offer_type": "competitor_ads_spy",
+      "status": "drafted",
+      "subject": "ideas de creativos para clientes de Aspid Asd Publicidad Estrategias de Comunicacin Diseo Grfico y Web",
+      "body": "Hola Victor,\n\nVi que en Aspid Asd Publicidad Estrategias de Comunicacin Diseo Grfico y Web gestionan campanas digitales para clientes.\n\nArme un script que revisa cada semana la Meta Ad Library de los competidores de un cliente y extrae los anuncios que llevan mas dias activos, listos para inspirar creativos.\n\nSi me pasas 2 o 3 competidores de un cliente suyo, te corro el primer reporte gratis para que lo pruebes. Te sirve?\n\nUn saludo,\nEdixon Serrano\nnevox.pro"
+    },
+    {
+      "name": "Jose Prados (Genetsis)",
+      "to": "jprados@genetsis.com",
+      "website": "https://genetsis.com/",
+      "lang": "es",
+      "track": "track_a_agencies",
+      "offer_type": "competitor_ads_spy",
+      "status": "drafted",
+      "subject": "ideas de creativos para clientes de Genetsis",
+      "body": "Hola Jose,\n\nVi que en Genetsis gestionan campanas digitales para clientes.\n\nArme un script que revisa cada semana la Meta Ad Library de los competidores de un cliente y extrae los anuncios que llevan mas dias activos, listos para inspirar creativos.\n\nSi me pasas 2 o 3 competidores de un cliente suyo, te corro el primer reporte gratis para que lo pruebes. Te sirve?\n\nUn saludo,\nEdixon Serrano\nnevox.pro"
+    },
+    {
+      "name": "Gustavo Ballesteros (Pleasewebme)",
+      "to": "g.ballesteros@pleasewebme.com",
+      "website": "https://pleasewebme.com/",
+      "lang": "es",
+      "track": "track_a_agencies",
+      "offer_type": "competitor_ads_spy",
+      "status": "drafted",
+      "subject": "ideas de creativos para clientes de Pleasewebme",
+      "body": "Hola Gustavo,\n\nVi que en Pleasewebme gestionan campanas digitales para clientes.\n\nArme un script que revisa cada semana la Meta Ad Library de los competidores de un cliente y extrae los anuncios que llevan mas dias activos, listos para inspirar creativos.\n\nSi me pasas 2 o 3 competidores de un cliente suyo, te corro el primer reporte gratis para que lo pruebes. Te sirve?\n\nUn saludo,\nEdixon Serrano\nnevox.pro"
+    },
+    {
       "name": "Cocinas Suter",
       "to": "cocinas@cocinassuter.com",
       "website": "https://cocinassuter.com/",
@@ -347,19 +391,6 @@
       "body": "Hola equipo de Cocinas Suter,\n\nEstuve mirando el Instagram de Cocinas Suter (@cocinassuter) y vi que llevan unos 2 meses sin publicar.\n\nSi ahora mismo no tienen tiempo para mantenerlo activo, te armo gratis una mini-grilla lista para publicar (1 carrusel y 2 posts con los colores y servicios de Cocinas Suter) para que veas como quedaria.\n\nTe la preparo sin compromiso?\n\nUn saludo,\nEdixon Serrano\nnevox.pro"
     },
     {
-      "name": "Leandro Lattes (el Vivero)",
-      "to": "leandro@elvivero.es",
-      "website": "https://elvivero.es/",
-      "lang": "es",
-      "track": "track_b_businesses",
-      "offer_type": "mini_content_pack",
-      "ig_handle": "@elviverodesign",
-      "ig_last_post_days": 147,
-      "status": "drafted",
-      "subject": "3 posts listos para el Vivero",
-      "body": "Hola Leandro,\n\nEstuve mirando el Instagram de el Vivero (@elviverodesign) y vi que llevan unos 5 meses sin publicar.\n\nSi ahora mismo no tienen tiempo para mantenerlo activo, te armo gratis una mini-grilla lista para publicar (1 carrusel y 2 posts con los colores y servicios de el Vivero) para que veas como quedaria.\n\nTe la preparo sin compromiso?\n\nUn saludo,\nEdixon Serrano\nnevox.pro"
-    },
-    {
       "name": "Roberto Rosa (Cyberneticos Hosting)",
       "to": "roberto@cyberneticos.com",
       "website": "https://cyberneticos.com/",
@@ -371,19 +402,6 @@
       "status": "drafted",
       "subject": "3 posts listos para Cyberneticos Hosting",
       "body": "Hola Roberto,\n\nEstuve mirando el Instagram de Cyberneticos Hosting (@cyberneticos) y vi que llevan unas 4 semanas sin publicar.\n\nSi ahora mismo no tienen tiempo para mantenerlo activo, te armo gratis una mini-grilla lista para publicar (1 carrusel y 2 posts con los colores y servicios de Cyberneticos Hosting) para que veas como quedaria.\n\nTe la preparo sin compromiso?\n\nUn saludo,\nEdixon Serrano\nnevox.pro"
-    },
-    {
-      "name": "Mario Corea (La(h)b Laboratorio Arquitectura Hospitalaria Barcelona)",
-      "to": "mario.corea@mariocorea.com",
-      "website": "https://lahbcn.com/",
-      "lang": "es",
-      "track": "track_b_businesses",
-      "offer_type": "mini_content_pack",
-      "ig_handle": "@lahbcn",
-      "ig_last_post_days": 179,
-      "status": "drafted",
-      "subject": "3 posts listos para La(h)b Laboratorio Arquitectura Hospitalaria Barcelona",
-      "body": "Hola Mario,\n\nEstuve mirando el Instagram de La(h)b Laboratorio Arquitectura Hospitalaria Barcelona (@lahbcn) y vi que llevan casi 6 meses sin publicar.\n\nSi ahora mismo no tienen tiempo para mantenerlo activo, te armo gratis una mini-grilla lista para publicar (1 carrusel y 2 posts con los colores y servicios de La(h)b Laboratorio Arquitectura Hospitalaria Barcelona) para que veas como quedaria.\n\nTe la preparo sin compromiso?\n\nUn saludo,\nEdixon Serrano\nnevox.pro"
     },
     {
       "name": "Patricia Rauch (Rider Collection)",
@@ -464,19 +482,6 @@
       "body": "Hola Marc,\n\nEstuve mirando el Instagram de od Group Spain (@grupo_ramat) y vi que llevan mas de un mes sin publicar.\n\nSi ahora mismo no tienen tiempo para mantenerlo activo, te armo gratis una mini-grilla lista para publicar (1 carrusel y 2 posts con los colores y servicios de od Group Spain) para que veas como quedaria.\n\nTe la preparo sin compromiso?\n\nUn saludo,\nEdixon Serrano\nnevox.pro"
     },
     {
-      "name": "Gema Gomez (Slow Fashion Next)",
-      "to": "gema.gomez@slowfashionnext.com",
-      "website": "https://slowfashionnext.com/",
-      "lang": "es",
-      "track": "track_b_businesses",
-      "offer_type": "mini_content_pack",
-      "ig_handle": "@slowfashionnext",
-      "ig_last_post_days": 41,
-      "status": "drafted",
-      "subject": "3 posts listos para Slow Fashion Next",
-      "body": "Hola Gema,\n\nEstuve mirando el Instagram de Slow Fashion Next (@slowfashionnext) y vi que llevan mas de un mes sin publicar.\n\nSi ahora mismo no tienen tiempo para mantenerlo activo, te armo gratis una mini-grilla lista para publicar (1 carrusel y 2 posts con los colores y servicios de Slow Fashion Next) para que veas como quedaria.\n\nTe la preparo sin compromiso?\n\nUn saludo,\nEdixon Serrano\nnevox.pro"
-    },
-    {
       "name": "Ferran Cusso (Uik Coworking el Prat)",
       "to": "ferran@uiku.es",
       "website": "https://uiku.es/",
@@ -514,19 +519,6 @@
       "status": "drafted",
       "subject": "3 posts listos para Sueos Negros",
       "body": "Hola Javier,\n\nEstuve mirando el Instagram de Sueos Negros (@suneonline) y vi que llevan unas 4 semanas sin publicar.\n\nSi ahora mismo no tienen tiempo para mantenerlo activo, te armo gratis una mini-grilla lista para publicar (1 carrusel y 2 posts con los colores y servicios de Sueos Negros) para que veas como quedaria.\n\nTe la preparo sin compromiso?\n\nUn saludo,\nEdixon Serrano\nnevox.pro"
-    },
-    {
-      "name": "Michael Seven Islands Film (Seven Islands Film)",
-      "to": "m.friedl@7ifilm.com",
-      "website": "https://7ifilm.com/",
-      "lang": "es",
-      "track": "track_b_businesses",
-      "offer_type": "mini_content_pack",
-      "ig_handle": "@7ifilm",
-      "ig_last_post_days": 45,
-      "status": "drafted",
-      "subject": "3 posts listos para Seven Islands Film",
-      "body": "Hola Michael,\n\nEstuve mirando el Instagram de Seven Islands Film (@7ifilm) y vi que llevan unos 2 meses sin publicar.\n\nSi ahora mismo no tienen tiempo para mantenerlo activo, te armo gratis una mini-grilla lista para publicar (1 carrusel y 2 posts con los colores y servicios de Seven Islands Film) para que veas como quedaria.\n\nTe la preparo sin compromiso?\n\nUn saludo,\nEdixon Serrano\nnevox.pro"
     },
     {
       "name": "Matthew Howland (Howland Home Services)",

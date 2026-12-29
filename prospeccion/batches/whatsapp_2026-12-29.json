@@ -1,21 +1,8 @@
 {
   "date": "2026-12-29",
   "channel": "whatsapp",
-  "count": 2,
+  "count": 1,
   "leads": [
-    {
-      "name": "Inhio",
-      "first_name": "Francesc",
-      "domain": "inhio.org",
-      "website": "https://inhio.org/",
-      "whatsapp": "34609760430",
-      "ig_handle": "@inhios",
-      "ig_last_post_days": 30,
-      "message": "Hola Francesc, estuve mirando el Instagram de Inhio (@inhios) y vi que llevan unas 4 semanas sin publicar. Si ahora mismo no tienen tiempo para mantenerlo activo, les armo gratis 1 carrusel y 2 posts listos para subir con su marca, ¿se los paso por aquí?",
-      "wa_url": "https://wa.me/34609760430?text=Hola%20Francesc%2C%20estuve%20mirando%20el%20Instagram%20de%20Inhio%20(%40inhios)%20y%20vi%20que%20llevan%20unas%204%20semanas%20sin%20publicar.%20Si%20ahora%20mismo%20no%20tienen%20tiempo%20para%20mantenerlo%20activo%2C%20les%20armo%20gratis%201%20carrusel%20y%202%20posts%20listos%20para%20subir%20con%20su%20marca%2C%20%C2%BFse%20los%20paso%20por%20aqu%C3%AD%3F",
-      "status": "drafted",
-      "batch_date": "2026-12-29"
-    },
     {
       "name": "Carga Facil GHH",
       "first_name": null,
