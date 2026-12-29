@@ -112,9 +112,24 @@ function extractWhatsAppNumber(html) {
   return null;
 }
 
+function extractInstagramHandle(html) {
+  const safe = html || '';
+  const bad = new Set(['p', 'reel', 'reels', 'explore', 'stories', 'accounts', 'share', 'sharer', 'tv', 'direct', 'about', 'legal', 'developer', 'instagram']);
+  const re = /instagram\.com\/([a-zA-Z0-9._]{2,30})\/?/gi;
+  let m;
+  while ((m = re.exec(safe)) !== null) {
+    const handle = m[1].toLowerCase().replace(/\.$/, '');
+    if (!bad.has(handle) && !handle.startsWith('p.') && !handle.endsWith('.php')) {
+      return `@${handle}`;
+    }
+  }
+  return null;
+}
+
 function auditFunnel(html) {
   const safe = html || '';
   const whatsappNumber = extractWhatsAppNumber(safe);
+  const instagramHandle = extractInstagramHandle(safe);
   const hasWhatsapp = Boolean(whatsappNumber) || /(?:wa\.me\/|api\.whatsapp\.com|whatsapp\.com\/send)/i.test(safe);
   const hasBooking = /(?:calendly\.com|cal\.com\/|acuityscheduling\.com|doctoralia\.|booksy\.com|zenoti\.com|setmore\.com|fresha\.com|simplybook\.)/i.test(safe);
   const hasChatWidget = /(?:intercom\.io|tidio\.co|crisp\.chat|drift\.com|js\.hs-scripts\.com|tawk\.to|livechatinc\.com|zendesk\.com\/embeddable)/i.test(safe);
@@ -128,6 +143,7 @@ function auditFunnel(html) {
   return {
     has_whatsapp: hasWhatsapp,
     whatsapp_number: whatsappNumber,
+    instagram_handle: instagramHandle,
     has_booking: hasBooking,
     has_chat_widget: hasChatWidget,
     has_form: hasForm,

@@ -100,6 +100,21 @@ function parseCli(argv) {
 function buildFollowupBody(item, holiday = false) {
   const signEn = holiday ? 'Happy holidays,\nEdixon Serrano\nnevox.pro' : 'Best,\nEdixon Serrano\nnevox.pro';
   const signEs = holiday ? 'Felices fiestas,\nEdixon Serrano\nnevox.pro' : 'Un saludo,\nEdixon Serrano\nnevox.pro';
+  const offer = item.offer_type || 'speed_to_lead';
+
+  if (offer === 'competitor_ads_spy') {
+    if (item.lang === 'en') {
+      return `Hi,\n\nQuick follow-up in case my last note got buried. Happy to run that free competitor Meta Ads report for one of your clients if you send over 2 or 3 competitor names.\n\nWorth trying, or should I close the loop?\n\n${signEn}`;
+    }
+    return `Hola,\n\nTe escribo rapido por si se paso el correo anterior. Sigue en pie correr gratis el primer reporte de anuncios ganadores de la competencia si me pasas 2 o 3 competidores de algun cliente.\n\nTe sirve o prefieres que no insista?\n\n${signEs}`;
+  }
+
+  if (offer === 'mini_content_pack') {
+    if (item.lang === 'en') {
+      return `Hi,\n\nQuick follow-up in case my last email got buried. Happy to put together that free mini pack (1 carousel + 2 posts tailored to your brand) ready to publish.\n\nWant me to send it over, or should I close the loop?\n\n${signEn}`;
+    }
+    return `Hola,\n\nTe escribo rapido por si se paso el correo anterior. Sigue en pie prepararte gratis la mini-grilla (1 carrusel y 2 posts listos para publicar con tu marca) sin compromiso.\n\nTe la armo o prefieres que no insista?\n\n${signEs}`;
+  }
 
   if (item.lang === 'en') {
     if (item.track === 'track_a_agencies') {
