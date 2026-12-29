@@ -21,9 +21,10 @@ function parseCli(argv) {
 }
 
 function buildMessage(item) {
-  const greet = item.first_name ? `Hola ${item.first_name},` : `Hola equipo de ${item.name},`;
-  const obs = item.verified_obs || `noté que tienen sus redes algo paradas frente a lo que ofrecen en ${item.domain || 'su web'}`;
-  return `${greet} estuve mirando la presencia de ${item.name} y ${obs}. Si les sirve, les armo gratis 1 carrusel y 2 posts listos para publicar con su marca para que vean cómo quedaría, ¿se los paso por aquí?`;
+  const shortName = item.short_name || item.name;
+  const ig = item.ig_handle ? ` (${item.ig_handle})` : '';
+  const sector = item.sector || 'su sector';
+  return `Hola! Como estan? Estuve viendo el Instagram de ${shortName}${ig}. Estoy armando unas muestras de contenido para negocios de ${sector} y me gustaria prepararles 1 carrusel y 2 posts listos para subir con su marca, sin costo. Se los puedo mandar por aqui cuando los tenga?`;
 }
 
 function openUrlWindows(url) {

@@ -50,18 +50,18 @@ nevox.pro
 
 ## Track B · Negocios Directos (Gancho: Mini-Grilla Gratis Lista para Publicar)
 
-> **Requisito obligatorio de calificación (estricto):** el negocio debe tener su perfil de Instagram auditado en vivo con **entre 21 y 180 días sin publicar** (3 semanas a 6 meses: negocio vivo que pausó sus redes por falta de tiempo). **Prohibido** incluir cuentas activas (<21 días), abandonadas (>180 días) o usar "pocos seguidores" como argumento. Solo producir la mini-grilla (**1 carrusel + 2 posts**) para quienes respondan que sí.
+> **Regla de calificación y copy:** auditar la bio de Instagram para descartar agencias de redes/marketing/medios y usar el filtro `21–180 días` en el backend como señal interna, **pero nunca acusar en el mensaje "llevan X semanas sin publicar"** (los scrapers públicos pueden no ver Reels recientes). Prohibido usar `Hola equipo de [Empresa]`; usar saludo natural + puente honesto al sector. Solo producir la mini-grilla (**1 carrusel + 2 posts**) para quienes respondan que sí.
 
 ### Email ES
-**Subject:** `3 posts listos para [Empresa]`
+**Subject:** `una muestra para [Nombre corto]`
 ```text
-Hola [Nombre],
+Hola [Nombre / (o solo "Hola,")],
 
-Estuve mirando el Instagram de [Empresa] (@handle) y vi que llevan [X semanas / X meses] sin publicar.
+Estuve viendo [Nombre corto] (@handle) y lo que hacen en [su sector].
 
-Si ahora mismo no tienen tiempo para mantenerlo activo, te armo gratis una mini-grilla lista para publicar (1 carrusel y 2 posts con los colores y servicios de [Empresa]) para que veas como quedaria.
+Estoy armando unas muestras de contenido visual para negocios de [su sector] y me gusto lo que ofrecen como para hacerles una prueba a medida: 1 carrusel y 2 posts listos para subir con su marca, sin costo ni compromiso.
 
-Te la preparo sin compromiso?
+Te los preparo y te los paso por aqui?
 
 Un saludo,
 Edixon Serrano
@@ -69,15 +69,15 @@ nevox.pro
 ```
 
 ### Email EN
-**Subject:** `3 ready-to-post graphics for [Company]`
+**Subject:** `a quick sample for [Short Name]`
 ```text
-Hi [Name],
+Hi [Name / (or just "Hi,")],
 
-I checked out [Company]'s Instagram (@handle) and noticed it has been [X weeks / X months] since the last post.
+I came across [Short Name] (@handle) and liked what you're doing in [their niche].
 
-If you haven't had time to keep it active, I'd be glad to put together a free ready-to-post mini content pack (1 carousel and 2 posts tailored to [Company]'s services and branding).
+I'm putting together a few sample content packs for [their niche] businesses and would love to make one tailored to [Short Name]: 1 carousel and 2 ready-to-post graphics using your branding, completely free.
 
-Want me to send it over, no strings attached?
+Mind if I put them together and send them over?
 
 Best,
 Edixon Serrano
@@ -88,12 +88,12 @@ nevox.pro
 
 ## WhatsApp Directo · Track B Hispano (12/día · 0 Links en Toque #1)
 
-> Enviar desde WhatsApp Business de **Nevox** (foto real + bio corta `nevox.pro`). Negocios hispanos distintos a los del email del día, con Instagram verificado como descuidado/parado. Espaciar 1–2 min entre envíos.
+> Enviar desde WhatsApp Business de **Nevox** (foto real + bio corta `nevox.pro`). Negocios hispanos reales (bio verificada, 0 agencias, 0 solape con Email/LinkedIn). Espaciar 1–2 min entre envíos.
 
-- **Paso 1 (apertura conversacional, 2 líneas, 0 enlaces):**
-  `Hola [Nombre/equipo], estuve mirando el Instagram de [Empresa] y noté que [observación real verificada]. Si les sirve, les armo gratis 1 carrusel y 2 posts listos para publicar con los servicios de [Empresa] para que vean cómo quedaría, ¿se los paso por aquí?`
+- **Paso 1 (saludo humano + puente natural, 0 enlaces):**
+  `Hola! Como estan? Estuve viendo el Instagram de [Nombre corto] (@handle). Estoy armando unas muestras de contenido para negocios de [su sector] y me gustaria prepararles 1 carrusel y 2 posts listos para subir con su marca, sin costo. Se los puedo mandar por aqui cuando los tenga?`
 - **Paso 2 (solo si responden que sí):**
-  `Perfecto, en 24h se los mando listos para subir con el estilo de [Empresa] (sin compromiso).`
+  `Perfecto, en 24h se los mando listos para subir con el estilo de [Nombre corto] (sin compromiso).`
 
 ---
 
