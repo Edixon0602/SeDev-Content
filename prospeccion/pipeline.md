@@ -6,6 +6,7 @@ Registro vivo de leads que han respondido por email (marcados como `replied` en 
 
 | Contacto | Empresa / Web | Email | Track | Fecha resp. | Temperatura | Próximo toque suave |
 | :--- | :--- | :--- | :---: | :---: | :--- | :---: |
+| **Iván Fernández** | IntelliMarketing AI ([intellimarketingai.es](https://intellimarketingai.es/)) | `contacto@intellimarketingai.es` | Track A | 2026-12-29 | Tibia (abierto a futuro + dejó tel.) | **2027-02-15** |
 | **Jaime** | Creacciona / Destino High Ticket ([destinohighticket.com](https://destinohighticket.com/)) | `jaime@destinohighticket.com` | Track A | 2026-12-28 | Tibia (pidió teléfono) | **2027-02-10** |
 | **Iván** | MyContent Agency / Academy ([mycontent.agency](https://mycontent.agency/)) | `hola@mycontent.academy` | Track A | 2026-12-23 | Cordial (equipo interno) | **2027-02-23** |
 
@@ -13,7 +14,19 @@ Registro vivo de leads que han respondido por email (marcados como `replied` en 
 
 ## Detalle por lead
 
-### 1. Jaime — Creacciona / Destino High Ticket
+### 1. Iván Fernández Pérez — IntelliMarketing AI
+- **Email:** `contacto@intellimarketingai.es` | **Teléfono:** `+34 668 55 60 09`
+- **Web:** https://intellimarketingai.es/ (Llagostera, Girona)
+- **Remitente original:** `serrano@serranodev.space` (batch `2026-12-27`, respondió al toque #1)
+- **Estado:** `replied` — puerta abierta para necesidades específicas / futuro
+- **Qué respondió (2026-12-29):**
+  > "Actualmente desarrollamos nuestros proyectos con recursos propios, aunque no descartamos contar con apoyo técnico externo para necesidades específicas en el futuro. Nos parece interesante mantener el contacto por si surge alguna oportunidad de colaboración."
+- **Última acción (2026-12-29):** Responder agradeciendo, dejando `nevox.pro` y quedando a la orden para proyectos puntuales o picos de carga.
+- **Próximo toque suave (2027-02-15, ~45 días):** Saludo corto en el mismo hilo compartiendo 1 caso o herramienta concreta de IA/automatización por si tienen algún pico en Q1.
+
+---
+
+### 2. Jaime — Creacciona / Destino High Ticket
 - **Email:** `jaime@destinohighticket.com`
 - **Web:** https://destinohighticket.com/
 - **Remitente original:** `serrano@serranodev.space` (batch `2026-12-23`, respondió al follow-up del `2026-12-26`)

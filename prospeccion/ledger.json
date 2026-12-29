@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-29T14:20:08.437Z",
+  "updated_at": "2026-12-29T14:27:30.479Z",
   "leads": [
     {
       "id": "web:sigueplac.com",
@@ -3056,7 +3056,7 @@
       "ig_handle": null,
       "website": "https://intellimarketingai.es/",
       "email": "contacto@intellimarketingai.es",
-      "status": "sent",
+      "status": "replied",
       "batch_date": "2026-12-27",
       "sent_at": "2026-12-27T16:38:10.251Z",
       "sender_email": "serrano@serranodev.space",
