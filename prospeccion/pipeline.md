@@ -6,7 +6,8 @@ Registro vivo de leads que han respondido por email (marcados como `replied` en 
 
 | Contacto | Empresa / Web | Email | Track | Fecha resp. | Temperatura | Próximo toque suave |
 | :--- | :--- | :--- | :---: | :---: | :--- | :---: |
-| **Bonanova Medicina Estética** | Bonanova ([bonanovabienestar.com](https://bonanovabienestar.com/)) | `+57 3196066965` (WhatsApp) | Track B | 2026-12-29 | **Caliente (pidió muestra)** | **Entregar hoy/mañana** |
+| **Chris G. (Semantic Mastery)** | Semantic Mastery ([semanticmastery.com](https://semanticmastery.com/)) | `support@semanticmastery.com` | Track A (EN) | 2026-12-29 | **Caliente (pidió video 60s)** | **Enviar video hoy** |
+| **Bonanova Medicina Estética** | Bonanova ([bonanovabienestar.com](https://bonanovabienestar.com/)) | `+57 3196066965` (WhatsApp) | Track B | 2026-12-29 | **Caliente (dijo "Hermosas")** | **Enviar Drive + calificar hoy** |
 | **Iván Fernández** | IntelliMarketing AI ([intellimarketingai.es](https://intellimarketingai.es/)) | `contacto@intellimarketingai.es` | Track A | 2026-12-29 | Tibia (abierto a futuro + dejó tel.) | **2027-02-15** |
 | **Jaime** | Creacciona / Destino High Ticket ([destinohighticket.com](https://destinohighticket.com/)) | `jaime@destinohighticket.com` | Track A | 2026-12-28 | Tibia (pidió teléfono) | **2027-02-10** |
 | **Iván** | MyContent Agency / Academy ([mycontent.agency](https://mycontent.agency/)) | `hola@mycontent.academy` | Track A | 2026-12-23 | Cordial (equipo interno) | **2027-02-23** |
@@ -14,6 +15,17 @@ Registro vivo de leads que han respondido por email (marcados como `replied` en 
 ---
 
 ## Detalle por lead
+
+### 00. Chris G. — Semantic Mastery (Email EN · CALIENTE)
+- **Email:** `support@semanticmastery.com`
+- **Web:** https://semanticmastery.com/ (US · Agencia/Comunidad de Local SEO para agencias)
+- **Remitente original:** `serrano@nevox.pro` (batch `2026-12-25`, respondió al follow-up v2 del `2026-12-28`)
+- **Estado:** `replied` — **CALIENTE (pidió el video de 60s)**
+- **Qué respondió (2026-12-29 13:45):**
+  > "Hi Edixon, Thanks for your email. Yes, please send over the video. Regards, Chris G."
+- **Próximo paso inmediato (2026-12-29):** Enviar video corto de 60s (Loom) mostrando el flujo white-label de respuesta y agendamiento automático en <30s para clientes de agencia + pregunta corta para ver si les interesa probarlo o comentarlo en 10 min.
+
+---
 
 ### 0. Bonanova Medicina Estética y Bienestar (WhatsApp · CALIENTE)
 - **WhatsApp:** `+57 3196066965` | **Instagram:** `@bonanovamedicinaybienestar`
